@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Markdown 기록 데이터를 검색하고 상세 정보를 읽는 교육용 웹 아카이브">
+  <title>실습 아카이브 | Busan Web Archive Workshop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="archive-shell">
+    <aside class="archive-sidebar" aria-labelledby="project-title">
+      <header class="sidebar-header">
+        <a class="sidebar-home" href="../">← 워크숍 안내</a>
+        <p class="sidebar-label">BUSAN WEB ARCHIVE WORKSHOP</p>
+        <h1 id="project-title">부산 웹 아카이브</h1>
+        <p class="sidebar-intro">기록을 데이터로 기술하고, 웹에서 찾고 읽는 과정을 함께 살펴보는 교육용 아카이브입니다.</p>
+      </header>
+
+      <section class="sidebar-section" aria-labelledby="how-to-use-title">
+        <h2 id="how-to-use-title">이용 방법</h2>
+        <ol class="instruction-list">
+          <li>컬렉션을 선택하거나 검색어를 입력합니다.</li>
+          <li>목록에서 기록을 선택해 상세 정보를 읽습니다.</li>
+          <li>기록의 원본 Markdown과 메타데이터를 함께 확인합니다.</li>
+        </ol>
+      </section>
+
+      <section class="sidebar-section" aria-labelledby="data-guide-title">
+        <h2 id="data-guide-title">데이터와 권리</h2>
+        <p>이 페이지의 기록은 Markdown 원본과 컬렉션 정보에서 읽어옵니다. 공개 전에 저작권, 개인정보, 이용 조건을 확인하세요.</p>
+        <a href="../data/manifest.json" target="_blank" rel="noopener">기록 목록 확인</a>
+      </section>
+
+      <section class="sidebar-section sidebar-footnote" aria-labelledby="workshop-note-title">
+        <h2 id="workshop-note-title">워크숍 메모</h2>
+        <p>데이터를 바꾸고, 인터페이스에서 그 변화가 어떻게 드러나는지 비교해 보세요.</p>
+      </section>
+    </aside>
+
+    <main class="archive-main">
+      <header class="main-header">
+        <p class="main-label">RECORD EXPLORER</p>
+        <h2>기록 탐색</h2>
+        <p>제목, 생산자, 주제, 본문에 포함된 단어로 기록을 찾을 수 있습니다.</p>
+      </header>
+
+      <p id="status-message" class="status" role="alert" hidden></p>
+
+      <section class="controls" aria-label="기록 검색 및 필터">
+        <label for="collection-filter">
+          <span>컬렉션</span>
+          <select id="collection-filter"></select>
+        </label>
+        <label class="search-label" for="search-input">
+          <span>키워드 검색</span>
+          <input id="search-input" type="search" placeholder="제목, 생산자, 주제, 본문 검색" autocomplete="off">
+        </label>
+      </section>
+
+      <div class="workspace">
+        <section class="record-list-panel" aria-labelledby="record-list-title">
+          <div class="panel-heading">
+            <h2 id="record-list-title">검색 결과</h2>
+            <p id="result-count" aria-live="polite"></p>
+          </div>
+          <div id="record-list"></div>
+        </section>
+
+        <article id="record-detail" class="record-detail" aria-live="polite" aria-label="선택한 기록의 상세 정보">
+          <p class="detail-placeholder">기록을 불러오는 중입니다.</p>
+        </article>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>
