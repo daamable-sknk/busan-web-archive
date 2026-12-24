@@ -86,7 +86,7 @@ button { color: inherit; font: inherit; }
 
 .main-content { min-height: 100vh; margin-left: var(--sidebar-width); padding: 3rem; }
 .view-panel { width: min(100%, 1200px); margin: 0 auto; scroll-margin-top: 2rem; }
-.view-panel + .view-panel { margin-top: 4rem; border-top: 1px solid var(--line-strong); padding-top: 1rem; }
+.view-panel[hidden] { display: none; }
 .panel-kicker { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .65rem; border-bottom: 1px solid var(--line); font-size: .62rem; }
 .panel-kicker span:last-child { color: var(--accent); font-variant-numeric: tabular-nums; }
 .overview-lead { padding: 3rem 0 2.5rem; border-bottom: 1px solid var(--line); }

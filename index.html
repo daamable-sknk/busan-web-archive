@@ -3,9 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="웹 아카이브를 만들고, 챗봇으로 기록에 질문하는 워크숍">
+  <meta name="description" content="부산 지역 기록학 및 문헌정보학 전공 대학원생을 위한 웹 아카이브 워크숍">
   <meta name="theme-color" content="#ffffff">
-  <title>웹 아카이브 워크숍</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="부산 웹 아카이브 워크숍">
+  <meta property="og:description" content="부산 지역 기록학 및 문헌정보학 전공 대학원생을 위한 웹 아카이브 워크숍">
+  <meta property="og:url" content="https://busan.web-archivists.xyz/">
+  <meta property="og:image" content="https://busan.web-archivists.xyz/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="부산 웹 아카이브 워크숍">
+  <meta name="twitter:description" content="부산 지역 기록학 및 문헌정보학 전공 대학원생을 위한 웹 아카이브 워크숍">
+  <meta name="twitter:image" content="https://busan.web-archivists.xyz/og-image.svg">
+  <title>부산 웹 아카이브 워크숍</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,7 +30,7 @@
       <div class="sidebar-inner">
         <header class="sidebar-header">
           <p class="brand-label">2027 · 부산대학교 문헌정보학과</p>
-          <h1 id="site-title">웹 아카이브 워크숍</h1>
+          <h1 id="site-title">부산 웹 아카이브 워크숍</h1>
           <p class="sidebar-intro">웹 아카이브를 만들고, 챗봇으로 기록에 질문하기.</p>
         </header>
 
@@ -31,9 +42,9 @@
         </nav>
 
         <section class="sidebar-facts" aria-label="행사 요약">
-          <div class="fact-block"><span class="fact-label">일정</span><strong>2027년 1월 14일(목) <span class="fact-sub">10:00–17:00</span></strong></div>
+          <div class="fact-block"><span class="fact-label">일정</span><strong>2027년 1월 14일(목) <span class="fact-sub">세부 시간 안내 예정</span></strong></div>
           <div class="fact-block"><span class="fact-label">대상</span><strong>부산 지역 기록학 및 문헌정보학 전공 대학원생</strong></div>
-          <div class="fact-block"><span class="fact-label">준비물</span><strong>개인 노트북과 충전기 <span class="fact-sub">· 아카이브에 담을 데이터 세트</span><span class="fact-sub"><br>· AI 도구 로컬 실행 가능</span></strong></div>
+          <div class="fact-block"><span class="fact-label">준비물</span><strong>개인 노트북과 충전기 <span class="fact-sub">· 데이터 세트와 계정 사전 준비</span></strong></div>
           <div class="fact-block"><span class="fact-label">장소</span><strong>부산대학교 <span class="fact-sub">· 세부 안내 예정</span></strong></div>
         </section>
 
@@ -51,7 +62,7 @@
             <span>명지대학교 기록관리전공 석사</span>
           </a>
           <p class="sidebar-action-label sidebar-action-label--spaced">참가자 소통</p>
-          <p class="application-status">Discord <span>(준비 중)</span></p>
+          <p class="application-status">참가자 소통 공간 <span>(운영 방식 협의 중)</span></p>
         </div>
 
         <footer class="sidebar-footer">
@@ -71,7 +82,7 @@
                 <p class="question">오늘날 기록을 다루는 사람에게 웹은 어떤 공간일까요?</p>
                 <p class="question question--accent">웹은 기록을 다시 찾게 하는 아카이브가 될 수 있을까요?</p>
               </div>
-              <p class="lead-copy">웹 아카이브의 기본 구조와 검색·색인의 원리를 살펴보고, 준비한 데이터 세트로 아카이브를 띄운 뒤 챗봇을 붙여 근거를 확인합니다.</p>
+              <p class="lead-copy">기록 데이터를 웹 아카이브로 표현하고 검색하는 과정을 살펴봅니다. 교육에서는 웹 검색과 AI 응답이 기록을 찾고 설명하는 방식을 비교하고, 근거와 출처를 확인하는 방법을 함께 다룹니다.</p>
             </div>
             <figure class="orbit-figure" aria-hidden="true">
               <svg viewBox="0 0 320 320" focusable="false">
@@ -100,21 +111,21 @@
           <ol class="flow-steps" aria-label="교육 진행 흐름">
             <li class="flow-step"><span class="flow-step-number">01</span><strong>웹 아카이브 이해하기</strong><p>웹의 구조와 검색·색인의 기본 원리</p></li>
             <li class="flow-step"><span class="flow-step-number">02</span><strong>내 기록으로 아카이브 띄우기</strong><p>데이터 세트를 기술해 로컬에서 웹까지 실행하기</p></li>
-            <li class="flow-step"><span class="flow-step-number">03</span><strong>아카이브에 챗봇 붙이기</strong><p>질문하고 근거·출처를 확인하기</p></li>
+            <li class="flow-step"><span class="flow-step-number">03</span><strong>답변의 근거 살펴보기</strong><p>검색과 AI 응답을 기록의 출처와 대조하기</p></li>
           </ol>
           <div class="outcomes">
             <p class="section-label">이 교육을 마치면</p>
             <ul class="outcome-list">
               <li><strong>데이터 세트</strong>: 내 기록을 메타데이터와 본문으로 정리한 파일 묶음</li>
               <li><strong>내 웹 아카이브</strong>: 목록·상세·검색이 동작하는 웹 화면</li>
-              <li><strong>챗봇 질문·근거 확인 기록</strong>: 질문과 답변을 원문 출처와 대조한 경험</li>
+              <li><strong>검색·AI 응답 비교</strong>: 실습 환경에 맞춰 답변과 기록 출처를 대조한 경험</li>
             </ul>
           </div>
           <p class="overview-note">작은 데이터 세트 하나로 그 변화를 함께 실험합니다.</p>
         </div>
       </section>
 
-      <section class="view-panel" id="participation">
+      <section class="view-panel" id="participation" hidden>
         <div class="panel-kicker"><span>PARTICIPANT INFORMATION</span><span>02 / 04</span></div>
         <header class="panel-heading">
           <p class="section-label">참가 전 확인해 주세요</p>
@@ -122,17 +133,25 @@
           <p>웹이 낯선 분도 따라올 수 있도록 기초부터 함께 살펴봅니다.</p>
         </header>
         <dl class="participant-list">
-          <div><dt>일시</dt><dd>2027년 1월 14일(목) <span>10:00–17:00</span></dd></div>
+          <div><dt>일시</dt><dd>2027년 1월 14일(목) <span>세부 시간 안내 예정</span></dd></div>
           <div><dt>장소</dt><dd>부산대학교 (대면 진행)<br><span>강의실과 오시는 길 추후 안내</span></dd></div>
           <div><dt>대상</dt><dd>부산 지역 기록학 및 문헌정보학 전공 대학원생</dd></div>
-          <div><dt>준비물</dt><dd>개인 노트북과 충전기 <span>· 아카이브에 담을 데이터 세트를 미리 준비해 주세요. 챗봇 실습은 내 노트북에서 로컬로 실행하는 AI 도구로 진행합니다. 종류는 상관없지만 로컬 실행이 가능해야 합니다.</span></dd></div>
-          <div><dt>사전 경험</dt><dd>코딩 경험은 필수로 요구하지 않습니다.<br><span>아래 시작 전 준비 항목을 확인해 주세요.</span></dd></div>
+          <div><dt>준비물</dt><dd>개인 노트북과 충전기</dd></div>
+          <div><dt>사전 준비</dt><dd>본인이 표현하고 싶은 나만의 데이터 세트, 코딩용 AI 도구 실행 환경, Cloudflare 계정 사전 생성</dd></div>
+          <div><dt>데이터 준비</dt><dd>데이터는 표로 정리합니다. 표의 한 줄이 기록 한 건이고, 열은 제목, 날짜, 장소나 사람, 설명처럼 기록을 설명하는 항목입니다. 완성된 표가 없어도 괜찮습니다. 사진, 문서(PDF와 HWPX 포함), 메모 등 손에 있는 자료면 됩니다. 수업에서 표로 바꾸는 과정을 함께 합니다. 직접 모은 자료나 API로 가져온 자료 모두 가능합니다.
+            <ul class="timeline-topics">
+              <li>개인 사진 기록: 날짜와 장소, 설명을 붙인 사진 모음</li>
+              <li>읽은 책과 논문 목록: 제목, 저자, 읽은 이유와 메모</li>
+              <li>지역 답사 기록: 장소 방문 기록과 사진 설명</li>
+              <li>인터뷰 정리: 구술 내용 요약과 주제어 목록</li>
+            </ul>
+          </dd></div>
+          <div><dt>사전 경험</dt><dd>코딩 경험은 필수로 요구하지 않습니다. 코딩용 AI 도구는 Claude Code를 기본으로 안내할 예정이며, IDE에서 에이전트를 연결한 방식도 가능합니다. 브라우저에서 대화만 하는 AI 서비스만으로는 실습이 진행되지 않으니, 교육 전에 안내되는 방법으로 설치와 실행을 확인해 주세요.</dd></div>
           <div><dt>시작 전 준비</dt><dd>
             <ul class="timeline-topics">
-              <li>시작 파일을 받아 압축을 풀고 실행 경로를 확인합니다.</li>
-              <li>최신 브라우저에서 로컬 서버로 아카이브가 열리는지 확인합니다.</li>
-              <li>아카이브에 담을 데이터 세트를 준비합니다.</li>
-              <li>챗봇 실습에 쓸 AI 도구를 내 노트북에서 로컬로 실행할 수 있는지 확인합니다.</li>
+              <li>스타터 키트 압축본을 받아 압축을 풀고 실행 경로를 확인합니다.</li>
+              <li>개인 노트북에서 코딩용 AI 도구를 실행할 수 있는지 확인합니다.</li>
+              <li>Cloudflare 계정에 로그인할 수 있는지 확인합니다. 교육 중 자기 Worker 페이지를 게시할 때 사용합니다.</li>
             </ul>
           </dd></div>
           <div><dt>문의</dt><dd><a href="mailto:daamable@gmail.com">daamable@gmail.com</a></dd></div>
@@ -141,7 +160,7 @@
         <aside class="privacy-note"><strong>자료와 개인정보</strong><p>공개 권리를 확인한 자료를 사용합니다. 개인 정보나 비공개 기록을 공개 저장소 또는 외부 서비스에 올리지 않습니다.</p></aside>
       </section>
 
-      <section class="view-panel" id="program">
+      <section class="view-panel" id="program" hidden>
         <div class="panel-kicker"><span>EDUCATION TIMELINE</span><span>03 / 04</span></div>
         <header class="panel-heading">
           <p class="section-label">읽고 · 만들고 · 확인하기</p>
@@ -171,11 +190,11 @@
             <div>
               <span class="timeline-kind timeline-kind--practice">실습</span>
               <h3>내 기록으로 아카이브 띄우기</h3>
-              <p>내 기록 3~5건을 데이터로 기술해 로컬에서 실행하고 웹에 공개합니다.</p>
+              <p>예제 또는 공개 가능한 기록을 기술하고, 웹 아카이브의 목록·상세·검색으로 탐색합니다.</p>
               <ul class="timeline-topics">
                 <li>Markdown/JSON으로 기록 데이터 작성하기</li>
                 <li>로컬에서 아카이브 실행하고 화면 확인하기</li>
-                <li>웹 서버에 올려 공개하기</li>
+                <li>배포 여부와 방식은 운영진 협의 후 결정</li>
               </ul>
             </div>
           </li>
@@ -183,19 +202,19 @@
             <span class="timeline-time">15:00–17:00</span>
             <div>
               <span class="timeline-kind timeline-kind--practice">실습</span>
-              <h3>아카이브에 챗봇 붙이기</h3>
-              <p>만든 아카이브에 챗봇을 연결해 내 기록으로 질문합니다.</p>
+              <h3>검색과 AI 응답의 근거 확인</h3>
+              <p>챗봇 실습 도구와 데이터 연결 방식은 운영진 협의 후 확정합니다.</p>
               <ul class="timeline-topics">
-                <li>챗봇 연결하고 내 기록으로 질문하기</li>
+                <li>실습 환경이 마련되면 기록을 바탕으로 질문하기</li>
                 <li>답변의 근거와 출처를 원문에서 확인하기</li>
-                <li>검색 결과와 챗봇 답변 비교하며 마무리하기</li>
+                <li>검색 결과와 AI 응답의 근거·출처 비교하기</li>
               </ul>
             </div>
           </li>
         </ol>
       </section>
 
-      <section class="view-panel" id="materials">
+      <section class="view-panel" id="materials" hidden>
         <div class="panel-kicker"><span>WORKSHOP MATERIALS</span><span>04 / 04</span></div>
         <header class="panel-heading">
           <p class="section-label">내 기록으로 직접 실습하기</p>

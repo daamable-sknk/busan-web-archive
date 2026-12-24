@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="부산 웹 아카이브 워크숍">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <g transform="translate(880 315)">
+    <circle r="205" fill="none" stroke="#3f6251" stroke-width="3" stroke-dasharray="6 10"/>
+    <circle r="140" fill="none" stroke="#d0d0d0" stroke-width="2"/>
+    <circle r="75" fill="none" stroke="#d0d0d0" stroke-width="2"/>
+    <line x1="0" y1="0" x2="128" y2="98" stroke="#d0d0d0" stroke-width="2" stroke-dasharray="4 6"/>
+    <line x1="0" y1="0" x2="-92" y2="-78" stroke="#d0d0d0" stroke-width="2" stroke-dasharray="4 6"/>
+    <line x1="0" y1="0" x2="52" y2="-126" stroke="#d0d0d0" stroke-width="2" stroke-dasharray="4 6"/>
+    <circle r="26" fill="#3f6251"/>
+    <circle cx="128" cy="98" r="18" fill="#3f6251"/>
+    <circle cx="-92" cy="-78" r="15" fill="#ffffff" stroke="#3f6251" stroke-width="6"/>
+    <circle cx="52" cy="-126" r="15" fill="#ffffff" stroke="#3f6251" stroke-width="6"/>
+    <circle cx="-150" cy="60" r="12" fill="#ffffff" stroke="#3f6251" stroke-width="5"/>
+    <circle cx="96" cy="150" r="12" fill="#3f6251"/>
+  </g>
+  <g font-family="'Noto Sans KR', sans-serif" fill="#000000">
+    <text x="90" y="150" font-size="30" font-weight="500" fill="#666666">2027 · 부산대학교 문헌정보학과</text>
+    <text x="88" y="270" font-size="96" font-weight="700" letter-spacing="-3">부산 웹</text>
+    <text x="88" y="385" font-size="96" font-weight="700" letter-spacing="-3">아카이브 워크숍</text>
+    <text x="90" y="475" font-size="34" fill="#666666">웹 아카이브를 만들고, 챗봇으로 기록에 질문하기</text>
+    <text x="90" y="545" font-size="26" fill="#999999">busan.web-archivists.xyz</text>
+  </g>
+</svg>
