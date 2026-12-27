@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="부산 웹 아카이브 워크숍 교육 자료">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>교육 자료 | 부산 웹 아카이브 워크숍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    #site-title a { text-decoration: none; }
+    .material-list { list-style: none; margin: .6rem 0 0; padding: 0; }
+    .material-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: .55rem .15rem;
+      border-top: 1px solid var(--line);
+      font-size: .85rem;
+    }
+    .material-list .desc { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="brochure-shell">
+    <aside class="sidebar" aria-labelledby="site-title">
+      <div class="sidebar-inner">
+        <header class="sidebar-header">
+          <p class="brand-label">2027 · 부산대학교 문헌정보학과</p>
+          <h1 id="site-title"><a href="../">부산 웹 아카이브 워크숍</a></h1>
+          <p class="sidebar-intro">웹 아카이브를 만들고, 챗봇으로 기록에 질문하기.</p>
+        </header>
+
+        <nav class="sidebar-nav" aria-label="워크숍 안내">
+          <a class="nav-item" href="../"><span>←</span> 워크숍 안내로 돌아가기</a>
+          <a class="nav-item" href="../#overview"><span>01</span> 워크숍 소개</a>
+          <a class="nav-item" href="../#participation"><span>02</span> 참가 안내</a>
+          <a class="nav-item" href="../#program"><span>03</span> 교육 진행 구성</a>
+          <a class="nav-item" href="../#materials"><span>04</span> 준비 안내</a>
+          <a class="nav-item" href="../participants/"><span>목록</span> 참여자 아카이브</a>
+        </nav>
+
+        <footer class="sidebar-footer">
+          <span>부산대학교 문헌정보학과</span>
+          <span>WEB ARCHIVE WORKSHOP</span>
+        </footer>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main">
+      <section class="view-panel">
+        <div class="panel-kicker"><span>EDUCATION MATERIALS</span><span>신청 완료자 전용</span></div>
+        <header class="panel-heading">
+          <p class="section-label">읽고 · 만들고 · 확인하기</p>
+          <h2>교육 자료</h2>
+          <p>시간 블록별로 쓰는 교육 자료를 모았습니다.</p>
+        </header>
+
+        <ol class="timeline-list">
+          <li class="timeline-row">
+            <span class="timeline-time">10:00–12:00</span>
+            <div>
+              <span class="timeline-kind">강의</span>
+              <h3>웹 아카이브 이해하기</h3>
+              <p>웹이 기록을 담고 연결하는 방식을 살펴봅니다.</p>
+              <ul class="material-list">
+                <li><div>강의 슬라이드<span class="desc">웹 구조와 검색, 색인의 기본 원리를 다룹니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
+                <li><div>사례 아카이브 비교 자료<span class="desc">다양한 웹 아카이브 사례를 비교합니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-row timeline-row--lunch">
+            <span class="timeline-time">12:00–13:00</span>
+            <div><h3>점심</h3></div>
+          </li>
+
+          <li class="timeline-row">
+            <span class="timeline-time">13:00–15:00</span>
+            <div>
+              <span class="timeline-kind timeline-kind--practice">실습</span>
+              <h3>내 기록으로 아카이브 띄우기</h3>
+              <p>스타터 키트로 준비한 자료를 정리하고 웹 페이지를 만듭니다.</p>
+              <ul class="material-list">
+                <li><div>스타터 키트 내려받기<span class="desc">기본 화면 구조와 예제 데이터, 빈 템플릿을 담은 압축본입니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
+                <li><div>실습 순서 안내<span class="desc">데이터를 JSON으로 바꾸고 페이지를 만드는 순서를 설명합니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
+                <li><div>예제 아카이브 보기<span class="desc">키트에 데이터를 넣어 만든 예시 화면입니다.</span></div><a href="https://start-dam.daamable.workers.dev/" target="_blank" rel="noopener">예제 열기 ↗</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-row">
+            <span class="timeline-time">15:00–17:00</span>
+            <div>
+              <span class="timeline-kind timeline-kind--practice">실습</span>
+              <h3>아카이브에 챗봇 붙이기</h3>
+              <p>각자 만든 Worker에 챗봇을 연결해 기록에 질문하고 근거를 확인합니다.</p>
+              <ul class="material-list">
+                <li><div>Worker 배포 안내<span class="desc">각자 만든 페이지를 Cloudflare Workers에 게시하는 방법을 설명합니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
+                <li><div>모델 선택 안내<span class="desc">무료 모델을 우선 연결하고, 유료 사용은 개인 선택으로 안내합니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

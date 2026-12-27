@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="부산 웹 아카이브 워크숍 참여자 아카이브 목록">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>참여자 아카이브 | 부산 웹 아카이브 워크숍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    #site-title a { text-decoration: none; }
+    .participant-list { list-style: none; margin: .6rem 0 0; padding: 0; }
+    .participant-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: .55rem .15rem;
+      border-top: 1px solid var(--line);
+      font-size: .85rem;
+    }
+    .participant-list .desc { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+    .empty-note { color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="brochure-shell">
+    <aside class="sidebar" aria-labelledby="site-title">
+      <div class="sidebar-inner">
+        <header class="sidebar-header">
+          <p class="brand-label">2027 · 부산대학교 문헌정보학과</p>
+          <h1 id="site-title"><a href="../">부산 웹 아카이브 워크숍</a></h1>
+          <p class="sidebar-intro">웹 아카이브를 만들고, 챗봇으로 기록에 질문하기.</p>
+        </header>
+
+        <nav class="sidebar-nav" aria-label="워크숍 안내">
+          <a class="nav-item" href="../"><span>←</span> 워크숍 안내로 돌아가기</a>
+          <a class="nav-item" href="../curriculum/"><span>자료</span> 교육 자료</a>
+          <a class="nav-item is-active" href="../participants/" aria-current="page"><span>목록</span> 참여자 아카이브</a>
+        </nav>
+
+        <footer class="sidebar-footer">
+          <span>부산대학교 문헌정보학과</span>
+          <span>WEB ARCHIVE WORKSHOP</span>
+        </footer>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main">
+      <section class="view-panel">
+        <div class="panel-kicker"><span>PARTICIPANT ARCHIVES</span><span>신청 완료자 전용</span></div>
+        <header class="panel-heading">
+          <p class="section-label">만든 페이지 모아 보기</p>
+          <h2>참여자 아카이브</h2>
+        </header>
+
+        <ul class="participant-list">
+          <li>
+            <div>장대환 · meta-archives<span class="desc">아카이브를 비평하는 아카이브</span></div>
+            <a href="https://start-dam.daamable.workers.dev/" target="_blank" rel="noopener">start-dam.daamable.workers.dev ↗</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
