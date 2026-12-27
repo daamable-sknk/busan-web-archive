@@ -19,7 +19,7 @@
   <title>부산 웹 아카이브 워크숍</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script defer src="js/site.js"></script>
 </head>
@@ -32,9 +32,11 @@
           <p class="brand-label">2027 · 부산대학교 문헌정보학과</p>
           <h1 id="site-title">부산 웹 아카이브 워크숍</h1>
           <p class="sidebar-intro">웹 아카이브를 만들고, 챗봇으로 기록에 질문하기.</p>
+          <button class="sidebar-menu-toggle" id="sidebar-menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar-info" aria-label="메뉴 및 행사 정보 펼치기 또는 접기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg></button>
         </header>
 
-        <nav class="sidebar-nav" aria-label="워크숍 안내">
+        <div class="sidebar-info" id="sidebar-info" hidden>
+        <nav class="sidebar-nav" id="sidebar-nav" aria-label="워크숍 안내">
           <a class="nav-item is-active" href="#overview" aria-current="true"><span>01</span> 워크숍 소개</a>
           <a class="nav-item" href="#participation"><span>02</span> 참가 안내</a>
           <a class="nav-item" href="#program"><span>03</span> 교육 진행 구성</a>
@@ -49,20 +51,27 @@
         </section>
 
         <div class="sidebar-actions">
-          <p class="sidebar-action-label">신청</p>
-          <p class="application-status">신청 링크 <span>(모집 대기 중)</span></p>
+          <div class="sidebar-action-group">
+            <p class="sidebar-action-label">신청</p>
+            <p class="application-status">신청 링크 <span>(모집 대기 중)</span></p>
+          </div>
           <!-- 실습 자료 링크는 추후 활성화
-          <p class="sidebar-action-label sidebar-action-label--spaced">실습 자료</p>
+          <p class="sidebar-action-label">실습 자료</p>
           <a class="sidebar-link" href="archive/">예제 아카이브 열기 <span aria-hidden="true">↗</span></a>
           -->
-          <p class="sidebar-action-label sidebar-action-label--spaced">강사</p>
-          <a class="instructor-intro" href="https://daamable.neocities.org/" target="_blank" rel="noopener">
-            <strong>장대환 <span aria-hidden="true">↗</span></strong>
-            <span>스컹크웍스스튜디오 프로젝트 매니저</span>
-            <span>명지대학교 기록관리전공 석사</span>
-          </a>
-          <p class="sidebar-action-label sidebar-action-label--spaced">참가자 소통</p>
-          <p class="application-status">참가자 소통 공간 <span>(운영 방식 협의 중)</span></p>
+          <div class="sidebar-action-group">
+            <p class="sidebar-action-label">강사</p>
+            <a class="instructor-intro" href="https://daamable.neocities.org/" target="_blank" rel="noopener">
+              <strong>장대환 <span aria-hidden="true">↗</span></strong>
+              <span>스컹크웍스스튜디오 프로젝트 매니저</span>
+              <span>명지대학교 기록관리전공 석사</span>
+            </a>
+          </div>
+          <div class="sidebar-action-group">
+            <p class="sidebar-action-label">참가자 소통</p>
+            <p class="application-status">참가자 소통 공간 <span>(운영 방식 협의 중)</span></p>
+          </div>
+        </div>
         </div>
 
         <footer class="sidebar-footer">

@@ -59,3 +59,27 @@ function syncPanelWithLocation() {
 window.addEventListener('hashchange', syncPanelWithLocation);
 window.addEventListener('popstate', syncPanelWithLocation);
 syncPanelWithLocation();
+
+const menuToggle = document.getElementById('sidebar-menu-toggle');
+const sidebarInfo = document.getElementById('sidebar-info');
+
+if (menuToggle && sidebarInfo) {
+  function setPanelOpen(open) {
+    sidebarInfo.hidden = !open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  setPanelOpen(!window.matchMedia('(max-width: 1024px)').matches);
+  menuToggle.addEventListener('click', () => setPanelOpen(sidebarInfo.hidden));
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (window.matchMedia('(max-width: 1024px)').matches) setPanelOpen(false);
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !sidebarInfo.hidden && window.matchMedia('(max-width: 1024px)').matches) {
+      setPanelOpen(false);
+      menuToggle.focus();
+    }
+  });
+}
