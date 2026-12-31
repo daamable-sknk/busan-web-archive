@@ -21,6 +21,11 @@
     table.data td:first-child { font-weight: 700; white-space: nowrap; }
     .question-list { margin: 1rem 0 0; padding-left: 1.2rem; line-height: 1.8; font-size: .92rem; }
     .note-copy { color: var(--muted); font-size: .88rem; margin-top: 1.2rem; }
+    .case-group { margin-top: 2rem; }
+    .case-list { list-style: none; margin: .6rem 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+    .case-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .8rem .15rem; border-bottom: 1px solid var(--line); font-size: .95rem; }
+    .case-list .desc { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
+    .case-list a { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -60,70 +65,70 @@
         <header class="panel-heading">
           <p class="section-label">사례 비교</p>
           <h2>사례 아카이브 비교</h2>
-          <p>아카이브는 도서관 서가만이 아닙니다. 다양한 아카이브의 모습을 둘러보며 내 기록이 놓일 공간을 상상해 봅니다.</p>
+          <p>다루는 대상과 형태의 특징으로 묶었습니다. 비슷한 결을 가진 아카이브끼리 둘러보세요.</p>
         </header>
 
-        <div class="table-wrap">
-          <table class="data">
-            <thead>
-              <tr><th>사례</th><th>무엇의 아카이브인가</th><th>목록과 분류</th><th>검색</th><th>출처와 권리 표현</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><a href="https://digitalcollections.nypl.org/" target="_blank" rel="noopener">NYPL Digital Collections ↗</a></td>
-                <td>뉴욕공공도서관의 디지털 이미지 컬렉션. 퍼블릭 도메인 자료 약 30만 점</td>
-                <td>컬렉션과 주제 단위의 목록</td>
-                <td>키워드 검색과 필터</td>
-                <td>권리 필터로 쓸 수 있는 것만 추릴 수 있습니다</td>
-              </tr>
-              <tr>
-                <td><a href="https://www.ndl.go.jp/en/imagebank" target="_blank" rel="noopener">NDL Image Bank ↗</a></td>
-                <td>일본 국립국회도서관의 선별 시각 자료</td>
-                <td>주제별 갤러리 큐레이션</td>
-                <td>주제 탐색 중심</td>
-                <td>전체를 공개하기보다 골라서 소개합니다</td>
-              </tr>
-              <tr>
-                <td><a href="https://archives.seoul.go.kr/post/5989" target="_blank" rel="noopener">서울기록원 디지털 아카이브 ↗</a></td>
-                <td>시정과 시민기록의 열람, 전시와 교육을 제공하는 국내 기록관 사례</td>
-                <td>열람 서비스와 전시 콘텐츠를 함께 제공합니다</td>
-                <td>기록 검색과 열람</td>
-                <td>공공기록을 제공하는 맥락이 화면에 함께 보입니다</td>
-              </tr>
-              <tr>
-                <td><a href="https://meta-archives.xyz/observe.html" target="_blank" rel="noopener">meta-archives 관찰 목록 ↗</a></td>
-                <td>아카이브 사례 자체를 수집하고 분류한 메타 아카이브</td>
-                <td>프리셋(전체, 비평 후보, 형식 실험, 한국)과 필터, 교차표</td>
-                <td>목록 필터와 검색</td>
-                <td>원본 출처 링크를 유지하고 분류 기준을 드러냅니다</td>
-              </tr>
-              <tr>
-                <td><a href="https://www.destockd.com/" target="_blank" rel="noopener">Destockd ↗</a></td>
-                <td>정부 영화를 숏 단위로 다시 잘라 만든 영상 아카이브</td>
-                <td>긴 영상을 검색 가능한 단위로 나눕니다</td>
-                <td>시각 검색으로 장면을 찾습니다</td>
-                <td>각 숏을 원본 출처 기록에 연결합니다</td>
-              </tr>
-              <tr>
-                <td><a href="https://arkivism.com/" target="_blank" rel="noopener">Arkivism ↗</a></td>
-                <td>여러 박물관과 아카이브의 CC0 자료를 모은 독립 인덱스</td>
-                <td>기관별 소장품을 한 목록에서 다룹니다</td>
-                <td>의미와 유사도 기반 검색</td>
-                <td>항목이 원 소장기관의 기록으로 연결됩니다</td>
-              </tr>
-            </tbody>
-          </table>
+<div class="case-group">
+          <h3>텍스트 중심 아카이브</h3>
+          <p style="color:var(--muted);font-size:.9rem;margin:.3rem 0 0">글을 단위로 잘라 모으거나, 글 목록에 주석을 단 형태입니다.</p>
+          <ul class="case-list">
+                <li><div>국회 말싸움 아카이브<span class="desc">회의록에서 고함과 소란이 오간 장면만 추려 모아 뒀습니다. 원문을 그대로 읽을 수 있습니다.</span></div><a href="https://fight.coroke.net/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>Women Writing Architecture<span class="desc">건축을 쓴 여성들의 글을 모으고, 한 편 한 편에 주석을 달아 둔 참고문헌 목록입니다.</span></div><a href="https://womenwritingarchitecture.org/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>BUT<span class="desc">예술과 인류학을 넘나드는 글을 나누는 플랫폼입니다. 읽을거리가 쌓여 있습니다.</span></div><a href="https://butbutbut.org/ko" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>index.opensource — 현 @hyun2xyz<span class="desc">창작 도구와 그 원리를 모아 둔 개인 프로젝트입니다. 도구를 고를 때 들여다보기 좋습니다.</span></div><a href="https://indexopensource.com/index?lang=ko" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+          </ul>
         </div>
-
-        <h3 style="margin-top:2.2rem">둘러보며 상상할 것</h3>
-        <ul class="question-list">
-          <li>어떤 아카이브 앞에서 오래 머물고 싶었는가</li>
-          <li>내 자료는 어떤 방에 놓이면 좋을까</li>
-          <li>같은 자료를 다르게 조직하면 어떤 이야기가 되는가</li>
-          <li>규모가 작아도 아카이브가 될 수 있다고 느꼈는가</li>
-        </ul>
-
-        <p class="note-copy">모든 사례를 다 설명하지는 않습니다. 수업에서는 몇 개를 골라 둘러보고, 나머지는 스스로 탐색하는 자료로 둡니다.</p>
+        <div class="case-group">
+          <h3>이미지 중심 아카이브</h3>
+          <p style="color:var(--muted);font-size:.9rem;margin:.3rem 0 0">사진 한 장, 그림 한 장이 단위이고 목록이 곧 갤러리인 형태입니다.</p>
+          <ul class="case-list">
+                <li><div>SIGNSCAPE<span class="desc">한국의 간판을 사진으로 모았습니다. 웃긴 간판, 예쁜 간판, 독특한 간판이 한자리에 있습니다.</span></div><a href="https://signscapeapp.com/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>깃발들<span class="desc">집회에 모인 깃발들을 사진으로 기록했습니다. 현장의 풍경을 그대로 모아 뒀습니다.</span></div><a href="https://flaaags.com/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>Windows | Dave Krugman<span class="desc">창문 사진만 모은 컬렉션입니다. 불 켜진 실내와 그 안의 삶을 엿봅니다.</span></div><a href="https://www.davekrugman.com/windows/explore" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>Hokma Gim<span class="desc">서울을 거점으로 활동하는 화가의 작업실입니다. 작품을 둘러보며 놓는 방식을 봅니다.</span></div><a href="https://hokmagim.net/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>Annual Report Archive<span class="desc">1945년부터 1991년까지 기업 연례보고서 표지 3,000여 건이 갤러리처럼 펼쳐집니다.</span></div><a href="https://annualreport.gallery/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>Gallery 98<span class="desc">안내 카드만 전문으로 모은 갤러리입니다. 수집가와 연구자가 함께 씁니다.</span></div><a href="https://gallery98.org/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+          </ul>
+        </div>
+        <div class="case-group">
+          <h3>예술작품·출판물 아카이브</h3>
+          <p style="color:var(--muted);font-size:.9rem;margin:.3rem 0 0">작품이나 출판물 한 건을 소개하는 목록입니다.</p>
+          <ul class="case-list">
+                <li><div>서울리딩룸 아카이브<span class="desc">독립 출판물과 단명자료를 탐색하는 공개 아카이브입니다. 한국어 화면입니다.</span></div><a href="https://seoulreadingroom.org/ko/archive/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>Adocs<span class="desc">국내외 예술가들의 개인 출판물을 웹에 축적해 소개합니다. 표지가 먼저 눈에 들어옵니다.</span></div><a href="https://adocs.co/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>DA-Arts<span class="desc">예술자료를 디지털로 저장해 공개합니다. 목록을 훑고 작품을 찾아보는 재미가 있습니다.</span></div><a href="https://www.daarts.or.kr/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>Stripe Press — 발전을 위한 아이디어<span class="desc">책 한 권을 한 페이지에 깊게 펼쳐 보여 줍니다. 목차와 내용이 한데 있습니다.</span></div><a href="https://press.stripe.com/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>ARCHIVE OF MATTER(S) | Yeon Sung 연성 · Studio Yeon Sung<span class="desc">예술가의 연구 작업을 검색해 볼 수 있게 모아 둔 플랫폼입니다.</span></div><a href="https://archiveofmatters.com/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>Edible Archive<span class="desc">음식 관련 자료를 모아 둔 아카이브입니다.</span></div><a href="https://ediblearchive.com/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+          </ul>
+        </div>
+        <div class="case-group">
+          <h3>기관·공공 아카이브</h3>
+          <p style="color:var(--muted);font-size:.9rem;margin:.3rem 0 0">기관이 소장 자료를 목록과 검색으로 공개하는 형태입니다.</p>
+          <ul class="case-list">
+                <li><div>LACA | Home<span class="desc">로스앤젤레스 현대 아카이브입니다. 공공 아카이브이자 도서관으로 운영됩니다.</span></div><a href="https://www.lacarchive.com/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>Digital Archives - TFI<span class="desc">페미니스트 인스티튜트의 디지털 아카이브입니다. 여성주의 문화를 기록합니다.</span></div><a href="https://www.thefeministinstitute.org/digital-archive" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>Sitterwerk Katalog<span class="desc">스위스 미술 도서관의 카탈로그입니다. 책 30,747권을 검색해 볼 수 있습니다.</span></div><a href="https://sitterwerk-katalog.ch/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+          </ul>
+        </div>
+        <div class="case-group">
+          <h3>인물 아카이브</h3>
+          <p style="color:var(--muted);font-size:.9rem;margin:.3rem 0 0">한 사람의 생애와 자료를 중심으로 모은 형태입니다.</p>
+          <ul class="case-list">
+                <li><div>:: [정성일 영화감독/영화평론가 아카이브]<span class="desc">영화감독이자 평론가 정성일의 글을 한곳에 모아 둔 개인 아카이브입니다.</span></div><a href="https://seojae.com/critic/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>The W. Ross Ashby Digital Archive<span class="desc">W. Ross Ashby의 전기와 사진, 스캔한 문서를 모아 둔 디지털 아카이브입니다.</span></div><a href="https://ashby.info/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+          </ul>
+        </div>
+        <div class="case-group">
+          <h3>실험적 인터페이스 아카이브</h3>
+          <p style="color:var(--muted);font-size:.9rem;margin:.3rem 0 0">형식이 곧 내용인 실험적 웹 아카이브입니다.</p>
+          <ul class="case-list">
+                <li><div>Experimental Jetset - Online Archive<span class="desc">암스테르담 디자인 스튜디오의 온라인 아카이브입니다. 작업 목록을 쌓는 감각을 봅니다.</span></div><a href="https://jetset.nl/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+                <li><div>Archive | LOW←TECH MAGAZINE<span class="desc">태양광으로 돌아가는 저기술 잡지의 아카이브입니다. 느리게 만들어진 웹의 모습을 볼 수 있습니다.</span></div><a href="https://solar.lowtechmagazine.com/archives/" target="_blank" rel="noopener">사례 보기 ↗</a></li>
+          </ul>
+        </div>
+        <p class="note-copy">더 많은 사례는 <a href="https://start-dam.daamable.workers.dev/" target="_blank" rel="noopener">start-dam 아카이브 ↗</a>에서 둘러볼 수 있습니다.</p>
+</p>
       </section>
     </main>
   </div>

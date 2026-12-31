@@ -96,20 +96,23 @@ function renderDetail(item) {
   const dl = document.createElement('dl');
   dl.className = 'detail';
   fields.forEach(([label, value]) => {
-    if (!value || !String(value).trim()) return;
+    const empty = !value || !String(Array.isArray(value) ? value.join(', ') : value).trim();
     const row = document.createElement('div');
     const dt = document.createElement('dt');
     dt.textContent = label;
     const dd = document.createElement('dd');
-    if (label === '출처 링크' && value) {
+    if (label === '출처 링크' && !empty) {
       const link = document.createElement('a');
       link.href = value;
       link.target = '_blank';
       link.rel = 'noopener';
       link.textContent = value;
       dd.append(link);
+    } else if (empty) {
+      dd.textContent = '없음';
+      dd.className = 'is-empty';
     } else {
-      dd.textContent = value || '-';
+      dd.textContent = value;
     }
     row.append(dt, dd);
     dl.append(row);

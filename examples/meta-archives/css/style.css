@@ -112,6 +112,7 @@ dl.detail dt { color: var(--muted); font-size: .9rem; }
 dl.detail dd { margin: 0; overflow-wrap: anywhere; }
 
 .detail-image { display: block; max-width: 100%; height: auto; margin: 1rem 0; border: 1px solid var(--line); }
+.detail dd.is-empty { color: var(--muted); }
 
 .chat-fab {
   position: fixed;
