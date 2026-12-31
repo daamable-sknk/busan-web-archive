@@ -6,49 +6,21 @@
   },
   "items": [
     {
-      "id": "arena-54874251",
-      "title": "Cyber Security and Resilience for Digital Preservation: new DPC Technology Watch Guidance Note series now on general release...",
+      "id": "site-2-joohyun",
+      "title": "Windows 95 Portfolio",
       "creator": "",
       "date": "",
       "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
+        "개인 아카이브·포트폴리오",
+        "개인",
+        "소규모",
+        "실험적 인터페이스"
       ],
-      "description": "The Digital Preservation Coalition (DPC) has today released its complete three-part Technology Watch Guidance Note series, Cyber Security and Resilience for Digital Preservation, for general public access.",
+      "description": "Windows 95 바탕화면 인터페이스로 만든 개인 포트폴리오 사이트입니다. 내 컴퓨터 폴더에 학력과 경력이 파일처럼 정리돼 있습니다.",
       "type": "Link",
       "rights": "",
       "image": "",
-      "url": "https://www.dpconline.org/news/cyber-security-twgn-series-gen-release"
-    },
-    {
-      "id": "arena-54874250",
-      "title": "ONLINE COURSE",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
-      ],
-      "description": "THE ARCHIVE IS DEAD! LONG LIVE THE ARCHIVE! // Dr. Sara Callahan",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://www.archivoplatform.com/event-details/thearchiveisdeadlonglivethearchive"
-    },
-    {
-      "id": "arena-54874249",
-      "title": "Introduction to Web Archiving at The ArQuives - The ArQuives",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "Curious about web archiving at The ArQuives? This free introductory webinar is for you.",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://arquives.ca/event/introduction-to-web-archiving/"
+      "url": "https://2-joohyun.neocities.org/"
     },
     {
       "id": "arena-54874248",
@@ -57,7 +29,9 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사",
+        "지도형"
       ],
       "description": "서울 사진첩이 기록한 서울 곳곳의 장소를 지도에서 만나보세요",
       "type": "Link",
@@ -72,7 +46,9 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사",
+        "갤러리·전시형"
       ],
       "description": "서울특별시의 기록관리 전문기관. 시정·시민기록 열람 서비스, 전시·교육·체험 서비스.",
       "type": "Link",
@@ -87,7 +63,9 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "같이 공부하는 온라인 도서관, 밤도서관. 빌리어네어 주식회사 운영 (모티브·흑막·블랙라벨 외) · 북클럽은 월간 모티브",
       "type": "Link",
@@ -102,7 +80,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "리프트를 타고 설산 정상으로, 눈을 가르며 빠르게 활강하세요. 함께 스키를 타고 날씨와 낮·밤의 변화를 즐기는 3D 온라인 스키장.",
       "type": "Link",
@@ -117,7 +95,7 @@
       "date": "",
       "subject": [
         "디자인·시각 아카이브",
-        "메타 아카이브"
+        "디자인·시각"
       ],
       "description": "From Archives is a design studio that plans and designs systems and services based on archives. We systematically organize and visualize data to curate content that spans a variety of media. We support every process driven by and dedicated to archives to ensure that meaningful records are preserved and managed over the long term.",
       "type": "Link",
@@ -131,8 +109,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "13~22대 국회 회의록에서 고함·반말·비하·모욕으로 번진 말싸움 1,831건. 의석 고함과 장내 소란, 사과 요구까지 원문 그대로.",
       "type": "Link",
@@ -147,7 +124,7 @@
       "date": "",
       "subject": [
         "웹 역사·디지털 유산",
-        "메타 아카이브"
+        "웹 역사"
       ],
       "description": "An independent web archive focused on material that predates or has otherwise evaded more mainstream archives.",
       "type": "Link",
@@ -162,7 +139,7 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "기록관리와 아카이브에 AI를 적용한 국내외 사례 모음",
       "type": "Link",
@@ -177,7 +154,8 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관",
+        "검색형"
       ],
       "description": "근대 역사자료 OCR, 번역·요약, 의미검색 서비스를 제공합니다.",
       "type": "Link",
@@ -186,58 +164,14 @@
       "url": "https://ailab.history.go.kr/"
     },
     {
-      "id": "arena-54874238",
-      "title": "Introduction to Web Archiving Webinar - The ArQuives",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "This webinar was created as a resource for anyone interested in learning the fundamentals of web and social media archiving, and how we’ve been exploring this work in a community archives setting",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://arquives.ca/introduction-to-web-archiving-webinar/"
-    },
-    {
-      "id": "arena-54874237",
-      "title": "The Tech Issue",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "잡지·미디어 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "ARCHIVIO opens its third editorial cycle: four thematic issues, each curated by a Guest Editor with deep expertise, offering access to worlds where past, present, and future converge",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://magazine.archivio.com/"
-    },
-    {
-      "id": "arena-54874234",
-      "title": "DP Spotlight January - Introducing the Global Ambassador Program - Digital Preservation Coalition",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "13 Jan 2027 at 3:00pm - 13 Jan 2027 at 4:00pm UTC",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://www.dpconline.org/events/eventdetail/884/-/dp-spotlight-january-introducing-the-global-ambassador-program"
-    },
-    {
       "id": "arena-54874233",
       "title": "Destockd",
       "creator": "",
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "검색형",
+        "대규모"
       ],
       "description": "A free, searchable archive of public domain footage from U.S. government films. Search by describing what you see — CLIP-powered visual search, not keywords.",
       "type": "Link",
@@ -252,7 +186,7 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "",
       "type": "Link",
@@ -267,7 +201,8 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관",
+        "갤러리·전시형"
       ],
       "description": "National Diet Library, Japan Official Web",
       "type": "Link",
@@ -282,7 +217,8 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "검색형",
+        "대규모"
       ],
       "description": "Search 4 million+ public domain and copyright-free images and videos by describing what you picture. Free to download and use, forever.",
       "type": "Link",
@@ -291,28 +227,13 @@
       "url": "https://arkivism.com/"
     },
     {
-      "id": "arena-54874228",
-      "title": "The Public Domain Review",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "잡지·미디어 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "Online journal and not-for-profit project dedicated to the exploration of curious and compelling works from the history of art, literature, and ideas.",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://publicdomainreview.org/"
-    },
-    {
       "id": "arena-54874226",
       "title": "Internet Archive Book Images",
       "creator": "",
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "Explore Internet Archive Book Images’s 5,313,751 photos on Flickr!",
       "type": "Link",
@@ -327,7 +248,7 @@
       "date": "",
       "subject": [
         "웹 역사·디지털 유산",
-        "메타 아카이브"
+        "웹 역사"
       ],
       "description": "A cinematheque for the Internet Archive. Free, public domain, no account.",
       "type": "Link",
@@ -342,7 +263,8 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "검색형",
+        "대규모"
       ],
       "description": "A visual search engine for discovering free images from some of the best museums in the world.",
       "type": "Link",
@@ -357,7 +279,7 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "Explore our hand-picked collection of out-of-copyright works, free for all to browse, download, and reuse. This is a living database with new images added every week.",
       "type": "Link",
@@ -372,7 +294,8 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "검색형",
+        "대규모"
       ],
       "description": "Public Work is a visual search engine for public domain content. Explore 100,000+ copyright-free images from The MET, New York Public Library, and other sources",
       "type": "Link",
@@ -381,103 +304,14 @@
       "url": "https://public.work/"
     },
     {
-      "id": "arena-54874220",
-      "title": "Catalog Record: Illuminated initial letters & ancient and... | HathiTrust Digital Library",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "대규모 통합 플랫폼",
-        "메타 아카이브"
-      ],
-      "description": "",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://catalog.hathitrust.org/Record/102145940"
-    },
-    {
-      "id": "arena-54874218",
-      "title": "The book of ornamental alphabets, ancient and mediaeval, from the eighth century, with numerals; including Gothic; church te...",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "디자인·시각 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "Library’s copy lacks plate 50",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://archive.org/details/bookofornamental00dela"
-    },
-    {
-      "id": "arena-54874217",
-      "title": "Guide for new Archive-It users",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "정부·공공 웹 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "OverviewEstimated reading and video time: 90 minutesWelcome to Archive-It! Archive-It is a web archiving service where you can curate your own content and run your own crawls, then describe and sh…",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://support.archive-it.org/hc/en-us/articles/360041250172-Guide-for-new-Archive-It-users"
-    },
-    {
-      "id": "arena-54874216",
-      "title": "FAQs - Churchill Archives Centre",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "The answers to frequently asked questions about visiting the Archives Centre, searching our collections and obtaining copies.",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://archives.chu.cam.ac.uk/archive-faqs/"
-    },
-    {
-      "id": "arena-54874214",
-      "title": "The Interdisciplinary Archives by Anissa Emenike — Churchill Archives Centre",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://www.chuarchivestories.uk/stories/the-interdisciplinary-archives"
-    },
-    {
-      "id": "arena-54874212",
-      "title": "Archives in Dialogue: Imagined, Lived, Erased: Archiving Cities in Motion",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "On December 2, 2026, the Kevorkian Center hosted the fifth session of Archives in Dialogue, a webinar series that explores the transnational intersections of archiving, community activism, and knowledge production across the MENA region and the United States. This webinar brought together three institutions that archive cities in motion from different directions.",
-      "type": "Embed",
-      "rights": "",
-      "image": "",
-      "url": "https://www.youtube.com/watch?v=yiGFTudk85E"
-    },
-    {
       "id": "arena-54874210",
       "title": "강제동원 아카이브-피해자의 목소리",
       "creator": "",
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "강제동원의 역사와 피해 양상, 피해자들의 진상규명과 권리 회복을 위해 이어온 활동을 기록합니다. 태평양전쟁피해자보상추진협의회가 축적해 온 피해자 사료와 소송 투쟁, 한일 시민 연대의 역사를 살펴봅니다.",
       "type": "Link",
@@ -492,7 +326,9 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사",
+        "지도형"
       ],
       "description": "지역의 이야기와 장소를 담은 마을지도를 만나보세요. 매드맵에서 마을지도와 동네의 기록을 살펴보고 나만의 로컬 여행을 시작해 보세요.",
       "type": "Link",
@@ -501,28 +337,14 @@
       "url": "https://madmap.co.kr/"
     },
     {
-      "id": "arena-54874208",
-      "title": "Seoul Culture Library",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "잡지·미디어 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "A curated magazine of Seoul’s best places, events and people",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://www.seoulculturelibrary.kr/"
-    },
-    {
       "id": "arena-54874206",
       "title": "EPA archive search",
       "creator": "",
       "date": "",
       "subject": [
         "정부·공공 웹 아카이브",
-        "메타 아카이브"
+        "공공",
+        "검색형"
       ],
       "description": "Search what the Wayback Machine holds from the websites of the United States Environmental Protection Agency (EPA): www.epa.gov (http://www.epa.gov), its web archive archive.epa.gov (which EPA says will retire on December 31, 2026), and the three EPA snapshot sites.",
       "type": "Link",
@@ -531,43 +353,15 @@
       "url": "https://wayback-labs.sf.archive.org/epa/"
     },
     {
-      "id": "arena-54874205",
-      "title": "Data Research Center",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "The Data Research Center is ISAC’s hub for research data, digital infrastructure, archival systems, and computational methods, helping scholars transform specialized evidence into durable, accessible",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://isac.uchicago.edu/research-projects/data-research-center"
-    },
-    {
-      "id": "arena-54874204",
-      "title": "Make a donation",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "The BFI National Archive is home to the world’s most significant collection of film and television, with millions of items from the late 1900s to today.",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://stories.bfi.org.uk/buy-a-can/"
-    },
-    {
       "id": "arena-54874203",
       "title": "대전역사자료관",
       "creator": "",
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사",
+        "갤러리·전시형"
       ],
       "description": "대전광역시, 대전시청, 대전광역시청, 대전의역사 기록모음",
       "type": "Link",
@@ -582,7 +376,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "The Smithsonian Institution Archives captures, preserves, and makes available the history of the Smithsonian.",
       "type": "Link",
@@ -591,43 +385,16 @@
       "url": "https://siarchives.si.edu/"
     },
     {
-      "id": "arena-54175669",
-      "title": "디지털로 탄생",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "개인 아카이브·포트폴리오",
-        "메타 아카이브"
-      ],
-      "description": "",
-      "type": "Image",
-      "rights": "",
-      "image": "",
-      "url": "https://borndigital.neocities.org/"
-    },
-    {
-      "id": "arena-53434688",
-      "title": "관심사 — 한용파 전산사무국",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "개인 아카이브·포트폴리오",
-        "메타 아카이브"
-      ],
-      "description": "174개",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://hanzeon.computer/interests"
-    },
-    {
       "id": "arena-53295839",
       "title": "ARCHIVE OF MATTER(S) | Yeon Sung 연성 · Studio Yeon Sung",
       "creator": "",
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "검색형",
+        "소규모"
       ],
       "description": "Artistic research platform by artist-researcher Yeon Sung (연성), working — on, with, and through — Matter(s)",
       "type": "Link",
@@ -642,7 +409,9 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "hallointer.net is a platform for contemporary internet.",
       "type": "Link",
@@ -657,7 +426,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "울산 HD FC의 경기 결과와 선수 · 감독 기록, 순위, 역대 기록을 제공하는 기록 아카이브입니다.",
       "type": "Link",
@@ -672,7 +442,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "",
       "type": "Link",
@@ -687,7 +458,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "",
       "type": "Link",
@@ -702,7 +474,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "",
       "type": "Link",
@@ -717,7 +490,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "",
       "type": "Link",
@@ -732,7 +505,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "",
       "type": "Link",
@@ -747,7 +521,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "",
       "type": "Link",
@@ -761,8 +536,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "오픈채팅·Threads에서 수집한 공공부문 AI 전환(AX) 사례 아카이브 — 4축 성숙도 평가와 챔피언 기록",
       "type": "Link",
@@ -777,7 +551,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "강원학 아카이브 시스템, 평화와 번영 강원시대, 강원도 정체성 확립과 미래가치 구현",
       "type": "Link",
@@ -792,7 +567,9 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동",
+        "갤러리·전시형"
       ],
       "description": "북한인권라키비움은 현재도 계속되고 있는 북한인권피해를 조사, 기록, 보존하는 북한인권복합자료전시관입니다.",
       "type": "Link",
@@ -807,7 +584,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "KBS",
       "type": "Link",
@@ -822,7 +600,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "국립국악원, 국립극장, 국립무형유산원, 한국문화예술위원회 4개 기관의 공연예술 아카이브 (K-판 K-PAAN)",
       "type": "Link",
@@ -837,7 +616,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "04383 서울시 용산구 서빙고로 137 국립중앙박물관 고객지원센터 (전화) 02-2077-9623 (이메일) hrlimlim@korea.kr",
       "type": "Link",
@@ -846,28 +625,14 @@
       "url": "https://www.emuseum.go.kr/main"
     },
     {
-      "id": "arena-51889809",
-      "title": "링크 — Korea Interior Map",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "디자인·시각 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "국내 건축·인테리어·가구 디자이너를 위한 데이터 아카이브. 업체 링크, 지도, 자료.",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://koreainteriormap.com/links"
-    },
-    {
       "id": "arena-51868968",
       "title": "울산산재사망노동자기록관",
       "creator": "",
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "산재로 희생된 노동자들을 기억하고 더 안전한 일터를 만들기 위한 기억 공간입니다.",
       "type": "Link",
@@ -882,7 +647,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "",
       "type": "Link",
@@ -897,7 +662,9 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사",
+        "지도형"
       ],
       "description": "K-조각 여행 지도 K-Sculpture Travel Map",
       "type": "Link",
@@ -912,7 +679,9 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "창작 도구와 원리의 아카이빙. 현 @hyun2xyz.",
       "type": "Link",
@@ -927,7 +696,8 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "검색형",
+        "대규모"
       ],
       "description": "18 million and counting. At HathiTrust, we are stewards of the largest digitized collection of knowledge allowable by copyright law. Why? To empower scholarly research, create transparency, and inspire curiosity.",
       "type": "Link",
@@ -942,7 +712,7 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "",
       "type": "Image",
@@ -957,7 +727,9 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "예술자료 디지털 정보저장소 DA-Arts 한국예술디지털아카이브",
       "type": "Link",
@@ -972,7 +744,8 @@
       "date": "",
       "subject": [
         "개인 아카이브·포트폴리오",
-        "메타 아카이브"
+        "개인",
+        "소규모"
       ],
       "description": "Hokma Gim, 호크마김 Painter, Contemporary Artist Based in Seoul",
       "type": "Link",
@@ -987,7 +760,7 @@
       "date": "",
       "subject": [
         "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "검색형"
       ],
       "description": "The Unsent Project is a collection of unsent text messages to first loves. Search for your name or read submissions in the archive.",
       "type": "Link",
@@ -1002,7 +775,8 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "검색형",
+        "대규모"
       ],
       "description": "The UN System Data Commons platform integrates authoritative SDG data from across the UN System into a public repository with a user-friendly interface and an advanced natural language search functionality. This data analysis and exploration tool is the product of an ongoing effort by the United Nations Statistics Division, supported by Google’s Data Commons and funded by Google.org, with the ultimate goal of making authoritative data from the UN --including SDG data-- more accessible to the public.",
       "type": "Link",
@@ -1017,7 +791,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "",
       "type": "Text",
@@ -1032,7 +807,9 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "Seoul Reading Room의 독립 예술 출판물과 단명자료를 탐색하는 공개 아카이브.",
       "type": "Link",
@@ -1047,7 +824,9 @@
       "date": "",
       "subject": [
         "디자인·시각 아카이브",
-        "메타 아카이브"
+        "디자인·시각",
+        "갤러리·전시형",
+        "검색형"
       ],
       "description": "An archive of 3,000+ vintage corporate annual report covers, 1945–1991. Searchable by decade, industry, color, and what’s pictured on each cover.",
       "type": "Link",
@@ -1062,7 +841,7 @@
       "date": "",
       "subject": [
         "디자인 영감·레퍼런스 (경계)",
-        "메타 아카이브"
+        "디자인 영감"
       ],
       "description": "フライヤー・チラシ・DMのデザイン作例を集めた参考サイト。紙媒体のグラフィックデザインの参考に。",
       "type": "Link",
@@ -1077,7 +856,7 @@
       "date": "",
       "subject": [
         "디자인·시각 아카이브",
-        "메타 아카이브"
+        "디자인·시각"
       ],
       "description": "Sol Design Archive is an online archive of design with a focus on 20th century Portuguese graphic design and illustration but a voracious appetite for the full breadth of visual expression.",
       "type": "Link",
@@ -1092,7 +871,7 @@
       "date": "",
       "subject": [
         "디자인·시각 아카이브",
-        "메타 아카이브"
+        "디자인·시각"
       ],
       "description": "A virtual design archive built by everyone about everyone for everyone.",
       "type": "Link",
@@ -1107,7 +886,8 @@
       "date": "",
       "subject": [
         "디자인·시각 아카이브",
-        "메타 아카이브"
+        "디자인·시각",
+        "검색형"
       ],
       "description": "Malaysia Design Archive’s Online Database",
       "type": "Link",
@@ -1122,7 +902,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "",
       "type": "Image",
@@ -1137,7 +917,7 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "User contributed collections",
       "type": "Link",
@@ -1152,7 +932,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "국립국악원 아카이브",
       "type": "Link",
@@ -1166,8 +946,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "Pull any case from the shelf, explore all 1,327 editions, and share the four films you would take home.",
       "type": "Link",
@@ -1182,7 +961,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "",
       "type": "Link",
@@ -1197,7 +977,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "전국철도노동조합 아카이브",
       "type": "Link",
@@ -1212,7 +993,8 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "지도형",
+        "실험적 인터페이스"
       ],
       "description": "Sunset Blvd & North Fairfax Avenue, LA, 1985, as photographed by Ed Ruscha and archived by the Getty.",
       "type": "Link",
@@ -1227,7 +1009,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "Explore the archive",
       "type": "Link",
@@ -1242,7 +1024,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "국가유산 디지털 서비스,대국민 공개 통한 과거/현재/미래 공존의 가치를 디지털로 담다. 역사의 숨결을 지키고 미래의 가치를 더합니다. 국가유산 가치 창출을 위한 데이터",
       "type": "Link",
@@ -1257,7 +1040,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "BBC Sound Effects",
       "type": "Link",
@@ -1266,28 +1049,14 @@
       "url": "https://sound-effects.bbcrewind.co.uk/"
     },
     {
-      "id": "arena-48162584",
-      "title": "업무 및 조직 구조 - 연방 기록 보관소",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "Tasks and Structure",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://www.bundesarchiv.de/en/stasi-records-archive/tasks-and-structure/"
-    },
-    {
       "id": "arena-48128343",
       "title": "klux625archive.com",
       "creator": "",
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "기억을 잇고, 우정을 잇다 — 작은 나라의 큰 헌신",
       "type": "Link",
@@ -1302,7 +1071,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "Please prove that you are human.",
       "type": "Link",
@@ -1317,7 +1087,8 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관",
+        "검색형"
       ],
       "description": "Labor Archives of Washington (LAW) Preserving the Voices of Labor Discover the past, empower the present, and shape the future with the Labor Archives of Washington. A unit of the Special Collections of the University of Washington Libraries, the Labor Archives is a collaborative project of the Harry Bridges Center for Labor Studies and the University of Washington Libraries. Initial funding for the Archives came largely from the labor movement; the contributions of dozens of unions and hundreds of individuals…",
       "type": "Link",
@@ -1332,7 +1103,8 @@
       "date": "",
       "subject": [
         "개인 아카이브·포트폴리오",
-        "메타 아카이브"
+        "개인",
+        "소규모"
       ],
       "description": "Sabrina Sommer is an art director, graphic designer, type designer, and digital expressionist living and working in Brooklyn, NY.",
       "type": "Link",
@@ -1341,28 +1113,13 @@
       "url": "https://sabsommer.com/"
     },
     {
-      "id": "arena-47963887",
-      "title": "테러의 지형 | 테러의 지형",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "Wir verwenden Cookies. Einige sind notwendig für die Funktion der Webseite, andere helfen uns, die Webseite zu verbessern. Um unseren eigenen Ansprüchen beim Datenschutz gerecht zu werden, erfassen wir lediglich anonymisierte Nutzerdaten mit „Matomo“, ohne dass Cookies zum Einsatz kommen. Um unser Internetangebot für Sie ansprechender zu gestalten, binden wir außerdem externe Inhalte ein.",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://www.topographie.de/ausstellungen/topographie-des-terrors"
-    },
-    {
       "id": "arena-47963638",
       "title": "국립국회도서관 동일본대지진자료실",
       "creator": "",
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "国立国会図書館東日本大震災アーカイブでは、東日本大震災に関連する音声・動画、写真、ウェブ情報等を包括的に検索できます。",
       "type": "Link",
@@ -1377,7 +1134,9 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관",
+        "지도형",
+        "검색형"
       ],
       "description": "Our Marathon is a crowdsourced archive of pictures, videos, stories, and social media related to the Boston Marathon; the bombing on April 15, 2013; the subsequent search, capture, and trial of the individuals who planted the bombs; and the city’s healing process. Our Marathon allows the public to explore not only what happened during the event, but also how the event was experienced by Bostonians, visitors to the city, and those many members of the “Boston diaspora” who were far away but deeply engaged in the unfolding events. The archive serves as a long-term memorial, preserving these records for students and researchers, providing future historians with invaluable, local windows into an important national event. The project was originally founded in April 2013 by faculty and students affiliated with the NULab for Texts, Maps, and Networks in the College of Social Sciences and Humanities, and since September 2014 the Digital Scholarship Group at Northeastern University Libraries has managed the site and its long-term migration and preservation.",
       "type": "Link",
@@ -1392,7 +1151,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "",
       "type": "Link",
@@ -1407,7 +1167,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "사용자 참여형 데이터 시각화 콘텐츠",
       "type": "Link",
@@ -1422,7 +1183,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "",
       "type": "Link",
@@ -1437,7 +1199,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "",
       "type": "Image",
@@ -1452,7 +1215,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "공익제보 아카이브는 참여연대 공익제보지원센터에서 운영하는 공익제보 데이터베이스로, 우리 사회를 더 나은 곳으로 이끈 공익제보 사건들과 공익제보자들을 기록합니다.",
       "type": "Link",
@@ -1467,7 +1231,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "analog audio tape cassette nostalgia - tapedeck.org is a project to showcase the amazing beauty and weirdness found in the designs of the common audio tape cassette",
       "type": "Link",
@@ -1482,7 +1246,7 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "",
       "type": "Link",
@@ -1497,7 +1261,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "esolangs, esoplatforms, esosystems, and all that break from the norms of computing",
       "type": "Link",
@@ -1512,7 +1276,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "서울 강서구의 역사와 문화, 사람과 장소, 생활사와 구술생애사를 기록·수집·연구·공개하는 지역 아카이브입니다. 강서구의 기억을 시민과 함께 기록하고 공유합니다.",
       "type": "Link",
@@ -1527,7 +1292,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "ReelSwap - The platform for physical media collectors",
       "type": "Link",
@@ -1542,7 +1307,7 @@
       "date": "",
       "subject": [
         "디자인·시각 아카이브",
-        "메타 아카이브"
+        "디자인·시각"
       ],
       "description": "The global reference for high-sensitivity graphics.",
       "type": "Link",
@@ -1556,8 +1321,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "나의 동료들에게: I am writing to you Without Frame! W/O F. 2026.3.20....2026.6.28.",
       "type": "Link",
@@ -1572,7 +1336,8 @@
       "date": "",
       "subject": [
         "개인 아카이브·포트폴리오",
-        "메타 아카이브"
+        "개인",
+        "소규모"
       ],
       "description": "An evolving collection of windows — lit interiors and the lives glimpsed through them.",
       "type": "Link",
@@ -1587,7 +1352,8 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "검색형",
+        "대규모"
       ],
       "description": "Міжархівний пошуковий портал",
       "type": "Link",
@@ -1602,7 +1368,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "",
       "type": "Link",
@@ -1617,7 +1383,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "",
       "type": "Text",
@@ -1631,8 +1397,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "If you want to lace shoes, tie shoes or learn about shoelaces, “Ian’s Shoelace Site” is the place!",
       "type": "Link",
@@ -1647,7 +1412,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "",
       "type": "Link",
@@ -1662,7 +1427,8 @@
       "date": "",
       "subject": [
         "개인 아카이브·포트폴리오",
-        "메타 아카이브"
+        "개인",
+        "소규모"
       ],
       "description": "이곳은 정성일 영화감독/영화평론가와 관련된 정보를 모은 김석영의 개인 홈페이지입니다.",
       "type": "Link",
@@ -1677,7 +1443,7 @@
       "date": "",
       "subject": [
         "웹 역사·디지털 유산",
-        "메타 아카이브"
+        "웹 역사"
       ],
       "description": "Nieuwe pagina geladen",
       "type": "Link",
@@ -1692,7 +1458,9 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "",
       "type": "Link",
@@ -1706,8 +1474,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "REFERENCE.POINT",
       "type": "Link",
@@ -1722,7 +1489,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "30 747 Bücher",
       "type": "Link",
@@ -1737,7 +1504,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "",
       "type": "Image",
@@ -1746,28 +1513,13 @@
       "url": "https://biblio-graph.org/public/"
     },
     {
-      "id": "arena-46381175",
-      "title": "원격 기록 보관 담당자 - 드 아펠 암스테르담",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "…",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://www.deappel.nl/en/archive/500-the-remote-archivist"
-    },
-    {
       "id": "arena-46219543",
       "title": "KOREAN WAR ARCHIVES",
       "creator": "",
       "date": "",
       "subject": [
         "정부·공공 웹 아카이브",
-        "메타 아카이브"
+        "공공"
       ],
       "description": "",
       "type": "Link",
@@ -1782,7 +1534,8 @@
       "date": "",
       "subject": [
         "디자인·시각 아카이브",
-        "메타 아카이브"
+        "디자인·시각",
+        "검색형"
       ],
       "description": "A searchable archive of typographic design, indexed by typeface, format, and topic.",
       "type": "Link",
@@ -1797,7 +1550,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "",
       "type": "Text",
@@ -1812,7 +1565,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "",
       "type": "Link",
@@ -1827,7 +1580,8 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관",
+        "갤러리·전시형"
       ],
       "description": "Gordon Matta-Clark, OPEN HOUSE, 112 Greene Street Gallery, New York, 1972",
       "type": "Link",
@@ -1842,22 +1596,7 @@
       "date": "",
       "subject": [
         "정부·공공 웹 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "",
-      "type": "Text",
-      "rights": "",
-      "image": "",
-      "url": ""
-    },
-    {
-      "id": "arena-45937185",
-      "title": "Mane Tatulyan",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "개인 아카이브·포트폴리오",
-        "메타 아카이브"
+        "공공"
       ],
       "description": "",
       "type": "Text",
@@ -1872,7 +1611,7 @@
       "date": "",
       "subject": [
         "정부·공공 웹 아카이브",
-        "메타 아카이브"
+        "공공"
       ],
       "description": "",
       "type": "Link",
@@ -1887,7 +1626,9 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동",
+        "검색형"
       ],
       "description": "The Feminist Institute is documenting feminist contributions to culture by preserving and digitizing archival materials for students, researchers, and the public to access.",
       "type": "Link",
@@ -1902,7 +1643,8 @@
       "date": "",
       "subject": [
         "디자인 영감·레퍼런스 (경계)",
-        "메타 아카이브"
+        "디자인 영감",
+        "검색형"
       ],
       "description": "The worlds biggest and best curation of sponsored Instagram stories. Find fresh and unique video and design inspiration as a marketeer or social media manager across categories like fashion, simple, illustration, testimonial, food, SaaS and many more.",
       "type": "Link",
@@ -1917,7 +1659,7 @@
       "date": "",
       "subject": [
         "웹 역사·디지털 유산",
-        "메타 아카이브"
+        "웹 역사"
       ],
       "description": "A guide for surfing the creative web. Discover illustration, design, art, photography, 3D, type, videos, websites, music, & reading.",
       "type": "Link",
@@ -1932,7 +1674,7 @@
       "date": "",
       "subject": [
         "디자인·시각 아카이브",
-        "메타 아카이브"
+        "디자인·시각"
       ],
       "description": "Documenting visual trends in graphic design since 2011.",
       "type": "Link",
@@ -1947,7 +1689,9 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "Nonstandard type specimens showcasing unorthodox typefaces.",
       "type": "Link",
@@ -1962,7 +1706,7 @@
       "date": "",
       "subject": [
         "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "검색형"
       ],
       "description": "",
       "type": "Link",
@@ -1977,7 +1721,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "Los Angeles Contemporary Archive (LACA) is a public archive and library dedicated to contemporary art-making.",
       "type": "Link",
@@ -1992,7 +1737,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "",
       "type": "Image",
@@ -2007,7 +1752,8 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "지도형",
+        "실험적 인터페이스"
       ],
       "description": "An internet map…",
       "type": "Link",
@@ -2022,7 +1768,9 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "꿈꾸는 이의 신음일까. 참을 수 없는 슬픔의 탄식일까. 이미지를 보여 주기에 앞서, 샤클린 얀센의 〈6주 후〉는 누군가의 울음 섞인 숨소리, 그 파열음으로 영화의 문을 열어젖힌다. 소리의 정체는 엄마 마르타의 임종을 지켜보던 딸 로레의 것임을 금세 알 수 있다. 죽음이라는 커다란 사건 앞에서 무력해질 수밖에 없는 자의 리액션이자 달리 방도가 없는 이의 유일한 액션에 가깝다. 영화는 엄마라는 커다란 존재의 상실 앞에 서 있는 로레를 통해 죽음 이후의 시간을 담담하게 그려 나간다. 과연, 어떻게 해야만 사랑하는 이와 잘, 충분히, 정확하게 작별할 수 있을까. 그런 게 가능하기는 한 것일까. 누구도 피해 갈 수 없는 질문 앞에서 영화는 소란 떨지 않고 시종 차분하게, 하지만, 신중하고 진중하게 시간을 보내고, 시간을 기다린다.",
       "type": "Link",
@@ -2037,7 +1785,8 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관",
+        "검색형"
       ],
       "description": "",
       "type": "Link",
@@ -2052,7 +1801,7 @@
       "date": "",
       "subject": [
         "정부·공공 웹 아카이브",
-        "메타 아카이브"
+        "공공"
       ],
       "description": "",
       "type": "Text",
@@ -2067,7 +1816,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "",
       "type": "Link",
@@ -2082,7 +1832,8 @@
       "date": "",
       "subject": [
         "디자인·시각 아카이브",
-        "메타 아카이브"
+        "디자인·시각",
+        "갤러리·전시형"
       ],
       "description": "100 Films 100 Posters는 2015년 시작된 영화 포스터 전시 겸 이벤트로 전주국제영화제에서 상영되는 영화 중 100편의 영화를 선정해 100명의 그래픽 디자이너가 각각 영화 포스터를 만들어 내는 행사이다. 그렇게 만들어진 100점의 영화 포스터는 영화제 기간 중 거리, 갤러리에서 전시된다.",
       "type": "Link",
@@ -2097,7 +1848,9 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관",
+        "갤러리·전시형",
+        "검색형"
       ],
       "description": "Explore and search our free online databases for Australian printmakers and other creators, prints (26,000 images), print exhibitions, bibliographies, biographies and news.",
       "type": "Link",
@@ -2112,7 +1865,8 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "검색형",
+        "실험적 인터페이스"
       ],
       "description": "Where dead ends become creative opportunities. Find inspiration for your next 404 page design with our curated collection of error pages that transform user frustration into delightful experiences. Fresh ideas for designers who refuse to let a 404 be boring. Here for all those lost pages waiting to be found.",
       "type": "Link",
@@ -2127,7 +1881,8 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "검색형",
+        "실험적 인터페이스"
       ],
       "description": "Obscure tape finds and their stories",
       "type": "Link",
@@ -2142,7 +1897,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "A collection of play in unlikely places. Games about unusual things. Unexpected encounters — curated by Imagination of Things.",
       "type": "Link",
@@ -2157,7 +1912,7 @@
       "date": "",
       "subject": [
         "정부·공공 웹 아카이브",
-        "메타 아카이브"
+        "공공"
       ],
       "description": "広島原爆の実相を世界につたえる多元的デジタルアーカイブズ",
       "type": "Link",
@@ -2172,7 +1927,8 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "지도형",
+        "실험적 인터페이스"
       ],
       "description": "",
       "type": "Link",
@@ -2187,7 +1943,8 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관",
+        "검색형"
       ],
       "description": "",
       "type": "Text",
@@ -2202,7 +1959,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "16개 대학 59명 신진작가의 시선으로 바라본 세계. 2026.3.14–5.10",
       "type": "Link",
@@ -2217,7 +1974,8 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관",
+        "검색형"
       ],
       "description": "The Anthropocene Commons (AC) is a network of researchers, educators, activists, artists and scientists from all over the world working on the Anthropocene, the current time period in which human activities have fundamentally changed the planet. By commoning our skills, knowledge, and resources, the community imagines and explores practices of transformative pedagogies and collective action.",
       "type": "Link",
@@ -2232,7 +1990,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "벗(but)은 예술과 인류학, 그 경계를 넘나드는 글을 공유하는 플랫폼입니다.",
       "type": "Link",
@@ -2246,8 +2005,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "ASIA",
       "type": "Link",
@@ -2262,7 +2020,9 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "Afoolzerrand is the world’s foremost expert in chocolate milk. Chocolate milk reviews and video blogs from around the world.",
       "type": "Link",
@@ -2277,7 +2037,7 @@
       "date": "",
       "subject": [
         "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "검색형"
       ],
       "description": "Find a list of all paintings done by Bob Ross in ‘The Joy of Painting’ TV show.",
       "type": "Link",
@@ -2292,7 +2052,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "",
       "type": "Image",
@@ -2307,7 +2067,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "",
       "type": "Image",
@@ -2316,28 +2076,13 @@
       "url": "https://www.zeeuwsarchief.nl/en/"
     },
     {
-      "id": "arena-44963345",
-      "title": "Godly - Astronomically good web design inspiration",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "디자인 영감·레퍼런스 (경계)",
-        "메타 아카이브"
-      ],
-      "description": "A hand-picked curation of over 1,000 of the best AI, Web3, portfolio, and other outstanding websites on the Internet.",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://godly.website/"
-    },
-    {
       "id": "arena-44955810",
       "title": "Global Fandom",
       "creator": "",
       "date": "",
       "subject": [
         "웹 역사·디지털 유산",
-        "메타 아카이브"
+        "웹 역사"
       ],
       "description": "Global Fandom is a living archive dedicated to the memories, moments, and culture of football fandom worldwide.",
       "type": "Link",
@@ -2352,7 +2097,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "The Virgil Abloh Archive™ — a collection of over 20,000 objects from Virgil’s creative practice.",
       "type": "Link",
@@ -2367,7 +2112,7 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "가장 큰 온라인 음악 데이터베이스인 Discogs에서 음악을 발견해보세요. 마켓플레이스에서 수집가들과 음악을 구매하고 판매하세요.",
       "type": "Link",
@@ -2382,7 +2127,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "예술자료 디지털 정보저장소 DA-Arts 한국예술디지털아카이브",
       "type": "Link",
@@ -2397,7 +2142,8 @@
       "date": "",
       "subject": [
         "디자인 영감·레퍼런스 (경계)",
-        "메타 아카이브"
+        "디자인 영감",
+        "갤러리·전시형"
       ],
       "description": "Explore the best in web design at Site of Sites. Discover inspiration, trends, and insights. Submit your website for consideration to join our curated design gallery and collections",
       "type": "Link",
@@ -2411,8 +2157,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "한국의 간판을 아카이빙합니다",
       "type": "Link",
@@ -2427,7 +2172,7 @@
       "date": "",
       "subject": [
         "웹 역사·디지털 유산",
-        "메타 아카이브"
+        "웹 역사"
       ],
       "description": "Web Design Museum exhibits thousands of screenshots and videos of websites, apps, software, and Flash games from the 1990s to the late 2000s.",
       "type": "Link",
@@ -2442,7 +2187,10 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동",
+        "갤러리·전시형",
+        "검색형"
       ],
       "description": "Gallery 98 is for collectors and researchers. We specialize in announcement cards, posters, publications and other art ephemera from the 1960s–2000s.",
       "type": "Link",
@@ -2457,7 +2205,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "2024년 12월 3일에 갑작스럽게 선포된 계엄령 이후 열렸던 집회에는 가지각색의 깃발들이 하늘을 가득 채웠습니다. 이 소란이 정리된다면 깃발들을 더는 볼 수 없게 되겠죠. 아쉬운 마음에 깃발들이 웹에서 펄럭이는 아카이빙 사이트를 만들었습니다.",
       "type": "Link",
@@ -2472,7 +2221,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "DADA(Digital Archiving for Digital Archive)는 세상의 모든 디지털 아카이브 사례를 모으고 국가별, 시기별, 주제별로 분류하여 디지털 아카이브에 관심이 있는 많은 이들에게 서비스하고자 만들어진 웹 라이브러리입니다. DADA는 ‘누구나 쉽게 디지털 아카이브를 구축하고 관리할 수 있도록 도와주는 디지털 아카이브 솔루션’ 아카이브센터가 만들고 운영합니다.",
       "type": "Link",
@@ -2487,7 +2237,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "제주특별자치도 제주시 명림로 430 제주 4·3 평화기념관 4층 Tel 064-723-4354,4301 Fax 064-723-4303",
       "type": "Link",
@@ -2502,7 +2253,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "",
       "type": "Image",
@@ -2517,7 +2269,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "군인권센터 활동가들이 직접 기록한 내란 재판의 모든 것 - 내란대장경(內亂大藏經)",
       "type": "Link",
@@ -2532,7 +2285,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "Herbal Archive is a living index of botanical image-making, documenting creative and scientific methods for preserving and visualizing plant life.",
       "type": "Link",
@@ -2547,7 +2301,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "",
       "type": "Link",
@@ -2562,7 +2317,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "4·3 통일의 길 마중물은 2017년부터 한라산과 중산간 오름의 4·3 유적·유물을 발굴·조사하며, 잊힌 기억을 되살리고 지역 공동체의 집단기억과 정체성 회복을 이어가고 있습니다.",
       "type": "Link",
@@ -2577,7 +2333,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "We explore technology to enhance Library access, collaborate with creators and staff, and openly share our datasets, code, and tools.",
       "type": "Link",
@@ -2592,7 +2348,9 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동",
+        "검색형"
       ],
       "description": "The Feminist Institute is documenting feminist contributions to culture by preserving and digitizing archival materials for students, researchers, and the public to access.",
       "type": "Link",
@@ -2607,7 +2365,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "경기도 마을공동체의 활동 정보와 시각화 자료를 제공합니다.",
       "type": "Link",
@@ -2622,7 +2381,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "",
       "type": "Link",
@@ -2636,8 +2396,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "大島てる物件公示サイトです。これらを取引する際には注意しましょう。",
       "type": "Link",
@@ -2646,28 +2405,15 @@
       "url": "https://www.oshimaland.co.jp/"
     },
     {
-      "id": "arena-44214142",
-      "title": "잡지 아카이브 | 뉴요커 | 뉴요커",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "잡지·미디어 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "Browse the archive for classic articles and cartoons and hidden gems from over ten decades of The New Yorker.",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://www.newyorker.com/archive"
-    },
-    {
       "id": "arena-44161821",
       "title": "K-DOCS LIST",
       "creator": "",
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "",
       "type": "Link",
@@ -2676,28 +2422,15 @@
       "url": "http://www.kdoclist.com/"
     },
     {
-      "id": "arena-44088643",
-      "title": "Welcome - UW Ethnomusicology Archives - Library Guides at University of Washington Libraries",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "기관 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "The UW Eth­no­mu­si­col­ogy Archives has been col­lecting and curating unique ethnographic music recordings, films, and video since 1962. This guide has essential information about the UW Ethnomusicology Archives’ collections.",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://guides.lib.uw.edu/archives?utm_content=link_in_bio"
-    },
-    {
       "id": "arena-44027879",
       "title": "*A continuous present and using everything and beginning again.* (GS)",
       "creator": "",
       "date": "",
       "subject": [
         "개인 아카이브·포트폴리오",
-        "메타 아카이브"
+        "개인",
+        "검색형",
+        "소규모"
       ],
       "description": "Designing Writing is an ongoing research on the materiality of language and on the library as a living organism.",
       "type": "Link",
@@ -2712,7 +2445,7 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "Découvrez les fonds audios et vidéos à consulter gratuitement, des articles qui éclairent l’actualité, les activités de l’INA, ses rendez-vous, ses formations et bien plus encore !",
       "type": "Link",
@@ -2727,7 +2460,7 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "Gallica est la bibliothèque numérique de la BnF et de ses partenaires. Elle offre un accès libre et gratuit à plusieurs millions de documents numérisés de toutes époques et de tous supports.",
       "type": "Link",
@@ -2742,7 +2475,8 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "검색형",
+        "실험적 인터페이스"
       ],
       "description": "Discover thousands of classic and modern ASCII artworks, borders, patterns, animations, and text art. Find banners, dividers, icons, and more.",
       "type": "Link",
@@ -2757,7 +2491,7 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "",
       "type": "Image",
@@ -2766,28 +2500,13 @@
       "url": "https://www.europeana.eu/en"
     },
     {
-      "id": "arena-43543349",
-      "title": "건축의 아카이브 해제 — 심포지엄 + 워크숍",
-      "creator": "",
-      "date": "",
-      "subject": [
-        "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
-      ],
-      "description": "Unarchiving Architecture is a three-day academic event at ETH Zurich (18–20 Feb 2026), featuring a workshop and symposium on architectural heritage research.",
-      "type": "Link",
-      "rights": "",
-      "image": "",
-      "url": "https://unarchivingarchitecture.ethz.ch/?utm_content=link_in_bio"
-    },
-    {
       "id": "arena-43474428",
       "title": "한국문학 비평 아카이브 | 문학DB : 아카이브",
       "creator": "",
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "아카이브,한국문학 비평 아카이브 | 문학DB",
       "type": "Link",
@@ -2802,7 +2521,7 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "대규모"
       ],
       "description": "Wiki for Arts and Studies",
       "type": "Link",
@@ -2817,7 +2536,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "archive intro",
       "type": "Link",
@@ -2832,7 +2551,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "",
       "type": "Image",
@@ -2847,7 +2566,8 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관",
+        "검색형"
       ],
       "description": "Virtual access to Letterform Archive’s collection of lettering, typography, and graphic design.",
       "type": "Link",
@@ -2862,7 +2582,7 @@
       "date": "",
       "subject": [
         "디자인·시각 아카이브",
-        "메타 아카이브"
+        "디자인·시각"
       ],
       "description": "CMF HOW’S는 디자인주도 제조혁신을 위한 CMF(Color, Material, Finishing) 아카이브 입니다. 소재에서부터 성형, 가공, 표면처리까지 다양한 전문기업의 정보, 샘플등을 만나보실 수 있습니다.",
       "type": "Link",
@@ -2877,7 +2597,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "",
       "type": "Image",
@@ -2892,7 +2612,8 @@
       "date": "",
       "subject": [
         "대규모 통합 플랫폼",
-        "메타 아카이브"
+        "검색형",
+        "대규모"
       ],
       "description": "",
       "type": "Link",
@@ -2907,7 +2628,9 @@
       "date": "",
       "subject": [
         "개인 아카이브·포트폴리오",
-        "메타 아카이브"
+        "개인",
+        "실험적 인터페이스",
+        "소규모"
       ],
       "description": "Online archive of Amsterdam graphic design studio Experimental Jetset",
       "type": "Link",
@@ -2922,7 +2645,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "",
       "type": "Text",
@@ -2937,7 +2660,8 @@
       "date": "",
       "subject": [
         "정부·공공 웹 아카이브",
-        "메타 아카이브"
+        "공공",
+        "검색형"
       ],
       "description": "온라인 디지털지적문화유산의 아카이빙 검색 제공",
       "type": "Link",
@@ -2952,7 +2676,7 @@
       "date": "",
       "subject": [
         "정부·공공 웹 아카이브",
-        "메타 아카이브"
+        "공공"
       ],
       "description": "We capture, preserve, and make accessible UK central government information published on the web from 1996 to present.",
       "type": "Link",
@@ -2967,7 +2691,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "Post-Digital Publishing Archive | Skeuomorphic Library",
       "type": "Link",
@@ -2982,7 +2706,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "",
       "type": "Link",
@@ -2997,7 +2721,8 @@
       "date": "",
       "subject": [
         "개인 아카이브·포트폴리오",
-        "메타 아카이브"
+        "개인",
+        "소규모"
       ],
       "description": "This site contains biographical, photographic, and scanned images of W. Ross Ashby’s journal and other archive materials.",
       "type": "Link",
@@ -3012,7 +2737,9 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "Montez Press RadioUpcomingArchiveSupport",
       "type": "Link",
@@ -3027,7 +2754,9 @@
       "date": "",
       "subject": [
         "개인 아카이브·포트폴리오",
-        "메타 아카이브"
+        "개인",
+        "검색형",
+        "소규모"
       ],
       "description": "Welcome to The Portal. Here you will find an expanding index of work by artist, archivist, and curator Cori Olinghouse.",
       "type": "Link",
@@ -3042,7 +2771,7 @@
       "date": "",
       "subject": [
         "형식이 곧 내용인 아카이브",
-        "메타 아카이브"
+        "실험적 인터페이스"
       ],
       "description": "메인 화면의 연동 해남윤씨가 녹우당 사진은 서헌강 작가님의 작품으로 ‘정윤섭·서헌강, 『녹우당』, 열화당, 2015.’ 에 수록되어 있습니다.",
       "type": "Link",
@@ -3056,8 +2785,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "A compilation of public outdoor stairway information.",
       "type": "Link",
@@ -3071,8 +2799,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "An online resource devoted to North American insects, spiders and their kin, offering identification, images, and information.",
       "type": "Link",
@@ -3086,8 +2813,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "Takachizu is a community archive that identifies and reflects on that which is most valuable about Little Tokyo.",
       "type": "Link",
@@ -3102,7 +2828,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "SNSでの呼びかけを機にお送りいただいたフライパンを公開！味の素冷凍食品はギョーザの永久改良に取り組んでいます。",
       "type": "Link",
@@ -3117,7 +2844,8 @@
       "date": "",
       "subject": [
         "한국 공공·지역·역사 아카이브",
-        "메타 아카이브"
+        "공공",
+        "지역·역사"
       ],
       "description": "",
       "type": "Link",
@@ -3131,8 +2859,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "The Cre­ative In­de­pen­dent is a re­source of emo­tional and prac­ti­cal guid­ance for cre­ative peo­ple.",
       "type": "Link",
@@ -3147,7 +2874,8 @@
       "date": "",
       "subject": [
         "개인 아카이브·포트폴리오",
-        "메타 아카이브"
+        "개인",
+        "소규모"
       ],
       "description": "Lucy Ives is the author of two novels: Impossible Views of the World (2017) and Loudermilk: Or, The Real Poet; Or, The Origin of the World (2019). Her essays and stories have appeared in Art in America, Artforum, The Believer, frieze, Granta, and Vogue, among other publications.",
       "type": "Link",
@@ -3162,7 +2890,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "Alternative Libraries and Archives",
       "type": "Link",
@@ -3177,7 +2906,7 @@
       "date": "",
       "subject": [
         "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "검색형"
       ],
       "description": "At the heart of Women Writing Architecture is this ever-growing annotated bibliography, an open-access list of texts written by women about architecture. Created collaboratively through conversations, invitations and spontaneous suggestions, it is offered as a resource for gathering lists of texts, for encouragement, for finding new writers, and for insight into what is happening in the vivid realm where women speak up for themselves.",
       "type": "Link",
@@ -3192,7 +2921,9 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "소규모"
       ],
       "description": "A visual archive. About.",
       "type": "Link",
@@ -3207,7 +2938,8 @@
       "date": "",
       "subject": [
         "개인 아카이브·포트폴리오",
-        "메타 아카이브"
+        "개인",
+        "소규모"
       ],
       "description": "디자이너, 김혜린, designer, hyerin kim, 그래픽 디자이너, graphic designer, 포트폴리오, portfolio",
       "type": "Link",
@@ -3222,7 +2954,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "한국근현대미술 아카이브 소개About Korean Contemporary Art Archive",
       "type": "Link",
@@ -3237,7 +2969,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "About Us",
       "type": "Link",
@@ -3251,8 +2983,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "국내외 성소수자 관련 도서,문서,영상 등의 자료를 보유하고 있으며, 누구나 열람이 가능한 공공 아카이브입니다.",
       "type": "Link",
@@ -3267,7 +2998,7 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관"
       ],
       "description": "서울시립 미술아카이브는 기록과 예술을 함께 만나볼 수 있는 미술관입니다. 서울시립 미술아카이브는 여러 창작자, 기획자, 연구자, 단체가 남긴 한국 현대미술의 역사를 좇아 기록을 선별해 모으고, 보존하고, 연구합니다. 또한 서울시립 미술아카이브에서 열리는 활동을 통해 여러 시민들과 관계를 맺고, 새로운 예술을 위한 기반을 마련합니다.",
       "type": "Link",
@@ -3282,7 +3013,8 @@
       "date": "",
       "subject": [
         "기관 아카이브",
-        "메타 아카이브"
+        "기관",
+        "검색형"
       ],
       "description": "As a global online data hub, GCED Clearinghouse offers seven languages. Find GCED-related policies, best practices, teaching and learning materials, journal articles and other resources collected from around the world. Recent news and events related to GCED from UN, UNESCO, APCEIU are available.",
       "type": "Link",
@@ -3296,8 +3028,7 @@
       "creator": "",
       "date": "",
       "subject": [
-        "분류 체계가 독특한 아카이브",
-        "메타 아카이브"
+        "분류 체계가 독특한 아카이브"
       ],
       "description": "",
       "type": "Link",
@@ -3312,7 +3043,8 @@
       "date": "",
       "subject": [
         "페미니스트·사회운동·대안 아카이브",
-        "메타 아카이브"
+        "공동체",
+        "사회운동"
       ],
       "description": "Please prove that you are human.",
       "type": "Link",
@@ -3327,7 +3059,10 @@
       "date": "",
       "subject": [
         "예술가 출판·독립 플랫폼",
-        "메타 아카이브"
+        "독립 플랫폼",
+        "예술·출판",
+        "갤러리·전시형",
+        "소규모"
       ],
       "description": "에이독스Adocs는 국내 및 국외에서 활동하는 예술가들의 개인 출판물들을 웹상에 축적해나가고, 이를 대중에게 소개하는 플랫폼입니다. 에이독스에서는 국내 전시도록, 프로젝트북, 비평집, 일러스트 그리고 독립 매거진 등 다양한 아트북을 무료로 열람할 수 있습니다.",
       "type": "Link",
@@ -3342,7 +3077,7 @@
       "date": "",
       "subject": [
         "디자인·시각 아카이브",
-        "메타 아카이브"
+        "디자인·시각"
       ],
       "description": "D",
       "type": "Link",
