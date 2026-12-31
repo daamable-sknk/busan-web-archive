@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>오후 실습 1 나의 웹 기반 아카이브 만들기 | 부산 웹 아카이브 워크숍</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../shared/theme.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+<section class="slide-cover">
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h1>나의 웹 기반 아카이브 만들기</h1>
+<div class="deck-body"><p class="deck-lead">기록 3~5건을 고르고 설명을 붙여, 웹에서 검색되는 작은 웹사이트로 만듭니다</p></div>
+<aside class="notes">13:00 시작. 전반부는 안내 강의, 후반부는 손으로 하는 실습입니다. 단계마다 확인할 것을 말해 주고, 막히면 조교를 부르라고 합니다. 오늘 만드는 것은 웹을 수집해 보존하는 아카이브가 아닙니다. 자기 자료를 웹에서 조직하고 제공하는 작은 웹사이트입니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>선택에서 검색까지 다섯 단계입니다</h2>
+<div class="deck-body"><ul><li>자료를 고르고 관계를 정합니다</li><li>메타데이터를 표로 씁니다</li><li>표를 JSON으로 바꿉니다</li><li>목록과 상세 화면을 확인합니다</li><li>검색하고 주제어를 바꿔 결과를 봅니다</li></ul></div>
+<aside class="notes">전체 흐름을 먼저 보여 줍니다. 오후 실습 2에서는 이 결과물을 게시하고 챗봇으로 검증한다고 예고합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>스타터 키트는 그대로 실행되는 작은 웹사이트입니다</h2>
+<div class="deck-body"><pre><code>start/
+├── index.html            화면 구조
+├── css/style.css         표현
+├── js/app.js             데이터 읽기와 화면 출력
+├── data/data.json        내 기록이 들어갈 파일
+├── data/examples/        예제 데이터
+├── template/             빈 템플릿
+└── assets/images/        이미지 파일</code></pre></div>
+<aside class="notes">압축을 풀면 바로 실행되는 골격이 들어 있다고 말합니다. 고칠 파일은 주로 data.json 한 곳이고, 화면은 그 데이터를 읽어 만든다는 걸 짚습니다. 파일 이름도 가장 기초적인 메타데이터라는 말을 덧붙입니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>[실습] 압축을 풀고 로컬 서버로 엽니다</h2>
+<div class="deck-body"><ol><li>스타터 키트 압축본을 풀고 README를 엽니다</li><li>이 폴더에서 로컬 서버를 켭니다</li><li>브라우저에서 안내된 주소로 엽니다</li></ol><pre><code>python3 -m http.server 8000</code></pre></div>
+<aside class="notes">파일을 더블클릭으로 열면 데이터 파일을 읽어오지 못할 수 있다고 분명히 말합니다. 명령을 실행할 위치가 스타터 폴더인지 함께 봅니다. 설치와 경로 오류는 조교가 우선 맡습니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>[시연] 화면의 제목이 어느 파일에 있는지 봅니다</h2>
+<div class="deck-body"><ol><li>열린 화면에서 소스 보기와 검사 도구를 엽니다</li><li>제목이 표시되는 요소를 찾아봅니다</li><li>index.html, style.css, app.js가 맡은 역할을 파일과 연결합니다</li></ol></div>
+<aside class="notes">오전 강의에서 본 소스와 화면의 차이를 실물 파일로 확인합니다. HTML은 구조, CSS는 표현, JavaScript는 데이터 읽기와 화면 출력이라는 걸 파일로 짚습니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>편집기와 AI 도구는 보조이고, 확인은 직접 합니다</h2>
+<div class="deck-body"><ul><li>텍스트 편집기와 IDE는 파일을 보고 고치는 도구입니다</li><li>코딩용 AI는 파일 설명과 수정 보조에 쓸 수 있습니다</li><li>바꾼 파일과 내용을 반드시 직접 확인합니다</li></ul></div>
+<aside class="notes">이미 쓰는 AI 도구가 있으면 그대로 쓰면 된다고 합니다. 처음이면 안내된 도구를 설치합니다. AI로 변환했든 직접 썼든, 바뀐 항목 수와 날짜와 주제어를 원본과 대조하는 습관을 강조합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>[실습] 공개 가능한 기록 3~5건을 고릅니다</h2>
+<div class="deck-body"><ul><li>개인 사진, 읽은 책 목록, 답사 메모, 자기소개처럼 이미 가진 기록입니다</li><li>권리나 개인정보가 불확실하면 제공 예제를 사용합니다</li><li>파일로 미리 정리할 필요는 없습니다. 수업에서 표로 정리합니다</li></ul></div>
+<aside class="notes">분량은 본인이 직접 관리할 수 있을 만큼으로 좁히라고 합니다. 자기소개를 기록 한 건으로 기술하는 것도 출발점이 될 수 있다고 말합니다. 공개가 어려워도 예제 자료로 같은 과정을 할 수 있다고 강조합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>어떤 관계를 보여 줄지 먼저 적습니다</h2>
+<div class="deck-body"><ul><li>날짜순으로 보여 줄 기록인지, 주제별로 묶을 기록인지 정합니다</li><li>서로 한 건씩 보고 다른 참가자가 붙일 주제어를 제안받습니다</li><li>빠진 표현이 있으면 기록해 둡니다</li></ul></div>
+<aside class="notes">자료를 고르기 전에 의도를 적는 이유를 말합니다. 나만 아는 분류는 다른 사람에게 낯설 수 있고, 그 차이가 배우는 재료가 된다고 전합니다. 제안받은 주제어를 그대로 받아들이지 않아도 되지만, 이유는 적어 두라고 합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>표의 한 행이 기록 한 건입니다</h2>
+<div class="deck-body"><ul><li>한 줄이 기록 한 건, 한 열이 필드입니다</li><li>엑셀이든 시트든 표로 만들 수 있습니다</li><li>이미지 경로와 출처 주소는 화면 구현에 필요한 정보로 구분합니다</li></ul></div>
+<aside class="notes">표 작성 실습 전에 개념을 정리합니다. 문서 원본 파일 자체는 올리지 않고 내용은 표와 JSON으로 옮기며, 필요하면 원본 주소를 url에 적는다고 안내합니다. 이미지는 웹 크기로 줄여 넣는다고 예고합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>설명 필드는 발견 가능성을 설계합니다</h2>
+<div class="deck-body"><table><tr><td>필드</td><td>뜻</td></tr><tr><td>title</td><td>기록의 제목</td></tr><tr><td>creator</td><td>만든 사람이나 단체</td></tr><tr><td>date</td><td>기록 날짜</td></tr><tr><td>subject</td><td>주제를 나타내는 말의 목록</td></tr><tr><td>description</td><td>기록에 대한 설명</td></tr><tr><td>type</td><td>사진, 문서, 메모 같은 종류</td></tr><tr><td>rights</td><td>공개 범위와 이용 조건</td></tr></table></div>
+<aside class="notes">Dublin Core에서 실습에 쓸 필드를 고른 것이라고 말합니다. 표준을 외우는 게 목적은 아닙니다. 실제로 쓰는 필드와 그 효과를 아는 것이 목적입니다. 식별자 id는 화면 구현을 위해 따로 둡니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>필드 작성 규칙을 지킵니다</h2>
+<div class="deck-body"><ul><li>날짜는 YYYY-MM-DD 형식으로 일관되게 적습니다</li><li>식별자는 중복되지 않게 정합니다</li><li>주제는 배열로, 여러 개를 쓸 수 있습니다</li><li>권리와 출처는 비워 두지 않습니다</li></ul></div>
+<aside class="notes">한 건을 예제로 함께 읽으며 규칙을 확인합니다. 날짜 형식이 흔들리면 정렬과 검색이 달라진다고 짚습니다. 엑셀에서 옮길 때는 열 이름을 키와 같게 맞추면 변환이 쉽다고 안내합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>좋은 기술은 찾을 수 있는 설명입니다</h2>
+<div class="deck-body"><div class="deck-step"><strong>모호한 설명</strong></div><ul><li>오래된 사진 모음입니다</li></ul><div class="deck-step"><strong>찾을 수 있는 설명</strong></div><ul><li>1980년대 부산역 앞 거리와 시장 풍경 사진입니다. 장소와 시대가 들어 있습니다</li></ul></div>
+<aside class="notes">장소와 시대와 내용을 넣으면 검색에 걸린다는 걸 대비해 보여 줍니다. 설명을 어떻게 쓰느냐가 곧 기록의 운명을 정한다고 정리합니다. 서로의 설명을 읽고 더 찾을 만한 표현이 있는지 확인하는 시간을 갖습니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>[실습] 표 한 줄을 항목 객체로 옮깁니다</h2>
+<div class="deck-body"><ol><li>예제 JSON과 빈 템플릿에서 객체와 배열을 확인합니다</li><li>표의 각 행을 항목 객체로 옮깁니다</li><li>완성한 항목을 <code>data/data.json</code>의 items 배열에 넣습니다</li></ol></div>
+<aside class="notes">예제 데이터(sample.json) 한 건을 읽으며 형식을 확인합니다. 템플릿(item-template.json)을 복제해 한 건씩 추가하는 순서를 안내합니다. AI로 변환한 경우에도 항목 수와 날짜와 주제어와 권리를 원본 표와 대조하라고 강조합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>[실습] 새로고침하면 목록과 상세가 바뀌는지 봅니다</h2>
+<div class="deck-body"><ol><li>브라우저를 새로고침합니다</li><li>목록에 새 제목이 보이는지 확인합니다</li><li>항목을 눌러 상세 내용이 열리는지 확인합니다</li></ol></div>
+<aside class="notes">사이트 제목과 첫 화면 문장도 바꿔 보게 합니다. data.json의 site.title, site.headline, site.description이 화면에 그대로 반영된다는 걸 확인합니다. 반영이 안 되면 파일 위치와 서버 실행 위치를 먼저 봅니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>[실습] 주제어 하나를 바꾸고 다시 검색합니다</h2>
+<div class="deck-body"><ol><li>제목과 주제어를 각각 검색해 어떤 필드가 걸리는지 봅니다</li><li>주제어 하나를 고쳐 새로고침한 뒤 같은 검색어를 다시 넣습니다</li><li>결과가 달라진 이유를 적습니다</li></ol></div>
+<aside class="notes">검색은 제목과 주제와 설명에서 이뤄진다는 걸 확인합니다. 다른 참가자의 검색어도 시도해 보고, 분류에서 빠진 표현이 있으면 기록해 두라고 안내합니다. 필드 하나를 바꾸는 일이 발견 가능성을 바꾸는 가장 작은 실습이라고 정리합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>역색인 원리와 단순 필터를 구분합니다</h2>
+<div class="deck-body"><ul><li>역색인은 검색어에서 기록 번호를 찾아가는 색인입니다</li><li>실제 스타터는 문자열이 포함됐는지로 거르는 단순 필터입니다</li><li>원리는 배우고, 구현은 단순하게 둡니다</li></ul></div>
+<aside class="notes">종이에 역색인을 그려 원리를 설명합니다. 오후 챗봇 검색도 같은 원리에서 출발해 근거를 고른다고 예고합니다. 의미 검색으로의 확장은 이후 주제로 남긴다고 말합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">나의 웹 기반 아카이브 만들기</span></div>
+<h2>만든 것을 점검하고 다음 단계로 넘깁니다</h2>
+<div class="deck-body"><ul><li>기록이 3~5건 목록과 상세에 모두 보입니다</li><li>검색으로 기록을 좁힐 수 있습니다</li><li>주제어를 바꾼 전후 결과를 설명할 수 있습니다</li></ul></div>
+<aside class="notes">실습 1의 완료 기준을 확인합니다. 여기까지가 로컬 결과이고, 다음 시간에는 게시와 챗봇 검증을 한다고 안내합니다. 막힌 사람은 조교와 함께 마지막 단계만이라도 끝내게 합니다.</aside>
+</section>
+<section class="slide-cover">
+<h1>End of Documents.</h1>
+<aside class="notes">덱 종료 표지입니다. 각 문서의 끝을 알립니다.</aside>
+</section>
+    </div>
+  </div>
+  <script src="../shared/reveal/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({ hash: true, slideNumber: 'c/t', controls: false, progress: false, width: 1600, height: 900, margin: 0.04 });
+  </script>
+</body>
+</html>

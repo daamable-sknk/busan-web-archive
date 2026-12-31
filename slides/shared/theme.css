@@ -1,0 +1,328 @@
+:root {
+  --r-background-color: #ffffff;
+  --r-main-color: #111111;
+  --r-main-font: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --r-main-font-size: 52px;
+  --r-heading-color: #111111;
+  --r-heading-font: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --r-heading-font-weight: 700;
+  --r-heading-text-transform: none;
+  --r-heading-letter-spacing: normal;
+  --r-link-color: #3f6251;
+  --r-link-color-hover: #111111;
+  --r-selection-background-color: #3f6251;
+  --deck-accent: #3f6251;
+  --deck-muted: #666666;
+  --deck-line: #e0e0e0;
+  --deck-panel: #fafafa;
+}
+
+body {
+  background: #ececec;
+}
+
+.reveal {
+  background: transparent;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.reveal .slides {
+  text-align: left;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.08);
+}
+
+.reveal .slides section {
+  display: flex !important;
+  flex-direction: column;
+  height: 100% !important;
+  padding: 60px 88px 52px !important;
+  box-sizing: border-box;
+}
+
+.reveal .slides section.slide-cover {
+  justify-content: center;
+  padding-bottom: 72px !important;
+}
+
+.deck-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
+}
+
+.reveal .slides section.slide-cover .deck-body {
+  flex: none;
+}
+
+.reveal .slide-cover .deck-kicker {
+  position: absolute;
+  top: 56px;
+  left: 80px;
+  margin: 0;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+  text-align: left;
+  line-height: 1.25;
+}
+
+.reveal .slide-cover h1 {
+  font-size: 4.35em;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 0.3em;
+}
+
+.reveal h2 {
+  font-size: 1.55em;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 0.5em;
+}
+
+.reveal p, .reveal li {
+  line-height: 1.6;
+}
+
+.reveal ul, .reveal ol {
+  margin-left: 0.4em;
+}
+
+.reveal li {
+  margin: 0.5em 0;
+}
+
+.reveal code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  background: var(--deck-panel);
+  border: 1px solid var(--deck-line);
+  padding: 0.05em 0.3em;
+}
+
+.reveal pre {
+  box-shadow: none;
+  border: 1px solid var(--deck-line);
+  background: #111111;
+}
+
+.reveal pre code {
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font-size: 0.8em;
+  line-height: 1.5;
+}
+
+.deck-kicker {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  color: var(--deck-accent);
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  margin: 0 0 1.1em;
+}
+
+.deck-lead {
+  color: var(--deck-muted);
+  font-size: 1.28em;
+  font-weight: 500;
+}
+
+.deck-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+}
+
+.deck-panel {
+  border: 1px solid var(--deck-line);
+  background: var(--deck-panel);
+  padding: 0.9em 1.1em;
+}
+
+.deck-panel h3 {
+  font-size: 0.85em;
+  margin-top: 0;
+}
+
+.deck-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+
+.deck-step {
+  flex: 1 1 8em;
+  border: 1px solid var(--deck-line);
+  border-top: 4px solid var(--deck-accent);
+  background: #ffffff;
+  padding: 0.6em 0.7em;
+  font-size: 0.92em;
+}
+
+.deck-step strong {
+  display: block;
+  font-size: 1.05em;
+  margin-bottom: 0.2em;
+}
+
+.deck-arrow {
+  align-self: center;
+  color: var(--deck-accent);
+  font-weight: 700;
+}
+
+.deck-fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5em 1.2em;
+  font-size: 0.95em;
+}
+
+.deck-fields div {
+  border-bottom: 1px solid var(--deck-line);
+  padding: 0.35em 0;
+}
+
+.deck-fields code {
+  float: right;
+}
+
+.deck-callout {
+  border-left: 5px solid var(--deck-accent);
+  background: transparent;
+  padding: 0.35em 1em;
+  margin-top: 1em;
+  font-size: 1em;
+}
+
+.deck-question {
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.deck-check li::marker {
+  content: "□ ";
+  color: var(--deck-accent);
+}
+
+.reveal table {
+  font-size: 0.82em;
+}
+
+.reveal th {
+  border-bottom: 2px solid #111111;
+}
+
+.reveal td {
+  border-bottom: 1px solid var(--deck-line);
+}
+
+.reveal aside.notes {
+  display: none;
+}
+
+html.show-notes .reveal aside.notes {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #111111;
+  color: #ffffff;
+  font-size: 0.62em;
+  line-height: 1.5;
+  padding: 0.7em 1em;
+  text-align: left;
+}
+
+.reveal .slide-number {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.75em;
+  color: var(--deck-muted);
+  background: transparent;
+  padding: 0;
+  right: 36px;
+  bottom: 26px;
+}
+
+.deck-hint {
+  display: none;
+  position: fixed;
+  right: 1rem;
+  bottom: 0.8rem;
+  z-index: 30;
+  color: #999999;
+  font-size: 0.75rem;
+}
+
+/* 브레드크럼 (표지·본문 공통) */
+.deck-breadcrumb {
+  display: flex;
+  justify-content: space-between;
+  gap: 2em;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.3em;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--deck-accent);
+  margin: 0 0 1em;
+}
+.deck-breadcrumb .crumb-current {
+  color: var(--deck-muted);
+  font-weight: 400;
+  text-align: right;
+}
+.reveal .slides section.slide-cover .deck-breadcrumb,
+.reveal .slides section:not(.slide-cover) .deck-breadcrumb {
+  position: absolute;
+  top: 56px;
+  left: 88px;
+  right: 88px;
+  margin: 0;
+}
+
+/* 표지 */
+.reveal .slide-cover .deck-lead { font-size: 2.02em; line-height: 1.35; margin-bottom: 0; padding-bottom: 0; }
+.reveal .slide-cover .deck-callout { font-size: 1.68em; line-height: 1.35; }
+
+/* 본문 */
+.reveal .slides section:not(.slide-cover) {
+  padding-top: 260px !important;
+  justify-content: center;
+}
+.reveal .slides section:not(.slide-cover) h2 { font-size: 3em; line-height: 1.15; margin-bottom: 1em; }
+.reveal .slides section:not(.slide-cover) li { font-size: 2em; line-height: 1.3; }
+.reveal .slides section:not(.slide-cover) p { font-size: 2em; line-height: 1.3; }
+.reveal .slides section:not(.slide-cover) .deck-question { font-size: 2.4em; }
+.reveal .slides section:not(.slide-cover) .deck-callout { font-size: 1.8em; }
+
+/* 구성 요소 */
+.deck-cols { gap: 1.6em; }
+.deck-panel { padding: 1.2em 1.4em; }
+.deck-panel h3 { font-size: 2.1em !important; }
+.deck-step { font-size: 1.5em; padding: .9em 1em; border-top-width: 8px; }
+.deck-step strong { margin-bottom: .8em; font-size: 1.15em; }
+.deck-arrow { font-size: 2em; }
+.deck-fields { font-size: 1.8em; gap: .8em 1.6em; }
+.deck-fields div { padding: .6em 0; }
+.reveal table { font-size: 1.4em; }
+.reveal table td, .reveal table th { padding: .55em .8em; line-height: 1.5; }
+.reveal pre { padding: 1em; }
+.reveal pre code { font-size: 1.4em; }
+.deck-figure { text-align: center; margin: 0; }
+.deck-figure img { max-width: 77%; border: 1px solid var(--deck-line); }
+.deck-figure figcaption { font-size: 1.2em; color: var(--deck-muted); margin-top: .6em; line-height: 1.5; }
+.deck-refs { border: 1px solid var(--deck-line); background: var(--deck-panel); padding: 1em 1.4em 1em 2.4em; font-size: 1.3em; line-height: 1.6; }
+.deck-refs li { margin: .45em 0; }
+.reveal .slides section:not(.slide-cover) .deck-refs li { font-size: 1.05em; line-height: 1.5; margin: .6em 0; }

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>오후 실습 2 웹에 게시하고 검색·챗봇 검증하기 | 부산 웹 아카이브 워크숍</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../shared/theme.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+<section class="slide-cover">
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h1>웹에 게시하고 검색·챗봇 검증하기</h1>
+<div class="deck-body"><p class="deck-lead">게시한 아카이브에서 자료를 찾고, 챗봇 답변의 출처를 원문과 대조합니다</p></div>
+<aside class="notes">15:00 시작. 전반부는 게시와 연결을 안내하는 강의, 후반부는 질문하고 대조하는 실습입니다. 만드는 데서 끝나지 않고, 만든 것이 남에게 어떻게 읽히고 검증되는지 확인하는 시간입니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>게시에서 검증까지 다섯 단계입니다</h2>
+<div class="deck-body"><ul><li>로컬 결과와 공개 주소를 구분합니다</li><li>웹에 게시하고 목록과 검색을 확인합니다</li><li>챗봇을 연결하고 같은 질문을 던집니다</li><li>답변의 출처를 원문과 대조해 고칩니다</li><li>디스코드에 주소를 공유하고 작업 이야기를 나눕니다</li></ul></div>
+<aside class="notes">흐름을 먼저 보여 줍니다. 배포나 연결이 막히면 로컬 결과와 준비된 시연 응답으로 대체해 검증 단계는 끝까지 간다고 안내합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>로컬 파일과 공개 URL은 다릅니다</h2>
+<div class="deck-body"><ul><li>로컬 주소는 내 컴퓨터 안에서만 열립니다</li><li>공개 주소는 다른 사람이 링크로 들어올 수 있습니다</li><li>공개할 데이터와 이미지를 먼저 다시 점검합니다</li></ul></div>
+<aside class="notes">파일을 직접 여는 방식과 서버로 여는 방식의 차이도 함께 짚습니다. 공개 전에 비공개 정보와 토큰이 들어 있지 않은지 확인하라고 안내합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>배포 전에 계정과 폴더를 확인합니다</h2>
+<div class="deck-body"><ol><li>로그인된 Cloudflare 계정이 본인 계정인지 확인합니다</li><li>배포 명령을 스타터 폴더 안에서 실행합니다</li><li>배포 전 검증 명령으로 오류가 없는지 먼저 봅니다</li></ol><pre><code>npx wrangler whoami
+npx wrangler deploy --dry-run</code></pre></div>
+<aside class="notes">잘못된 계정에 배포하면 엉뚱한 주소가 생긴다고 강조합니다. 자세한 절차는 배포 안내 페이지(deploy)를 따르라고 안내합니다. 키와 토큰은 공개 파일에 넣지 않고, 코드와 데이터 원본은 별도로 보관한다고 말합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>[실습] 웹에 게시하고 주소로 확인합니다</h2>
+<div class="deck-body"><ol><li>배포 명령을 실행해 주소를 받습니다</li><li>받은 주소로 목록과 상세를 엽니다</li><li>검색이 주소에서도 동작하는지 봅니다</li></ol></div>
+<aside class="notes">강사 화면으로 한 번 시연한 뒤 각자 실행하게 합니다. 계정이나 네트워크 문제가 있으면 로컬 결과를 유지하고 배포는 선택 과제로 안내합니다. 데이터만 바꿔도 다시 배포해야 반영된다는 점을 짚습니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>챗봇은 검색에서 출발합니다</h2>
+<div class="deck-body"><ul><li>질문을 단어로 나누고 맞는 기록을 찾습니다</li><li>찾은 기록 안에서 답을 만들고 근거를 밝힙니다</li><li>엉뚱한 답은 대체로 엉뚱한 근거에서 나옵니다</li></ul></div>
+<aside class="notes">질문에서 검색, 근거로 답변 생성, 출처 확인까지 순서를 RAG라고 설명합니다. 검색과 생성이 별도 단계라는 걸 분명히 합니다. 예제 Worker의 검색은 제목과 주제와 설명에 점수를 매겨 상위 기록을 고르는 방식이라고 소개합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>모델 선택은 나중에, 기준은 먼저 봅니다</h2>
+<div class="deck-body"><ul><li>무료로 연결 가능한 모델을 우선 씁니다</li><li>유료 사용은 개인의 선택이며 비용이 발생할 수 있습니다</li><li>API 키는 공개 파일에 넣지 않습니다</li></ul></div>
+<aside class="notes">배포 안내 페이지의 모델 선택 절을 함께 봅니다. 비용과 한국어 답변 품질과 속도를 같은 질문으로 비교한 뒤 정한다고 안내합니다. 모델을 바꿀 때는 설정 한 곳만 바꾸고, 결과가 나빠지면 원래 모델로 되돌린다고 말합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>[실습] 같은 질문을 검색과 챗봇에 던집니다</h2>
+<div class="deck-body"><ol><li>자료에 있는 질문을 먼저 합니다</li><li>자료에 없는 질문을 이어서 합니다</li><li>답변이 제시한 출처를 열어 원문과 대조합니다</li></ol></div>
+<aside class="notes">검색창에 넣은 결과와 챗봇 답변을 나란히 봅니다. 답이 비슷해 보여도 출처가 다르면 실패라고 강조합니다. 모델 호출이 실패하면 준비된 예제 응답으로 같은 검증을 진행합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>답이 비슷해도 출처가 다르면 실패입니다</h2>
+<div class="deck-body"><table><tr><td>확인할 것</td><td>기록할 내용</td></tr><tr><td>검색 결과</td><td>찾은 기록 ID와 누락된 기록</td></tr><tr><td>챗봇 답변</td><td>주장과 제시한 출처</td></tr><tr><td>원문 대조</td><td>출처가 주장을 뒷받침하는지</td></tr></table></div>
+<aside class="notes">챗봇 점검표 페이지의 표를 열어 같은 항목으로 기록하게 합니다. 질문, 기대 출처, 실제 출처, 고칠 위치, 다시 시험한 결과를 한 줄에 적습니다. 한 번에 하나만 고치도록 안내합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>고치는 순서는 검색, 데이터, 문장, 모델입니다</h2>
+<div class="deck-body"><ul><li>출처가 틀리면 제목과 주제와 설명에 실제 표현을 더합니다</li><li>출처는 맞는데 답이 빗나가면 답변 기준 문장을 다듬습니다</li><li>그래도 부족하면 같은 질문으로 모델을 비교합니다</li></ul></div>
+<aside class="notes">예제에서 흔한 표현이 엉뚱한 기록에 걸려 출처가 틀린 사례를 소개합니다. 이럴 때는 모델이 아니라 기록 설명을 고친다는 걸 강조합니다. 근거 기록을 무작정 늘리거나 파인튜닝을 하지 않는 이유도 함께 말합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>[실습] 하나를 고쳐 다시 시험합니다</h2>
+<div class="deck-body"><ol><li>점검표에서 고칠 위치를 하나만 고릅니다</li><li>필드나 설명을 고쳐 다시 검색하고 질문합니다</li><li>결과가 좋아졌는지, 나빠졌는지 적습니다</li></ol></div>
+<aside class="notes">데이터를 고쳤으면 다시 배포해야 챗봇에도 반영된다는 걸 짚습니다. 결과가 나빠지면 되돌리는 것도 실습의 일부라고 안내합니다. 다섯 질문 중 출처가 맞는 질문이 늘었는지로 마무리 기준을 확인합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>막혀도 검증 단계는 끝까지 갑니다</h2>
+<div class="deck-body"><ul><li>배포가 안 되면 로컬 화면으로 검색을 확인합니다</li><li>모델 호출이 실패하면 준비된 응답으로 출처 대조를 합니다</li><li>기록이 없어도 검증 기록은 남깁니다</li></ul></div>
+<aside class="notes">장애 대안을 미리 안내해 실습이 끊기지 않게 합니다. 어떤 대체 경로를 탔는지 검증 기록에 적어 두라고 합니다. 공개하지 않은 로컬 결과도 같은 기준으로 검토할 수 있다고 말합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>디스코드에 링크를 공유하고 작업 이야기를 나눕니다</h2>
+<div class="deck-body"><ul><li>만든 페이지 주소를 디스코드에 공유합니다</li><li>무엇을 담았는지, 어떻게 작업했는지 이야기를 나눕니다</li><li>공개에 동의한 분만 주소를 공유합니다</li></ul></div>
+<aside class="notes">전원 발표가 아니라 돌아다니며 서로의 페이지를 보고 이야기를 나누는 방식입니다. 공개하지 않은 분은 로컬 화면으로 설명해도 됩니다. 서로의 분류에서 발견한 차이와 빠진 표현을 나눕니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>AI가 모든 자료를 찾아준다면, 우리는 왜 여전히 아카이브를 만들까요?</h2>
+<div class="deck-body"><ul><li>그리고 그 아카이브의 질서는 누가 만들까요?</li><li>처음 적어 둔 잠정 답과 비교해 봅니다</li><li>각자의 답을 한 문장으로 남깁니다</li></ul></div>
+<aside class="notes">오전 첫 질문으로 돌아옵니다. 답을 강제로 만들지 않고, 오늘 한 일(고르고, 설명을 붙이고, 출처를 대조한 것)을 근거로 각자 한 문장을 쓰게 합니다.</aside>
+</section>
+<section>
+<div class="deck-breadcrumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="crumb-current">웹에 게시하고 검색·챗봇 검증하기</span></div>
+<h2>만든 것은 시작이고, 가꾸는 것은 계속됩니다</h2>
+<div class="deck-body"><ul><li>코드와 데이터 원본은 파일로 보관합니다</li><li>기록을 더하면 다시 배포해 반영합니다</li><li>검색 품질을 높이는 방법은 이후 스스로 확장합니다</li></ul></div>
+<aside class="notes">마무리 안내입니다. 역색인이나 의미 검색 같은 확장 주제는 이후 스스로 해 보는 주제로 남긴다고 말합니다. 만족도조사는 교육 종료 후 이메일로 발송한다고만 안내하고, 당일 마지막 시간은 공유와 마무리에 씁니다.</aside>
+</section>
+<section class="slide-cover">
+<h1>End of Documents.</h1>
+<aside class="notes">덱 종료 표지입니다. 각 문서의 끝을 알립니다.</aside>
+</section>
+    </div>
+  </div>
+  <script src="../shared/reveal/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({ hash: true, slideNumber: 'c/t', controls: false, progress: false, width: 1600, height: 900, margin: 0.04 });
+  </script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="부산 웹 아카이브 워크숍 배포 안내와 모델 선택 안내">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>배포 안내 | 부산 웹 아카이브 워크숍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    #site-title a { text-decoration: none; }
+    .steps { margin-top: 1.6rem; border-top: 1px solid var(--line-strong); }
+    .step { display: grid; grid-template-columns: 3rem minmax(0,1fr); gap: 1rem; padding: 1rem .15rem; border-bottom: 1px solid var(--line); }
+    .step-num { color: var(--accent); font-weight: 600; font-size: .85rem; padding-top: .15rem; }
+    .step h3 { margin: 0 0 .35rem; font-size: .98rem; }
+    .step p { margin: 0; color: #333; font-size: .9rem; line-height: 1.7; }
+    .step ul { margin: .45rem 0 0; padding-left: 1.1rem; color: #333; font-size: .9rem; line-height: 1.7; }
+    pre.code { background: #111; color: #f5f5f5; padding: .8rem 1rem; overflow-x: auto; font-size: .8rem; line-height: 1.6; margin: .6rem 0 0; }
+    .table-wrap { overflow-x: auto; margin-top: 1rem; border-top: 1px solid var(--line-strong); }
+    table.data { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .85rem; line-height: 1.6; }
+    table.data th, table.data td { text-align: left; vertical-align: top; padding: .65rem .6rem; border-bottom: 1px solid var(--line); }
+    table.data th { font-size: .72rem; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="brochure-shell">
+    <aside class="sidebar" aria-labelledby="site-title">
+      <div class="sidebar-inner">
+        <header class="sidebar-header">
+          <p class="brand-label">2027 · 부산대학교 문헌정보학과</p>
+          <h1 id="site-title"><a href="../">부산 웹 아카이브 워크숍</a></h1>
+          <p class="sidebar-intro">BUSAN WEB ARCHIVE WORKSHOP</p>
+        </header>
+
+        <nav class="sidebar-nav" aria-label="워크숍 안내">
+          <a class="nav-item" href="../"><span>←</span> 워크숍 안내로 돌아가기</a>
+          <a class="nav-item is-active" href="../curriculum/" aria-current="page"><span>자료</span> 교육 자료</a>
+          <a class="nav-item" href="../participants/"><span>목록</span> 참여자 아카이브</a>
+        </nav>
+
+        <div class="sidebar-actions">
+          <div class="sidebar-action-group">
+            <p class="sidebar-action-label">참가자 소통</p>
+            <a class="sidebar-link" href="https://discord.gg/AE4ByeWVaR" target="_blank" rel="noopener">참가자 소통 공간(Discord) <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <footer class="sidebar-footer">
+          <span>부산대학교 문헌정보학과</span>
+          <span>WEB ARCHIVE WORKSHOP</span>
+        </footer>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main">
+      <section class="view-panel">
+        <div class="panel-kicker"><span>DEPLOYMENT GUIDE</span><span>교육 자료</span></div>
+        <header class="panel-heading">
+          <p class="section-label">게시와 확인</p>
+          <h2>배포 안내</h2>
+          <p>내 컴퓨터에서 열던 페이지를 웹 주소로 올리고, 올라간 뒤에도 제대로 보이는지 확인합니다.</p>
+        </header>
+
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div>
+              <h3>계정 확인</h3>
+              <p>배포 전에 로그인된 Cloudflare 계정을 먼저 확인합니다. 계정이 다르면 엉뚱한 곳에 배포됩니다.</p>
+              <pre class="code">npx wrangler whoami</pre>
+              <ul><li>출력된 이메일이 본인 계정인지 확인합니다</li><li>배포 명령은 스타터 폴더 안에서 실행합니다</li></ul>
+            </div>
+          </div>
+
+          <div class="step">
+            <span class="step-num">02</span>
+            <div>
+              <h3>올리기 전 점검</h3>
+              <ul>
+                <li><code>data/data.json</code>에 내 기록이 들어갔는지 봅니다</li>
+                <li>공개하면 안 되는 정보와 토큰이 들어 있지 않은지 봅니다</li>
+                <li>이미지는 웹 크기로 줄여 넣었는지 봅니다</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step">
+            <span class="step-num">03</span>
+            <div>
+              <h3>로컬에서 먼저 확인</h3>
+              <p>목록과 상세 화면은 로컬 서버로 확인합니다. 이 상태에서는 챗봇 질문이 연결되지 않습니다.</p>
+              <pre class="code">python3 -m http.server 8000</pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <span class="step-num">04</span>
+            <div>
+              <h3>배포 전 검증과 배포</h3>
+              <pre class="code">npx wrangler deploy --dry-run
+npx wrangler deploy</pre>
+              <p style="margin-top:.6rem">오류 없이 끝나면 주소가 출력됩니다. 그 주소를 열어 봅니다.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <span class="step-num">05</span>
+            <div>
+              <h3>배포 후 확인</h3>
+              <ul>
+                <li>목록, 상세, 검색이 주소에서도 동작하는지 봅니다</li>
+                <li>챗봇에 질문을 하나 던져 답과 근거 제목이 오는지 봅니다</li>
+                <li>데이터를 바꾼 뒤에는 다시 배포해야 반영됩니다</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step">
+            <span class="step-num">06</span>
+            <div>
+              <h3>막혔을 때</h3>
+              <ul>
+                <li>다른 계정으로 로그인됐다면 먼저 로그인부터 바꿉니다</li>
+                <li>명령을 실행할 폴더가 스타터 폴더인지 확인합니다</li>
+                <li>계정이나 네트워크 문제로 배포가 안 되면 로컬 결과를 그대로 둡니다. 배포는 선택 과제로 남길 수 있습니다</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <header class="panel-heading" id="model" style="margin-top:2.5rem">
+          <p class="section-label">챗봇 모델</p>
+          <h2>모델 선택 안내</h2>
+          <p>무료로 연결 가능한 모델을 우선 씁니다. 유료 사용은 개인의 선택이며 비용이 발생할 수 있습니다.</p>
+        </header>
+
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>기준</th><th>확인할 것</th></tr></thead>
+            <tbody>
+              <tr><td>비용</td><td>무료 한도와 호출량을 먼저 봅니다. 한도를 넘기면 동작하지 않을 수 있습니다</td></tr>
+              <tr><td>한국어 답변</td><td>같은 질문 다섯 가지로 답의 정확도와 출처 표기를 비교합니다</td></tr>
+              <tr><td>속도와 안정성</td><td>큰 모델은 문장이 안정될 수 있지만 느려지거나 호출 오류가 생길 수 있습니다</td></tr>
+              <tr><td>키 관리</td><td>API 키와 토큰은 공개 파일에 넣지 않습니다</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin-top:1rem">모델을 바꿀 때는 코드 전체를 바꾸지 않고 모델 설정 한 곳만 바꿉니다. 바꾼 뒤에는 같은 질문으로 다시 확인하고, 결과가 나빠지면 원래 모델로 되돌립니다. 예제 화면은 Llama 3.1 8B fp8 fast 모델을 썼습니다.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

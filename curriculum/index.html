@@ -10,7 +10,7 @@
   <title>교육 자료 | 부산 웹 아카이브 워크숍</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <style>
     #site-title a { text-decoration: none; }
@@ -35,7 +35,7 @@
         <header class="sidebar-header">
           <p class="brand-label">2027 · 부산대학교 문헌정보학과</p>
           <h1 id="site-title"><a href="../">부산 웹 아카이브 워크숍</a></h1>
-          <p class="sidebar-intro">웹 아카이브를 만들고, 챗봇으로 기록에 질문하기.</p>
+          <p class="sidebar-intro">BUSAN WEB ARCHIVE WORKSHOP</p>
         </header>
 
         <nav class="sidebar-nav" aria-label="워크숍 안내">
@@ -43,6 +43,13 @@
           <a class="nav-item is-active" href="../curriculum/" aria-current="page"><span>자료</span> 교육 자료</a>
           <a class="nav-item" href="../participants/"><span>목록</span> 참여자 아카이브</a>
         </nav>
+
+        <div class="sidebar-actions">
+          <div class="sidebar-action-group">
+            <p class="sidebar-action-label">참가자 소통</p>
+            <a class="sidebar-link" href="https://discord.gg/AE4ByeWVaR" target="_blank" rel="noopener">참가자 소통 공간(Discord) <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
 
         <footer class="sidebar-footer">
           <span>부산대학교 문헌정보학과</span>
@@ -57,7 +64,7 @@
         <header class="panel-heading">
           <p class="section-label">읽고 · 만들고 · 확인하기</p>
           <h2>교육 자료</h2>
-          <p>시간 블록별로 쓰는 교육 자료를 모았습니다.</p>
+          <p>세션별로 쓰는 교육 자료를 모았습니다.</p>
         </header>
 
         <ol class="timeline-list">
@@ -65,11 +72,13 @@
             <span class="timeline-time">10:00–12:00</span>
             <div>
               <span class="timeline-kind">강의</span>
-              <h3>웹 아카이브 이해하기</h3>
-              <p>웹이 기록을 담고 연결하는 방식을 살펴봅니다.</p>
+              <h3>아카이브로서의 웹 · 웹에 기반한 아카이브</h3>
+              <p>자료를 모으고 연결한 역사부터 브라우저와 검색의 구조까지 살펴봅니다.</p>
               <ul class="material-list">
-                <li><div>강의 슬라이드<span class="desc">웹 구조와 검색, 색인의 기본 원리를 다룹니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
-                <li><div>사례 아카이브 비교 자료<span class="desc">다양한 웹 아카이브 사례를 비교합니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
+                <li><div>시작에 앞서<span class="desc">강사 소개와 교육 콘셉트, 오늘의 흐름을 안내합니다.</span></div><a href="https://docs.google.com/presentation/d/1TaJtELS4CnPq5uT0_ANC7iQNherL8uAJNc02TWySa9A/preview" target="_blank" rel="noopener">슬라이드 열기 ↗</a></li>
+                <li><div>아카이브로서의 웹, 웹에 기반한 아카이브<span class="desc">자료를 모으고 연결해 온 역사와 웹이 바꾼 조건을 돌아봅니다.</span></div><span class="availability">준비 중</span></li>
+                <li><div>웹의 동작과 검색의 원리<span class="desc">브라우저와 데이터, 메타데이터와 검색의 관계를 읽어 봅니다.</span></div><span class="availability">준비 중</span></li>
+                <li><div>사례 아카이브 비교 자료<span class="desc">다양한 아카이브의 모습을 둘러봅니다.</span></div><a href="../cases/" target="_blank" rel="noopener">비교 자료 열기 ↗</a></li>
               </ul>
             </div>
           </li>
@@ -82,12 +91,12 @@
           <li class="timeline-row">
             <span class="timeline-time">13:00–15:00</span>
             <div>
-              <span class="timeline-kind timeline-kind--practice">실습</span>
-              <h3>내 기록으로 아카이브 띄우기</h3>
-              <p>스타터 키트로 준비한 자료를 정리하고 웹 페이지를 만듭니다.</p>
+              <span class="timeline-kind timeline-kind--practice">강의 · 실습</span>
+              <h3>나의 웹 기반 아카이브 만들기</h3>
+              <p>스타터 키트로 기록 3~5건을 선택·기술해 목록·상세·검색을 확인합니다.</p>
               <ul class="material-list">
                 <li><div>스타터 키트 내려받기<span class="desc">기본 화면 구조와 예제 데이터, 빈 템플릿을 담은 압축본입니다.</span></div><a href="https://drive.google.com/file/d/1CUUwrVUJpsQR1ixKgTauiu291coMPMjM/view?usp=sharing" target="_blank" rel="noopener">내려받기 ↗</a></li>
-                <li><div>실습 순서 안내<span class="desc">데이터를 JSON으로 바꾸고 페이지를 만드는 순서를 설명합니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
+                <li><div>실습 순서 안내<span class="desc">데이터를 JSON으로 바꾸고 페이지를 만드는 순서를 설명합니다. 오후 실습 1 부분입니다.</span></div><a href="../slides/pm1/" target="_blank" rel="noopener">슬라이드 열기 ↗</a></li>
                 <li><div>예제 아카이브 보기<span class="desc">키트에 데이터를 넣어 만든 예시 화면입니다.</span></div><a href="https://start-dam.daamable.workers.dev/" target="_blank" rel="noopener">예제 열기 ↗</a></li>
                 <li><div>이미지와 파일 범위 안내<span class="desc">이미지는 웹 크기로 줄여 넣고, PDF와 HWPX 같은 문서 파일 자체는 올리지 않습니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
               </ul>
@@ -97,14 +106,15 @@
           <li class="timeline-row">
             <span class="timeline-time">15:00–17:00</span>
             <div>
-              <span class="timeline-kind timeline-kind--practice">실습</span>
-              <h3>아카이브에 챗봇 붙이기</h3>
-              <p>각자 만든 Worker에 챗봇을 연결해 기록에 질문하고 근거를 확인합니다.</p>
+              <span class="timeline-kind timeline-kind--practice">강의 · 실습</span>
+              <h3>웹에 게시하고 검색·챗봇 검증하기</h3>
+              <p>게시한 아카이브에서 자료를 찾고 챗봇 답변의 출처를 원문과 대조합니다.</p>
               <ul class="material-list">
-                <li><div>Worker 배포 안내<span class="desc">각자 만든 페이지를 Cloudflare Workers에 게시하는 방법을 설명합니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
-                <li><div>모델 선택 안내<span class="desc">무료 모델을 우선 연결하고, 유료 사용은 개인 선택으로 안내합니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
-                <li><div>결과 공유와 마무리 안내<span class="desc">완성한 페이지 주소를 공유해 확인하고, 대표 사례 몇 건을 발표합니다.</span></div><span class="availability">교육 당일 진행합니다</span></li>
-                <li><div>만족도조사 안내<span class="desc">교육 종료 후 이메일로 발송합니다.</span></div><span class="availability">교육 종료 후 발송합니다</span></li>
+                <li><div>게시하고 검색·챗봇 검증하기<span class="desc">게시부터 검색, 출처 대조까지 순서를 설명합니다.</span></div><a href="../slides/pm2/" target="_blank" rel="noopener">슬라이드 열기 ↗</a></li>
+                <li><div>Worker 배포 안내<span class="desc">각자 만든 페이지를 Cloudflare Workers에 게시하는 방법을 설명합니다.</span></div><a href="../deploy/" target="_blank" rel="noopener">배포 안내 열기 ↗</a></li>
+                <li><div>모델 선택 안내<span class="desc">무료 모델을 우선 연결하고, 유료 사용은 개인 선택으로 안내합니다.</span></div><a href="../deploy/#model" target="_blank" rel="noopener">모델 선택 안내 열기 ↗</a></li>
+                <li><div>챗봇 점검표<span class="desc">질문 다섯 가지로 출처를 확인하고, 검색과 데이터, 문장, 모델 순서로 고치는 과정을 적습니다.</span></div><a href="../chatbot-check/" target="_blank" rel="noopener">점검표 열기 ↗</a></li>
+                <li><div>결과 공유<span class="desc">디스코드에 만든 페이지 링크를 공유하고, 각자 어떻게 작업했는지 이야기를 나눕니다.</span></div><a href="../participants/" target="_blank" rel="noopener">참여자 아카이브 열기 ↗</a></li>
               </ul>
             </div>
           </li>
