@@ -77,6 +77,20 @@ th{border-bottom:2px solid var(--ink);white-space:nowrap}
 blockquote{border-left:3px solid var(--ink);margin:1rem 0;padding:.2rem 1rem;color:#333}
 a{color:var(--ink)}
 hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.manual-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:2.5rem;align-items:start;margin-top:2rem}
+.manual-body{min-width:0}
+.manual-body section.chapter{scroll-margin-top:2rem}
+.manual-toc{position:sticky;top:1.5rem}
+.manual-toc-title{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;margin:0 0 .6rem}
+.manual-toc ol{list-style:none;margin:0;padding:0}
+.manual-toc li{margin:0}
+.manual-toc a{display:block;padding:.42rem .6rem;border-left:2px solid var(--line);color:#333;text-decoration:none;font-size:.88rem;line-height:1.45}
+.manual-toc a:hover{border-left-color:var(--ink);background:#f0f0ee;color:var(--ink)}
+@media (max-width:1020px){
+  .manual-layout{grid-template-columns:1fr}
+  .manual-toc{position:static;order:-1}
+}
+
 """
 
 
@@ -118,24 +132,69 @@ def main() -> None:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="부산 웹 아카이브 워크숍 매뉴얼">
   <meta name="robots" content="noindex">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <title>매뉴얼 | 부산 웹 아카이브 워크숍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
   <style>{CSS}</style>
 </head>
 <body>
-<div class="wrap">
-  <div class="crumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="right">매뉴얼</span></div>
-  <h1>매뉴얼</h1>
-  <p class="lead">스타터 키트 안에 들어 있는 매뉴얼 Markdown을 웹에서 읽을 수 있게 한 페이지로 모았습니다. 순서대로 읽거나, 목차에서 원하는 장으로 바로 이동합니다. 화면 주석 안내는 <a href="../start/docs/manual/index.html">별도 페이지</a>를 봅니다.</p>
-  <nav class="toc" aria-label="매뉴얼 목차">
-    <strong>목차</strong>
-    <ol>
-{toc}
-    </ol>
-  </nav>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="brochure-shell">
+    <aside class="sidebar" aria-labelledby="site-title">
+      <div class="sidebar-inner">
+        <header class="sidebar-header">
+          <p class="brand-label">2027 · 부산대학교 문헌정보학과</p>
+          <h1 id="site-title"><a href="../">부산 웹 아카이브 워크숍</a></h1>
+          <p class="sidebar-intro">BUSAN WEB ARCHIVE WORKSHOP</p>
+        </header>
+        <nav class="sidebar-nav" aria-label="워크숍 안내">
+          <a class="nav-item" href="../"><span>←</span> 워크숍 안내로 돌아가기</a>
+          <a class="nav-item" href="../curriculum/"><span>자료</span> 교육 자료</a>
+          <a class="nav-item is-active" href="../manual/" aria-current="page"><span>책</span> 매뉴얼</a>
+          <a class="nav-item" href="../participants/"><span>목록</span> 참여자 아카이브</a>
+        </nav>
+        <div class="sidebar-actions">
+          <div class="sidebar-action-group">
+            <p class="sidebar-action-label">참가자 소통</p>
+            <a class="sidebar-link" href="https://discord.gg/AE4ByeWVaR" target="_blank" rel="noopener">참가자 소통 공간(Discord) <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <footer class="sidebar-footer">
+          <span>부산대학교 문헌정보학과</span>
+          <span>WEB ARCHIVE WORKSHOP</span>
+        </footer>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main">
+      <section class="view-panel">
+        <div class="panel-kicker"><span>MANUAL</span><span>스타터 매뉴얼</span></div>
+        <header class="panel-heading">
+          <p class="section-label">읽고 · 만들고 · 확인하기</p>
+          <h2>매뉴얼</h2>
+          <p>스타터 키트 안에 들어 있는 매뉴얼 Markdown을 웹에서 읽을 수 있게 한 페이지로 모았습니다. 오른쪽 목차에서 원하는 장으로 바로 이동합니다. 화면 주석 안내는 <a href="../start/docs/manual/index.html">별도 페이지</a>를 봅니다.</p>
+        </header>
+        <div class="manual-layout">
+          <article class="manual-body">
 {chr(10).join(sections)}
-</div>
+          </article>
+          <aside class="manual-toc" aria-label="매뉴얼 목차">
+            <nav>
+              <p class="manual-toc-title">목차</p>
+              <ol>
+{toc}
+              </ol>
+            </nav>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
 """
