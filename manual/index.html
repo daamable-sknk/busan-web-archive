@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>매뉴얼 | 부산 웹 아카이브 워크숍</title>
+  <style>
+:root{--ink:#111;--muted:#666;--line:#ddd;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.7;word-break:keep-all;background:#fafafa}
+.wrap{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.crumb{display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.04em}
+.crumb .right{color:var(--muted);font-weight:400;text-align:right}
+h1{font-size:2rem;line-height:1.25;margin:1rem 0 .4rem;letter-spacing:-.02em}
+.lead{color:#333;max-width:44rem}
+.toc{border:1px solid var(--ink);background:#fff;padding:1rem 1.25rem;margin:1.5rem 0}
+.toc ol{margin:.5rem 0;padding-left:1.4rem}
+section.chapter{border-top:2px solid var(--ink);margin-top:3rem;padding-top:1rem}
+section.chapter h2{font-size:1.6rem;line-height:1.3;margin:.2rem 0 1rem}
+section.chapter h3{font-size:1.15rem;margin:1.8rem 0 .5rem}
+section.chapter h4{font-size:1rem;margin:1.4rem 0 .4rem}
+p{margin:.45rem 0}
+code{font-family:var(--mono);font-size:.85em;background:#f0f0ee;border:1px solid var(--line);padding:.05em .3em}
+pre{background:#111;color:#f5f5f5;padding:1rem;overflow-x:auto;font-size:.8rem;line-height:1.6}
+pre code{background:none;border:0;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0;display:block;overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink);white-space:nowrap}
+blockquote{border-left:3px solid var(--ink);margin:1rem 0;padding:.2rem 1rem;color:#333}
+a{color:var(--ink)}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="right">매뉴얼</span></div>
+  <h1>매뉴얼</h1>
+  <p class="lead">스타터 키트 안에 들어 있는 매뉴얼 Markdown을 웹에서 읽을 수 있게 한 페이지로 모았습니다. 순서대로 읽거나, 목차에서 원하는 장으로 바로 이동합니다. 화면 주석 안내는 <a href="../start/docs/manual/index.html">별도 페이지</a>를 봅니다.</p>
+  <nav class="toc" aria-label="매뉴얼 목차">
+    <strong>목차</strong>
+    <ol>
+<li><a href="#start">00-0. 나만의 웹 아카이브 시작하기</a></li>
+<li><a href="#ch00">00. AI에게 이 폴더 설명 맡기기</a></li>
+<li><a href="#ch01">01. 폴더 구조 이해하기</a></li>
+<li><a href="#ch02">02. 빈 화면 확인하기 (HTML, CSS, JS)</a></li>
+<li><a href="#ch03">03. 기본 정보 정하기 (화면 요소)</a></li>
+<li><a href="#ch04">04. 데이터 변환하기 (원본 자료를 표로 만들기)</a></li>
+<li><a href="#ch05">05. Cloudflare 배포하기</a></li>
+<li><a href="#ch06">06. 챗봇 연결하기</a></li>
+<li><a href="#ch07">07. 운영과 유지, 개선</a></li>
+<li><a href="#concept">내 아카이브 컨셉</a></li>
+<li><a href="#datarules">데이터 규칙</a></li>
+<li><a href="#ia">정보 구조 (IA)</a></li>
+    </ol>
+  </nav>
+<section class="chapter" id="start">
+<h2 id="나만의-웹-아카이브-시작하기">00-0. 나만의 웹 아카이브 시작하기</h2>
+<p>이 문서는 실습을 진행하는 강사가 참여자 여러분에게 전하는 매뉴얼의 입구입니다. 압축을 풀었으면 이 문서부터 읽고, 아래 매뉴얼을 순서대로 따라갑니다. IDE에서 AI 도구를 열고 “이 폴더를 설명해줘”라고 입력하면, AI가 이 순서대로 한 단계씩 안내합니다. 자세한 프롬프트는 <a href="#ch00">00장</a>에 있습니다.</p>
+<p>이 매뉴얼이 들어 있는 <code>docs/manual/</code> 폴더에는 강사가 전하는 설명만 모아 두었습니다. 규칙을 정의하는 <code>docs/concept.md</code>와 <code>docs/data-rules.md</code>는 매뉴얼과 별도로 둔, 참여자가 채워서 관리하는 문서입니다. AI에게 화면을 바로 고치게 할 수도 있지만, 먼저 디자인 컨셉과 데이터 구조 같은 규칙을 문서로 정하고 그 규칙에 따라 적용한 뒤, 적용한 내용을 다시 규칙으로 남기는 방식이 이 폴더가 지향하는 작업 방식입니다. 자세한 흐름은 <a href="#ch00">00장</a>에 적어 두었습니다.</p>
+<h3 id="읽는-순서">1. 읽는 순서</h3>
+<ol type="1">
+<li><a href="#ch00">AI에게 이 폴더 설명 맡기기</a>: IDE 프롬프트 한 줄과, 규칙을 먼저 정의하고 적용한 뒤 다시 규칙으로 남기는 흐름, AI가 따라야 할 질문 순서와 작업 규칙</li>
+<li><a href="#ch01">1. 폴더 구조 이해하기</a>: 어떤 파일을 열고, 어떤 파일을 고치는지</li>
+<li><a href="#ch02">2. 빈 화면 확인하기</a>: 로컬 서버로 빈 화면을 열고 HTML, CSS, JS가 맡은 일 확인하기</li>
+<li><a href="#ch03">03. 기본 정보 정하기</a>: 아카이브 이름과 화면 문구를 정하기</li>
+<li><a href="#ch04">04. 데이터 변환하기</a>: 가져온 자료를 표로 만들어 <code>data/my_data/data.json</code>에 넣기 (<a href="../start/docs/manual/04-data-conversion.html">교육용 화면</a>에서 표를 고쳐 보며 확인)</li>
+<li><a href="#ch05">05. Cloudflare 배포하기</a>: 배포 주소에서 목록과 검색 확인하기</li>
+<li><a href="#ch06">06. 챗봇 연결하기</a>: 데이터와 UI를 다듬고 챗봇 연결 검증하기</li>
+<li><a href="#ch07">07. 운영과 유지, 개선</a>: 자료 갱신과 점검, 개선 순서 정하기</li>
+</ol>
+<p>빈 화면의 요소별 주석과 기본 정보 입력란은 <a href="../start/docs/manual/index.html">화면 주석 안내</a>에 있습니다. 2장과 3장을 진행할 때 함께 열어 두면 좋습니다.</p>
+<h3 id="파일-구조">2. 파일 구조</h3>
+<p>파일이 많아 보이지만, 번호 순서대로 하나씩 열면 됩니다. 트리 순서는 IDE 탐색기에 보이는 순서(폴더 먼저, 이름순)와 맞췄습니다. 번호는 트리 순서가 아니라 매뉴얼을 따라가는 순서입니다. 번호대로 열면 폴더 구조를 이해하고, 컨셉과 데이터 규칙을 정의하고, 빈 화면을 확인하고, 정보를 채우고, 마지막에 서버를 연결하는 흐름이 됩니다.</p>
+<pre class="text"><code>start/
+├── assets/
+│   └── images/                  17 자산 · 이미지 폴더. 기본 썸네일과 예제 사진, 자기 사진이 들어갑니다
+│                                  (.gitkeep은 Git이 폴더를 유지하기 위한 빈 파일입니다)
+├── css/
+│   └── style.css                  9  모양 · 글꼴과 색, 목록과 상세 창 생김새. 바꿀 때만 봅니다
+├── data/
+│   ├── example_data/              예시용 데이터 · 메모 파일과 사진, CSV, JSON이 채워져 있습니다
+│   │   └── sample.json            14 내용 · 같은 구조의 예제 데이터. 화면에는 쓰이지 않습니다
+│   └── my_data/                   참여자 데이터 · example_data와 같은 구조이지만 내용은 비어 있습니다
+│       └── data.json            13 내용 · 실제로 표시되는 기본 정보와 기록 목록. 주로 고치는 파일입니다
+├── docs/
+│   ├── manual/
+│   │   ├── 00-ai-guide.md            3  안내 · AI에게 설명 맡기기와 규칙 정의 흐름
+│   │   ├── 01-folder-structure.md    4  안내 · 폴더 구조 이해하기
+│   │   ├── 02-empty-screen.md         7  안내 · 빈 화면 확인하기
+│   │   ├── 03-basic-info.md         19 안내 · 기본 정보 정하기
+│   │   ├── 04-data-conversion.md    20 안내 · 데이터 변환하기 (my_data → CSV → JSON)
+│   │   ├── 05-cloudflare-deploy.md 24 안내 · Cloudflare 배포하기
+│   │   ├── 06-chatbot-connection.md 25 안내 · 챗봇 연결하기
+│   │   ├── 07-operation-and-improvement.md 26 안내 · 운영과 유지, 개선
+│   │   ├── index.html               12 안내 · 화면 주석 안내
+│   │   └── README.md                2  안내 · 이 매뉴얼의 입구. 강사가 참여자에게 전하는 말을 모아 둔 문서입니다
+│   ├── concept.md                    5  정의 문서 · 내 아카이브 컨셉. 화면을 고치기 전에 채웁니다
+│   ├── ia.md                        6  정의 문서 · 정보 구조 (IA). 화면 구성과 콘텐츠 분류를 정의합니다
+│   └── data-rules.md                16 정의 문서 · 데이터와 메타데이터 규칙. 기록을 넣기 전에 채웁니다
+├── js/
+│   ├── app.js                    10  동작 · 목록 만들기, 검색, 상세 열기. 처음에는 그대로 둡니다
+│   └── chat.js                  11  동작 · 챗봇 창 열고 질문 보내기. 처음에는 그대로 둡니다
+├── template/
+│   └── item-template.json       15 내용 · 빈 항목 틀. 복제해 자기 기록을 만듭니다
+├── worker/
+│   ├── index.js                 21 서버 · 챗봇 뒷단. 마지막 단계에서 확인합니다
+│   └── README.md                22 서버 · Worker 설명
+├── favicon.svg                  18 자산 · 브라우저 탭 아이콘. 바꿀 수 있습니다
+├── index.html                     8  뼈대 · 화면 구조. 머리글, 검색창, 목록, 상세 창, 챗봇 창. 의도적으로 심플하게 만들었으니 나중에 UI를 개선할 때 AI와 함께 직접 수정합니다
+├── README.md                    1  안내 · 내 아카이브를 소개하는 문서. 참여자가 본인 스타일로 다듬습니다
+└── wrangler.toml                23 서버 · 배포 설정. 이름만 정합니다</code></pre>
+<p>처음에 손대는 것은 내용을 담는 <code>data/my_data/data.json</code>과 사진과 아이콘을 두는 <code>assets/images/</code>, <code>favicon.svg</code>뿐입니다. 화면 모양은 바꾸고 싶을 때 보고, 배포와 챗봇 연결은 마지막 단계에서 봅니다.</p>
+<p>파일과 폴더를 고칠 때는 위 매뉴얼에서 해당하는 장을 봅니다. 화면은 <a href="#ch02">02장</a>, 정보 채우기는 <a href="#ch03">03장</a>과 <a href="#ch04">04장</a>, 배포는 <a href="#ch05">05장</a>, 챗봇 연결은 <a href="#ch06">06장</a>, 운영과 개선은 <a href="#ch07">07장</a> 문서가 기준입니다.</p>
+
+</section>
+<section class="chapter" id="ch00">
+<h2 id="ai에게-이-폴더-설명-맡기기">00. AI에게 이 폴더 설명 맡기기</h2>
+<p>IDE에서 이 폴더를 열고 AI 도구(Claude Code, Codex, Cursor 등)에 아래 프롬프트만 입력하면 됩니다. AI가 루트 README와 매뉴얼 입구 문서부터 순서대로 읽고, 한 번에 하나씩 파일을 열면서 무엇인지 설명하고, 입력할 차례가 오면 질문합니다.</p>
+<pre class="text"><code>이 폴더를 설명해줘. README.md와 docs/manual/README.md부터 읽고, docs/manual/ 아래 문서를 00, 01, 02, 03, 04, 05, 06, 07 순서대로 따라가면서 진행해줘. 루트 README는 매뉴얼이 아니라 내 아카이브를 소개하는 문서이니, 그 역할에 맞게 다듬도록 도와줘. 한 번에 한 파일/한 단계씩만 설명하고, 내가 입력하거나 확인할 차례가 오면 먼저 질문해줘. 모르는 정보는 추측하지 말고 나한테 물어봐줘. 각 단계가 끝나면 체크포인트를 확인한 뒤 다음으로 넘어가줘. 배포 단계에서는 진행하기 전에 wrangler.toml의 name을 본인 이름이나 아카이브 이름으로 어떻게 정할지 먼저 물어봐줘.</code></pre>
+<h3 id="ai가-따라야-할-약속">1. AI가 따라야 할 약속</h3>
+<ul>
+<li>문서를 건너뛰지 않습니다. 순서는 <code>README.md</code> → <code>docs/manual/README.md</code> → <code>docs/manual/00-ai-guide.md</code> → <code>docs/manual/01-folder-structure.md</code> → <code>docs/manual/02-empty-screen.md</code> → <code>docs/manual/03-basic-info.md</code> → <code>docs/manual/04-data-conversion.md</code> → <code>docs/manual/05-cloudflare-deploy.md</code> → <code>docs/manual/06-chatbot-connection.md</code> → <code>docs/manual/07-operation-and-improvement.md</code> 입니다.</li>
+<li>파일을 한 번에 많이 열지 않습니다. 지금 볼 파일 하나와, 그 파일에서 할 일 하나만 안내합니다.</li>
+<li>모르는 정보는 추측하지 않고 참여자에게 묻습니다. 날짜, 생산자, 권리처럼 없는 값은 지어내지 않고 비워 둡니다.</li>
+<li>토큰과 API 키는 어떤 파일에도 넣지 않습니다.</li>
+<li>파일을 삭제하거나 덮어쓰기 전에 확인을 받습니다.</li>
+<li>공개하기 전에 개인정보와 권리가 확인되지 않은 자료는 공개하지 않습니다.</li>
+<li>각 단계를 끝낼 때마다 무엇을 했고 무엇이 확인됐는지 짧게 보고합니다. 막히면 오류 내용을 그대로 보여 주고 참여자에게 묻습니다.</li>
+</ul>
+<h3 id="먼저-규칙을-정하고-적용한-뒤-다시-규칙으로-남깁니다">2. 먼저 규칙을 정하고, 적용한 뒤 다시 규칙으로 남깁니다</h3>
+<p>AI와 함께 웹사이트를 만들 때 눈에 보이는 화면을 바로 고쳐도 됩니다. 다만 그때그때 고치기만 하면 결정이 사라지고, 다음 수정에서 같은 결정을 다시 해야 합니다. 그래서 이 폴더에서는 규칙을 문서로 정의하고, 그 규칙에 따라 적용하고, 적용한 내용을 다시 규칙으로 남기는 순환을 따릅니다.</p>
+<ol type="1">
+<li>정의하기: 작업을 시작하기 전에 필요한 규칙을 <code>docs/</code> 아래 문서로 적습니다. 참여자가 직접 만드는 규칙 문서는 아래 세 가지입니다.</li>
+<li>적용하기: 화면과 데이터를 고칠 때는 먼저 해당 규칙 문서를 확인하고, 규칙에 적힌 대로 적용합니다. 고쳐야 할 내용이 규칙과 어긋나면 즉흥적으로 바꾸지 말고, 규칙을 고칠지 먼저 확인합니다.</li>
+<li>규칙화하기: 적용하면서 내린 결정은 규칙 문서에 다시 적어 남깁니다. 새로 정한 색이나 레이아웃, 주제어의 표기 방식, 검색에 걸리는 설명의 형식이 여기에 해당합니다.</li>
+</ol>
+<p>참여자가 만들어서 관리할 규칙 문서는 매뉴얼 문서와 별도로 둡니다. 이 폴더에는 아래 세 문서를 빈 정의 문서로 함께 넣어 두었으니, 작업 전에 이 문서들을 차례로 채웁니다.</p>
+<ul>
+<li><a href="#concept">디자인 컨셉</a> (<code>docs/concept.md</code>): 아카이브 이름과 한 줄 소개, 화면 문구의 어조, 색과 글꼴의 방향, 목록과 상세 화면에서 우선할 요소, 챗봇 문구의 톤을 적습니다.</li>
+<li><a href="#datarules">데이터 규칙</a> (<code>docs/data-rules.md</code>): 데이터와 메타데이터의 구조입니다. 각 필드의 의미와 필수 여부, 날짜 형식, 주제어를 쉼표로 나누는 방식, 권리와 공개 범위를 적는 방식, 이미지를 넣을 때의 기준을 적습니다.</li>
+<li><a href="#ia">정보 구조 IA</a> (<code>docs/ia.md</code>): 사이트의 목적과 이용자, 콘텐츠 분류, 화면 구성과 이용자 경로, 데이터 필드가 어느 화면에 어떻게 매핑되는지를 적습니다.</li>
+</ul>
+<p>매뉴얼 문서(<code>00</code>부터 <code>07</code>, 화면 주석 안내)는 읽는 기준이고, 이 세 규칙 문서는 자기 아카이브를 운영하면서 계속 고쳐 나가는 실제 정의 문서입니다. AI는 작업을 마칠 때마다 이번에 새로 정한 내용이 세 규칙 문서 중 어디에 반영됐는지 확인하고, 반영되지 않은 결정이 있으면 참여자에게 묻습니다.</p>
+<h3 id="ai가-먼저-물어볼-것-정보-채우기-단계에서">3. AI가 먼저 물어볼 것 (정보 채우기 단계에서)</h3>
+<p><code>docs/manual/03-basic-info.md</code>에 들어가면 아래 순서로 묻습니다. 기본 정보를 정한 뒤 <a href="#ch04">04 데이터 변환</a>에서는 가져온 원본 자료의 위치를 묻습니다.</p>
+<ol type="1">
+<li>아카이브 이름과 주제는 무엇인가요. 첫 화면에 보일 제목과 한 줄 소개(<code>site.title</code>, <code>site.headline</code>, <code>site.description</code>)를 정합니다.</li>
+<li>넣을 기록 3~5건은 어떤 자료인가요. 사진 파일, 읽은 책 목록, 답사 메모, 엑셀 표, 문서 등 자료가 있는 위치를 묻습니다.</li>
+<li>각 기록의 제목, 만든 사람, 날짜, 주제, 설명, 권리는 무엇인가요. 없는 필드는 비워 두어도 되지만, 공개 범위와 권리는 반드시 확인합니다.</li>
+<li>이미지가 있나요. 있으면 파일 위치를 묻고, 없으면 기본 썸네일을 씁니다.</li>
+<li>파비콘과 기본 썸네일을 자기 아카이브에 맞게 새로 만들까요. 없어도 기본 도형으로 표시됩니다. 만들고 싶으면 어떤 모양이나 글자로 할지 정합니다.</li>
+<li>웹에 배포할까요. 배포한다면 <code>wrangler.toml</code>의 <code>name</code>을 반드시 묻습니다. 기본값 <code>my-web-archive</code>를 그대로 두지 말고, 본인 이름이나 아카이브 이름으로 정하게 한 뒤 <code>{name}.{내 계정의 workers.dev 서브도메인}.workers.dev</code> 형태의 주소를 알려 줍니다. 이 값은 배포 주소의 앞부분이 되므로 처음부터 잘 정하게 합니다.</li>
+</ol>
+<h3 id="완료-기준">4. 완료 기준</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />기록 3~5건이 목록과 상세에 보입니다</label></li>
+<li><label><input type="checkbox" />제목이나 주제어로 검색이 됩니다</label></li>
+<li><label><input type="checkbox" />주제어를 바꾼 전후 검색 결과가 달라진 이유를 설명할 수 있습니다</label></li>
+<li><label><input type="checkbox" />배포했다면 주소에서 목록과 검색이 되고, 챗봇 답에 근거 제목이 있습니다</label></li>
+</ul>
+
+</section>
+<section class="chapter" id="ch01">
+<h2 id="폴더-구조-이해하기">01. 폴더 구조 이해하기</h2>
+<p>압축을 풀고 가장 먼저 볼 것은 루트 <code>README.md</code>와 이 매뉴얼 입구 문서입니다. 그다음 폴더를 하나씩 열면서 각 파일이 무엇인지 봅니다. 이 장을 끝내면 어떤 파일을 고치고 어떤 파일은 그대로 두는지 알게 됩니다.</p>
+<h3 id="여는-순서">1. 여는 순서</h3>
+<p>먼저 전체 구조를 트리로 봅니다. 트리 순서는 IDE 탐색기에 보이는 순서(폴더 먼저, 이름순)입니다. 번호는 파일을 여는 순서이며, 폴더 줄의 주석은 그 폴더가 맡는 일을 적었습니다. 번호대로 설명을 읽으면 됩니다.</p>
+<pre class="text"><code>start/
+├── assets/                        자산 묶음 · 기록에 붙는 이미지 파일
+│   └── images/                    20·이미지 폴더 · 자기 사진 파일을 넣습니다
+│       ├── default-thumb.svg      20·기본 썸네일 · 이미지가 없을 때 대신 보입니다
+│       └── sample-photo.svg       20·예제 사진 · 형식을 보여 줍니다
+├── css/                           모양 묶음 · 화면 생김새
+│   └── style.css                  14·글꼴과 색, 목록과 상세 창, 챗봇 창의 모양을 정합니다
+├── data/                          내용 묶음 · 화면에 표시되는 데이터
+│   ├── example_data/              예시용 데이터 묶음 · 내용이 채워져 있습니다
+│   │   ├── images/
+│   │   │   └── sample-photo.svg   예제 사진 파일입니다
+│   │   ├── rec-001-memo.txt
+│   │   ├── rec-002-memo.txt
+│   │   ├── rec-003-book-list.txt
+│   │   ├── sample.csv             예제 표 · 원본을 CSV로 바꾼 것입니다
+│   │   └── sample.json            18·예제 데이터 · 화면에는 쓰이지 않습니다
+│   └── my_data/                   참여자 데이터 묶음 · example_data와 같은 구조이지만 내용은 비어 있습니다
+│       ├── images/                가져온 이미지 파일을 넣는 폴더입니다
+│       └── data.json              17·실제로 표시되는 데이터 · 참여자가 주로 고치는 파일입니다
+├── docs/                          문서 묶음 · 매뉴얼과 정의 문서
+│   ├── manual/                    매뉴얼 묶음 · 강사가 전하는 설명만 모아 둡니다
+│   │   ├── 00-ai-guide.md         3·AI에게 설명 맡기기 · 프롬프트와 규칙 정의 흐름
+│   │   ├── 01-folder-structure.md 4·폴더 구조 이해하기 · 이 문서입니다
+│   │   ├── 02-empty-screen.md     5·빈 화면 확인하기 · 로컬 서버와 HTML, CSS, JS
+│   │   ├── 03-basic-info.md   6·기본 정보 정하기 · 이름과 문구
+│   │   ├── 04-data-conversion.md 7·데이터 변환하기 · my_data에서 CSV와 JSON으로
+│   │   ├── 05-cloudflare-deploy.md 8·Cloudflare 배포하기 · 배포 주소에서 목록과 검색 확인
+│   │   ├── 06-chatbot-connection.md 9·챗봇 연결하기 · 데이터와 UI를 다듬고 챗봇 검증
+│   │   ├── 07-operation-and-improvement.md 10·운영과 유지, 개선 · 자료 갱신과 점검, 개선 순서
+│   │   ├── index.html             11·화면 주석 안내 · 빈 화면 주석과 기본 정보 입력
+│   │   └── README.md              2·매뉴얼 입구 · 읽는 순서와 번호가 붙은 파일 구조
+│   ├── concept.md                 24·정의 문서 · 내 아카이브 컨셉을 정의합니다
+│   ├── data-rules.md              25·정의 문서 · 데이터와 메타데이터 규칙을 정의합니다
+│   └── ia.md                      26·정의 문서 · 정보 구조(IA)를 정의합니다
+├── js/                            동작 묶음 · 화면이 움직이는 방식
+│   ├── app.js                     15·목록 만들기, 검색, 상세 열기를 맡습니다
+│   └── chat.js                    16·챗봇 창 열고 질문 보내고 답을 그립니다
+├── template/                      틀 묶음 · 빈 항목 틀
+│   └── item-template.json         19·빈 항목 틀 · 복제해서 자기 기록을 만듭니다
+├── worker/                        서버 묶음 · 챗봇 뒷단
+│   ├── index.js                   21·챗봇 Worker · 기록을 검색하고 찾은 기록만 근거로 답합니다
+│   └── README.md                  22·Worker 설명 · 짧은 설명입니다
+├── favicon.svg                    13·브라우저 탭 아이콘입니다
+├── index.html                     12·화면 뼈대 · 머리글, 큰 제목, 검색창, 목록 영역, 상세 창, 챗봇 창
+├── README.md                      1·자기 아카이브 소개 · 참여자가 본인 스타일로 다듬습니다
+└── wrangler.toml                  23·배포 설정 · 배포 주소의 앞부분인 name을 바꿀 수 있습니다</code></pre>
+<p>번호 순서대로 보면 아래와 같습니다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>번호</th>
+<th>파일/폴더</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>README.md</code></td>
+<td>자기 아카이브를 소개하는 문서입니다. 참여자가 본인 스타일로 다듬습니다.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>docs/manual/README.md</code></td>
+<td>강사가 전하는 매뉴얼의 입구입니다. 읽는 순서와 번호가 붙은 파일 구조가 들어 있습니다.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>docs/manual/00-ai-guide.md</code></td>
+<td>AI에게 설명 맡기기입니다. IDE 프롬프트와 규칙을 정의하고 적용한 뒤 다시 규칙으로 남기는 흐름이 들어 있습니다.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>docs/manual/01-folder-structure.md</code></td>
+<td>이 문서입니다. 폴더 구조를 이해하는 단계입니다.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>docs/manual/02-empty-screen.md</code></td>
+<td>빈 화면 확인하기입니다. 로컬 서버를 켜고 HTML, CSS, JS가 맡은 일을 확인합니다.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>docs/manual/03-basic-info.md</code></td>
+<td>기본 정보 정하기입니다. 아카이브 이름과 화면 문구를 정합니다.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>docs/manual/04-data-conversion.md</code></td>
+<td>데이터 변환하기입니다. 가져온 자료를 표로 만들어 JSON에 넣습니다.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>docs/manual/05-cloudflare-deploy.md</code></td>
+<td>Cloudflare 배포하기입니다. 배포 주소에서 목록과 검색을 확인합니다.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>docs/manual/06-chatbot-connection.md</code></td>
+<td>챗봇 연결하기입니다. 데이터와 UI를 다듬고 챗봇 연결을 검증합니다.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>docs/manual/07-operation-and-improvement.md</code></td>
+<td>운영과 유지, 개선입니다. 자료 갱신과 점검, 개선 순서를 다룹니다.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>docs/manual/index.html</code></td>
+<td>화면 주석 안내입니다. 빈 화면을 기준으로 요소별 주석과 기본 정보 입력란이 있습니다.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>index.html</code></td>
+<td>화면의 뼈대입니다. 머리글, 큰 제목, 검색창, 목록 영역, 상세 창, 챗봇 창이 들어 있습니다.</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>favicon.svg</code></td>
+<td>브라우저 탭에 보이는 작은 아이콘입니다.</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>css/style.css</code></td>
+<td>글꼴과 색, 목록과 상세 창, 챗봇 창의 모양을 정합니다.</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>js/app.js</code></td>
+<td><code>data/my_data/data.json</code>을 읽어 목록을 만들고, 검색으로 걸러내고, 항목을 누르면 상세 창을 엽니다.</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>js/chat.js</code></td>
+<td>챗봇 창을 열고 닫고, 질문을 보내고 답을 화면에 그립니다.</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>data/my_data/data.json</code></td>
+<td>실제로 화면에 표시되는 데이터입니다. 참여자가 주로 고치는 파일입니다.</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>data/example_data/sample.json</code></td>
+<td>형식을 보여 주는 예제 데이터입니다. 화면에는 쓰이지 않습니다.</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>template/item-template.json</code></td>
+<td>빈 항목 틀입니다. 복제해서 자기 기록을 만들 때 씁니다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>assets/images/</code></td>
+<td>기록에 쓸 이미지 파일을 넣는 폴더입니다. <code>default-thumb.svg</code>는 이미지가 없을 때 대신 보이는 기본 썸네일이고, <code>sample-photo.svg</code>는 예제 사진입니다.</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>worker/index.js</code></td>
+<td>챗봇 Worker입니다. 질문에서 관련 기록을 검색하고, 찾은 기록만 근거로 AI가 답하게 합니다.</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>worker/README.md</code></td>
+<td>Worker에 대한 짧은 설명입니다.</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>wrangler.toml</code></td>
+<td>배포 설정입니다. 배포 주소의 앞부분인 <code>name</code>을 바꿀 수 있습니다.</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>docs/concept.md</code></td>
+<td>참여자가 채우는 정의 문서입니다. 디자인과 콘텐츠 컨셉을 정의합니다.</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>docs/data-rules.md</code></td>
+<td>참여자가 채우는 정의 문서입니다. 데이터와 메타데이터 구조를 정의합니다.</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>docs/ia.md</code></td>
+<td>참여자가 채우는 정의 문서입니다. 화면 구성과 콘텐츠 분류, 정보 구조를 정의합니다.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="docs-폴더에는-매뉴얼과-정의-문서가-따로-들어-있습니다">2. docs 폴더에는 매뉴얼과 정의 문서가 따로 들어 있습니다</h3>
+<ul>
+<li>처음부터 들어 있는 매뉴얼 문서: 이 폴더를 읽고 따라가는 기준입니다. <code>00</code>부터 <code>05</code>까지의 문서와 화면 주석 안내(<code>index.html</code>), 이 매뉴얼의 입구인 <code>README.md</code>가 여기에 해당합니다.</li>
+<li>참여자가 채워서 관리하는 규칙 문서: 이 폴더를 운영하면서 직접 채우고 고치는 문서입니다. 디자인 컨셉을 적는 <a href="#concept">컨셉</a>, 데이터와 메타데이터 구조를 적는 <a href="#datarules">데이터 규칙</a>, 화면 구성과 콘텐츠 분류를 적는 <a href="#ia">정보 구조 IA</a>가 별도 파일로 들어 있습니다. 채우는 방법은 <a href="#ch00">00장</a>을 봅니다.</li>
+</ul>
+<p>전자는 읽는 문서이고, 후자는 읽으면서 동시에 고쳐 나가는 문서입니다. 화면을 고칠 때는 먼저 후자를 확인하고, 새로 정한 결정은 후자에 다시 적어 남깁니다.</p>
+<h3 id="구분해-두면-좋은-것">3. 구분해 두면 좋은 것</h3>
+<ul>
+<li>처음에 고치는 파일은 <code>data/my_data/data.json</code> 하나입니다. 화면의 글과 기록은 여기서 바뀝니다.</li>
+<li>모양을 바꾸고 싶을 때만 <code>css/style.css</code>를 봅니다.</li>
+<li><code>index.html</code>은 의도적으로 심플하게 만든 뼈대입니다. 나중에 UI를 개선할 때 AI와 함께 직접 수정하면 됩니다.</li>
+<li><code>worker/</code> 폴더와 <code>wrangler.toml</code>은 마지막 단계에서 씁니다. 처음에는 열어서 무엇인지 확인만 합니다.</li>
+</ul>
+<h3 id="확인">4. 확인</h3>
+<p>폴더 구조를 한 번 훑고, 고치는 파일이 <code>data/my_data/data.json</code>이라는 것과, 화면 모양은 CSS가 맡는다는 것을 확인합니다. 다음 장에서 빈 화면을 실제로 열어 봅니다.</p>
+<p>다음 장(<a href="#ch02">2. 빈 화면 확인하기</a>)에서 로컬 서버를 켜고 실제 화면을 열어 봅니다.</p>
+
+</section>
+<section class="chapter" id="ch02">
+<h2 id="빈-화면-확인하기-html-css-js">02. 빈 화면 확인하기 (HTML, CSS, JS)</h2>
+<p>아직 데이터가 비어 있으므로 화면에는 기본 문구와 빈 목록만 보입니다. 이 화면을 열어보면서, 글자가 어디서 오고 모양과 동작이 어떻게 나뉘는지 확인합니다. 이 장에서는 코드를 고치지 않습니다.</p>
+<h3 id="로컬-서버-켜기">1. 로컬 서버 켜기</h3>
+<p>로컬 서버는 배포가 아닙니다. 내 컴퓨터에서 이 폴더를 임시로 웹서버로 띄워서, <code>http://localhost:8000/</code> 주소로 화면을 확인하는 것입니다. 다른 사람에게 공개되지 않고, 터미널 창을 끄거나 <code>Ctrl+C</code>를 누르면 서버도 꺼집니다. <code>index.html</code> 파일을 직접 더블클릭으로 열면 데이터 파일을 읽어오지 못할 수 있어서 이 방법이 필요합니다.</p>
+<h4 id="터미널-열기">1-1. 터미널 열기</h4>
+<p>터미널은 컴퓨터에 명령을 입력하는 창입니다. IDE에서 이 폴더를 열었다면 IDE 안의 터미널을 쓰는 것이 가장 쉽습니다.</p>
+<ul>
+<li>VS Code 등 IDE에서 폴더를 열었다면 메뉴의 터미널을 열거나 단축키를 누릅니다. macOS는 <code>Cmd</code> + <code>`</code>, Windows는 <code>Ctrl</code> + <code>`</code> 입니다.</li>
+<li>IDE 없이 여는 경우 macOS는 응용 프로그램의 터미널 앱을, Windows는 시작 메뉴에서 PowerShell이나 Windows 터미널을 엽니다.</li>
+</ul>
+<p>터미널이 열리면 계속 이 폴더에서 작업하게 <code>cd</code>로 이동합니다. 폴더를 끌어다 터미널에 넣으면 경로가 자동으로 들어가는 경우도 있습니다.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> 이_폴더_경로</span></code></pre></div>
+<h4 id="터미널에서-자주-쓰는-명령어">1-2. 터미널에서 자주 쓰는 명령어</h4>
+<p>터미널은 GUI와 CLI의 차이일 뿐입니다. GUI에서는 마우스로 보고 클릭하는 것을, CLI에서는 명령어로 입력하는 것만 다르고 기본 동작은 같습니다. 폴더를 여는 것이 <code>cd</code>이고, 파일 목록을 보는 것이 <code>ls</code>이며, 프로그램을 끄는 것이 <code>Ctrl+C</code>입니다.</p>
+<p>조금 더 풀어 설명하면 이렇습니다. GUI는 그래픽 사용자 인터페이스(Graphical User Interface)의 줄임말로, 아이콘과 창과 버튼 같은 그림 요소를 보고 마우스로 조작하는 방식입니다. CLI는 명령줄 인터페이스(Command Line Interface)의 줄임말로, 문자로 된 명령을 입력해 컴퓨터에 일을 시키는 방식입니다. 터미널은 그 명령을 입력하는 창입니다.</p>
+<p>둘은 하는 일이 아니라 조작 방식이 다릅니다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>하는 일</th>
+<th>GUI에서는</th>
+<th>CLI에서는</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>폴더로 이동하기</td>
+<td>폴더를 더블클릭한다</td>
+<td><code>cd 폴더이름</code>을 입력한다</td>
+</tr>
+<tr>
+<td>파일 목록 보기</td>
+<td>탐색기나 Finder에서 본다</td>
+<td><code>ls</code>를 입력한다</td>
+</tr>
+<tr>
+<td>파일 열기</td>
+<td>아이콘을 클릭한다</td>
+<td>파일명을 입력해 연다</td>
+</tr>
+<tr>
+<td>프로그램 실행하기</td>
+<td>아이콘을 클릭한다</td>
+<td>프로그램 이름과 옵션을 입력한다. 예: <code>python3 -m http.server 8000</code></td>
+</tr>
+<tr>
+<td>프로그램 끄기</td>
+<td>창의 닫기 버튼을 누른다</td>
+<td><code>Ctrl+C</code>를 누른다</td>
+</tr>
+</tbody>
+</table>
+<p>GUI는 보이는 것만으로 할 수 있어서 배우기 쉽고, 위치를 보고 고르는 일에 유리합니다. CLI는 입력한 명령이 그대로 기록으로 남아서 같은 일을 반복하기 쉽고, 경로와 옵션을 정확히 지정할 수 있으며, 여러 명령을 묶어 한 번에 실행할 수도 있습니다. 서버를 켜는 일은 원래 프로그램이 명령으로 시작하고 결과를 글로 알려 주는 구조라 CLI가 익숙한 영역입니다. 그래서 웹 서버를 띄우거나 오류 메시지를 읽을 때는 GUI가 아니라 터미널을 쓰는 것입니다. 새로운 것을 배우는 것이 아니라, 이미 아는 폴더 열기와 목록 보기를 글자로 입력하는 것뿐입니다.</p>
+<ul>
+<li><code>pwd</code>: 지금 있는 폴더 위치를 보여 줍니다. Windows PowerShell에서도 <code>pwd</code>를 쓸 수 있습니다.</li>
+<li><code>ls</code>: 이 폴더 안의 파일과 폴더 목록을 보여 줍니다. Windows에서는 <code>dir</code>도 같은 일을 합니다.</li>
+<li><code>cd 폴더이름</code>: 그 폴더로 이동합니다. <code>cd ..</code>는 한 단계 위로 갑니다.</li>
+<li><code>clear</code>: 화면을 비웁니다. Windows에서는 <code>cls</code>를 씁니다.</li>
+<li><code>Ctrl+C</code>: 실행 중인 명령이나 서버를 멈춥니다.</li>
+<li><code>python3 -m http.server 8000</code>: 이 폴더를 로컬 웹서버로 켭니다. Windows에서는 <code>py -m http.server 8000</code>을 씁니다.</li>
+<li>파일명이나 폴더명을 입력하다가 <code>Tab</code>을 누르면 자동 완성됩니다. 긴 경로를 다 치지 않아도 됩니다.</li>
+</ul>
+<h4 id="python이-있는지-확인하기">1-3. Python이 있는지 확인하기</h4>
+<p>이 서버는 Python으로 띄웁니다. 컴퓨터에 Python이 없을 수도 있으므로 먼저 확인합니다.</p>
+<p>macOS와 Linux에서는 아래 명령을 입력합니다.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span></code></pre></div>
+<p><code>Python 3.x.x</code>처럼 버전이 나오면 설치돼 있는 것입니다.</p>
+<p>Windows에서는 PowerShell에서 아래 명령을 입력합니다.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>py <span class="op">--</span>version</span></code></pre></div>
+<p>버전이 나오지 않거나 오류가 나오면 설치돼 있지 않은 것입니다.</p>
+<ul>
+<li>Windows: python.org에서 Python 설치 파일을 내려받아 설치합니다. 설치할 때 <code>Add python.exe to PATH</code> 항목을 체크합니다. Microsoft Store 안내로 넘어가 빈 화면이 나타나면 그 창을 닫고 python.org 설치 파일을 씁니다. 설치 뒤에는 터미널을 닫았다가 다시 열고 위 명령으로 확인합니다.</li>
+<li>macOS: <code>python3</code>가 없으면 python.org의 macOS 설치 파일을 씁니다. Homebrew가 이미 설치돼 있다면 <code>brew install python3</code>도 쓸 수 있습니다.</li>
+<li>Ubuntu와 Debian 계열 Linux: <code>sudo apt install python3</code>으로 설치합니다.</li>
+</ul>
+<p>설치가 끝나면 터미널을 새로 열고 버전을 다시 확인합니다. 버전이 나오면 다음 단계로 넘어갑니다.</p>
+<h4 id="서버-켜기와-끄기">1-4. 서버 켜기와 끄기</h4>
+<p>확인이 끝나면 이 폴더 위치에서 아래 명령을 실행합니다.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> http.server 8000</span></code></pre></div>
+<p>Windows에서는 <code>py -m http.server 8000</code>을 씁니다. <code>python</code> 명령만 되는 컴퓨터에서는 <code>python -m http.server 8000</code>을 써도 됩니다.</p>
+<p>브라우저에서 <code>http://localhost:8000/</code>을 엽니다. 이 상태에서는 목록과 상세와 검색이 동작합니다. 챗봇 질문은 아직 연결되지 않습니다(<a href="#ch06">06장</a>에서 연결합니다). 다 봤으면 터미널에서 <code>Ctrl+C</code>를 눌러 서버를 끕니다.</p>
+<p>화면이 안 보이면 포트를 쓸 수 없는 경우이므로 다른 프로그램을 끄거나 포트 번호를 바꿔 다시 켭니다.</p>
+<h4 id="ai에게-맡길-때-쓰는-프롬프트">1-5. AI에게 맡길 때 쓰는 프롬프트</h4>
+<p>터미널을 여는 것부터 막히면 IDE의 AI에게 아래 프롬프트를 그대로 입력합니다. AI가 운영체제를 확인하고, Python 설치 여부를 확인한 뒤, 필요한 경우에만 설치 방법을 안내합니다. 시스템에 뭔가를 설치할 때는 먼저 묻고 진행합니다.</p>
+<pre class="text"><code>내 컴퓨터에서 이 폴더를 로컬 서버로 띄우고 싶어. 먼저 내 운영체제를 확인하고, 터미널을 어디서 여는지와 이 폴더로 이동하는 방법을 알려줘. 그다음 Python이 설치됐는지 확인해줘. 없으면 설치하기 전에 먼저 나한테 묻고, 승인하면 설치 방법까지 안내해줘. 설치가 확인되면 서버를 켜고 접속할 주소를 알려줘. 오류가 나면 오류 내용을 그대로 보여 주고, 내가 직접 입력해 볼 명령을 하나씩 알려줘.</code></pre>
+<h3 id="보이는-화면을-뼈대html와-맞춰-보기">2. 보이는 화면을 뼈대(HTML)와 맞춰 보기</h3>
+<p>브라우저 화면과 <code>index.html</code>을 나란히 놓고 확인합니다.</p>
+<ul>
+<li>머리글: 아카이브 이름과 사용 안내 버튼이 있습니다.</li>
+<li>첫 화면 문구: 아카이브 이름, 큰 제목, 한 줄 소개가 <code>data/my_data/data.json</code>의 <code>site</code> 값으로 들어갑니다.</li>
+<li>검색창: 제목, 주제, 설명에 단어가 포함된 기록만 남깁니다.</li>
+<li>기록 목록: 지금은 비어 있습니다. 각 항목을 누르면 상세 창이 열리도록 되어 있습니다.</li>
+<li>상세 창: 만든 사람, 날짜, 유형, 주제어, 설명, 권리, 출처 링크, 식별자를 보여 줍니다. 비어 있는 값은 “없음”으로 표시됩니다.</li>
+<li>챗봇 창: 오른쪽 아래 버튼으로 열고 닫습니다. 질문을 보내면 답과 근거 기록이 표시됩니다.</li>
+</ul>
+<p>요소 하나하나가 어디서 오는지는 <a href="../start/docs/manual/index.html">화면 주석 안내</a>에서 번호로 확인할 수 있습니다. 주석 화면은 빈 화면을 그대로 재현해 둔 것이므로, 이 장의 확인용으로 함께 열어 두면 좋습니다.</p>
+<h3 id="모양css과-동작js이-맡은-일">3. 모양(CSS)과 동작(JS)이 맡은 일</h3>
+<p>화면은 세 층으로 이뤄져 있습니다. 뼈대(<code>index.html</code>), 모양(<code>css/style.css</code>), 동작(<code>js/app.js</code>와 <code>js/chat.js</code>)입니다.</p>
+<ul>
+<li><code>index.html</code>: 화면의 뼈대입니다. 머리글, 검색창, 기록 목록 영역, 상세 창, 챗봇 창, 사용 안내 창이 들어 있습니다. 의도적으로 심플하게 만들었으니 나중에 UI를 개선할 때 AI와 함께 직접 수정하면 됩니다.</li>
+<li><code>css/style.css</code>: 글꼴과 색, 목록과 상세 창, 챗봇 창의 모양을 정합니다. 이 파일은 <a href="#concept">컨셉 문서</a>의 정의에 맞춘 구현이므로, 컨셉 정의가 달라지면 이 파일도 함께 바꿉니다.</li>
+<li><code>js/app.js</code>: <code>data/my_data/data.json</code>을 읽어 목록을 만들고, 검색으로 걸러내고, 항목을 누르면 상세 창을 엽니다. 이미지가 없는 기록에는 기본 썸네일을 보여 줍니다.</li>
+<li><code>js/chat.js</code>: 챗봇 창을 열고 닫고, 질문을 보내고 답을 화면에 그립니다.</li>
+<li><code>favicon.svg</code>: 브라우저 탭에 보이는 아이콘입니다.</li>
+</ul>
+<p>데이터만 바꾸면 화면이 바뀌고, 구조를 바꾸지 않는 한 코드는 고칠 필요가 없습니다. 색이나 글꼴, 목록 모양을 바꾸고 싶으면 <code>css/style.css</code>를 고칩니다. 구조를 바꿀 때는 먼저 <a href="#ch00">00장</a>에서 말한 대로 컨셉 규칙(<code>docs/concept.md</code>)과 정보 구조(<code>docs/ia.md</code>)에 바꿀 방향을 적고, 그 규칙대로 적용한 뒤, 적용한 내용을 규칙 문서에 다시 남깁니다. 목록을 카드형으로 바꾸는 것처럼 구조를 바꾸고 싶으면 AI에게 그렇게 말하면 됩니다. 예: “목록을 사진이 크게 보이는 카드형으로 바꿔줘”, “상세 창에서 이미지를 크게 보여 줘”.</p>
+<h3 id="확인">4. 확인</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />로컬 서버로 빈 화면이 열리는 것을 확인했습니다</label></li>
+<li><label><input type="checkbox" />머리글 이름, 큰 제목, 소개, 목록 제목, 검색창이 각각 어떤 파일에서 오는지 말할 수 있습니다</label></li>
+<li><label><input type="checkbox" />모양은 CSS, 동작은 JS가 맡는다는 것을 확인했습니다</label></li>
+</ul>
+<p>다음 장에서 이 화면의 문구와 기록을 실제로 채웁니다.</p>
+
+</section>
+<section class="chapter" id="ch03">
+<h2 id="기본-정보-정하기-화면-요소">03. 기본 정보 정하기 (화면 요소)</h2>
+<p>이 장에서는 아카이브의 이름과 첫 화면에 보이는 문구를 정합니다. 기록을 넣는 과정은 다음 장인 <a href="#ch04">04. 데이터 변환하기</a>에서 다룹니다. 손으로 고쳐도 되고, AI에게 맡기면 <a href="#ch00">00장</a>의 질문 순서대로 진행됩니다.</p>
+<h3 id="이-장에서-다루는-세-문서의-역할">1. 이 장에서 다루는 세 문서의 역할</h3>
+<p>기본 정보를 정할 때 손대는 문서는 셋입니다. 서로 역할이 다르므로 구분해 두면 좋습니다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>문서</th>
+<th>맡은 일</th>
+<th>언제 고치는가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/concept.md</code></td>
+<td>디자인과 콘텐츠의 방향을 정의합니다. 아카이브 이름과 소개, 화면 문구의 어조, 색과 글꼴의 방향, 목록과 상세 화면에서 우선할 요소를 적습니다.</td>
+<td>화면을 바꾸기 전에 먼저 여기서 방향을 정하고, 바꾼 뒤에는 <code>css/style.css</code>와 함께 맞춥니다.</td>
+</tr>
+<tr>
+<td><code>docs/ia.md</code></td>
+<td>정보 구조를 정의합니다. 사이트의 목적과 이용자, 콘텐츠 분류, 화면 구성, 이용자 경로, 데이터 필드가 어느 화면에 어떻게 매핑되는지를 적습니다.</td>
+<td>화면을 더하거나 순서를 바꿀 때 먼저 여기서 구조를 정합니다.</td>
+</tr>
+<tr>
+<td><code>data/my_data/data.json</code></td>
+<td>실제로 화면에 나오는 내용 자체입니다. 안은 둘로 나뉩니다. <code>site</code>는 사이트 전체의 기본 정보와 화면 문구를 변수로 모아 둔 부분이고, <code>items</code>는 아카이브의 실제 기록 목록입니다. 화면은 <code>site</code> 값을 읽어 제목과 문구를 바꾸고, <code>items</code>를 읽어 목록과 상세를 만듭니다. 챗봇도 <code>items</code>를 근거로 답합니다.</td>
+<td>정의 문서에서 정한 규칙대로 이름과 문구, 기록을 실제로 넣을 때 고칩니다.</td>
+</tr>
+</tbody>
+</table>
+<p>정리하면 <code>concept.md</code>와 <code>ia.md</code>는 규칙을 정하는 문서이고, <code>data/my_data/data.json</code>은 그 규칙대로 채운 실제 내용입니다. 규칙을 바꾸면 <a href="#concept">컨셉 문서</a>와 <a href="#ia">정보 구조 문서</a>를 먼저 고치고, 그다음에 <code>data/my_data/data.json</code>과 CSS를 맞춥니다. 이 장에서 정한 이름과 문구는 <code>data/my_data/data.json</code>의 <code>site</code> 값으로 들어갑니다.</p>
+<h3 id="기본-정보-정하기-컨셉-입력">2. 기본 정보 정하기 (컨셉 입력)</h3>
+<p>먼저 아카이브의 이름과 취지를 정합니다. <a href="../start/docs/manual/index.html">화면 주석 안내</a>의 기본 정보 입력란에 입력하면 미리보기와 JSON이 바로 바뀌고, 내려받은 JSON으로 <code>data/my_data/data.json</code>의 <code>site</code> 부분을 바꿀 수 있습니다.</p>
+<p>정할 항목은 아래와 같습니다.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>키</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site.title</code></td>
+<td>자기 아카이브의 이름입니다. 주제 중심으로 정합니다. 예: <code>meta-archives</code></td>
+</tr>
+<tr>
+<td><code>site.headline</code></td>
+<td>첫 화면의 큰 제목입니다. 자기 아카이브를 소개하는 문장으로 정합니다.</td>
+</tr>
+<tr>
+<td><code>site.description</code></td>
+<td>제목 아래에 표시할 설명 문장입니다. 자기 아카이브를 한 줄로 소개합니다.</td>
+</tr>
+</tbody>
+</table>
+<p>화면의 고정 문구는 <code>site.texts</code>에 모아 뒀습니다. 목록 제목(<code>recordsTitle</code>), 검색 안내 문구(<code>searchPlaceholder</code>, <code>searchLabel</code>), 사용 안내 버튼(<code>helpButton</code>), 아래쪽 문구와 링크(<code>footerNote</code>, <code>footerLinkLabel</code>, <code>footerLinkUrl</code>), 챗봇 문구(<code>chatTitle</code>, <code>chatIntro</code>, <code>chatGreeting</code>, <code>chatPlaceholder</code>, <code>chatSubmit</code>), 빈 결과 문구(<code>emptyResults</code>)가 들어 있습니다. 이 값을 지우면 <code>index.html</code>에 적힌 기본 문구가 그대로 표시됩니다.</p>
+<p>파비콘(<code>favicon.svg</code>)과 기본 썸네일(<code>assets/images/default-thumb.svg</code>)도 자기 아카이브에 맞게 새로 만들 수 있습니다. 없어도 기본 도형으로 표시됩니다.</p>
+<h3 id="확인">3. 확인</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />아카이브 이름, 큰 제목, 한 줄 소개를 정했습니다</label></li>
+<li><label><input type="checkbox" />필요하면 화면 고정 문구와 파비콘, 기본 썸네일을 바꿨습니다</label></li>
+</ul>
+<p>다음 장(<a href="#ch04">04. 데이터 변환하기</a>)에서 가져온 자료를 표로 만들어 화면에 넣습니다.</p>
+
+</section>
+<section class="chapter" id="ch04">
+<h2 id="데이터-변환하기-원본-자료를-표로-만들기">04. 데이터 변환하기 (원본 자료를 표로 만들기)</h2>
+<p>눈으로 보면서 따라가고 싶으면 <a href="../start/docs/manual/04-data-conversion.html">교육용 화면</a>을 함께 엽니다. 표의 칸을 고치면 JSON과 화면 미리보기가 바로 바뀝니다.</p>
+<p>화면에 보이는 내용은 전부 <code>data/my_data/data.json</code>에서 옵니다. 이 파일만 바꾸면 목록과 상세와 챗봇 근거가 함께 바뀝니다. 기록을 넣기 전에 데이터 규칙(<code>docs/data-rules.md</code>)을 먼저 정합니다. 아래 필드 설명은 스타터의 기본값이므로, 자기 아카이브에 맞게 고쳐서 규칙 문서에 남깁니다. 템플릿과 만드는 방법은 <a href="#ch00">00장</a>을 봅니다. 규칙을 정해 두면 나중에 기록을 더 넣거나 주제어를 바꿀 때도 같은 기준으로 적용됩니다.</p>
+<h3 id="원본-자료를-표로-만들기-my_data-csv-json-화면">1. 원본 자료를 표로 만들기 (my_data → CSV → JSON → 화면)</h3>
+<p>참여자가 가져온 자료는 대개 엑셀 표, 사진 폴더, 문서 파일처럼 제각각의 모양으로 흩어져 있습니다. 이 자료가 화면에 나오기까지는 아래 네 단계를 거칩니다.</p>
+<pre class="text"><code>data/my_data/ 원본 파일과 이미지 폴더
+    → CSV 표 (행은 기록, 열은 메타데이터 필드)
+    → data/my_data/data.json (웹이 읽는 최종 데이터)
+    → index.html 화면 (js/app.js가 JSON을 읽어 목록과 상세를 그림)</code></pre>
+<p>챗봇도 같은 <code>data/my_data/data.json</code>을 근거로 답합니다. 그래서 이 과정을 거치면 목록과 상세와 챗봇이 모두 같은 자료를 보게 됩니다.</p>
+<h4 id="예제-파일로-따라-보기">예제 파일로 따라 보기</h4>
+<p>이 과정을 그대로 보여 주는 예제가 <code>data/example_data/</code> 폴더에 들어 있습니다. 원본 자료와 CSV, 최종 JSON이 한묶음으로 들어 있으니 순서대로 열어 비교합니다. 참여자가 실제로 자료를 넣는 <code>data/my_data/</code> 폴더도 같은 구조를 가지지만 내용은 비어 있습니다.</p>
+<pre class="text"><code>data/example_data/
+├── images/
+│   └── sample-photo.svg 행사 사진 파일
+├── rec-001-memo.txt     행사 메모 원본
+├── rec-002-memo.txt     답사 메모 원본
+├── rec-003-book-list.txt 읽은 책 목록 원본
+├── sample.csv               원본을 표로 바꾼 것
+└── sample.json              표를 JSON으로 바꾼 것</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>원본 파일</th>
+<th>CSV 행</th>
+<th>JSON 항목</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>example_data/rec-001-memo.txt</code>와 <code>example_data/images/sample-photo.svg</code></td>
+<td><code>sample.csv</code>의 <code>rec-001</code> 행</td>
+<td><code>sample.json</code>의 <code>rec-001</code> 항목</td>
+</tr>
+<tr>
+<td><code>example_data/rec-002-memo.txt</code></td>
+<td><code>sample.csv</code>의 <code>rec-002</code> 행</td>
+<td><code>sample.json</code>의 <code>rec-002</code> 항목</td>
+</tr>
+<tr>
+<td><code>example_data/rec-003-book-list.txt</code></td>
+<td><code>sample.csv</code>의 <code>rec-003</code> 행</td>
+<td><code>sample.json</code>의 <code>rec-003</code> 항목</td>
+</tr>
+</tbody>
+</table>
+<p>대응 관계를 보면 변환 과정이 분명해집니다. 원본 메모 파일의 제목과 만든 사람, 날짜, 종류는 CSV의 열이 되고, 메모 본문은 설명 열이 됩니다. 사진 파일명은 CSV에서는 원본 위치(<code>images/sample-photo.svg</code>)로 적혀 있지만, JSON으로 바꿀 때 웹에 올릴 위치(<code>assets/images/sample-photo.svg</code>)로 바뀝니다. 주제어는 CSV에서 쉼표로 구분한 한 셀이고, JSON에서는 배열로 나뉩니다.</p>
+<h4 id="왜-csv인가-데이터베이스는-결국-표입니다">왜 CSV인가: 데이터베이스는 결국 표입니다</h4>
+<p>데이터베이스는 결국 표(table)입니다. 한 줄(row)이 기록 한 건이고, 한 칸(column)이 그 기록의 항목 하나입니다. 엑셀 표도 CSV도 데이터베이스 표도 이 구조는 같습니다. 다른 점은 저장하는 방식뿐입니다.</p>
+<p>그래서 변환의 핵심은 모양을 바꾸는 것이 아니라, 흩어진 자료를 <strong>한 줄이 한 기록인 표</strong>로 모으는 것입니다. CSV는 이 표를 텍스트로 저장한 것이므로, 사람이 눈으로 보고 고칠 수 있고 프로그램이 쉽게 읽습니다. JSON은 그 표를 웹 화면이 읽을 수 있는 형태로 바꾼 것입니다.</p>
+<h4 id="자료를-적는-형식-csv-json-xml">자료를 적는 형식: CSV, JSON, XML</h4>
+<p>CSV, JSON, XML은 모두 자료를 적는 방식이지만 성격이 다릅니다. 실행 명령을 적는 프로그래밍 언어와 달리, 이들은 자료 자체를 표현합니다. XML은 태그로 구조를 표시하는 마크업 언어이고, JSON은 자료 교환 형식입니다.</p>
+<ul>
+<li>CSV는 표 하나만 표현합니다. 사람이 보고 고치기 쉽지만, 중첩이 안 돼서 주제어 목록을 쉼표로 나눈 문자열로 적어야 합니다.</li>
+<li>JSON은 객체와 배열을 중첩할 수 있습니다. 키와 값의 쌍으로 이루어지고, 문자열은 큰따옴표로 감싸며, 쌍과 원소 사이는 쉼표로 나눕니다. 마지막 쉼표는 붙이지 않습니다. 실제 JSON 파일에는 주석을 넣을 수 없습니다.</li>
+<li>XML은 여는 태그와 닫는 태그로 구조를 나타냅니다. 중첩 표현이 강하지만 태그가 반복되어 자료가 길어집니다.</li>
+</ul>
+<p>실제로 오가는 모습은 배포된 예시에서 확인할 수 있습니다. 강사가 운영하는 meta-archives는 <a href="https://start-dam.daamable.workers.dev/data/data.json">start-dam의 data.json</a>에서 <code>site</code>와 기록 186건을 한 파일로 내보내고, 브라우저와 챗봇이 그 파일을 읽어 화면과 답변을 만듭니다. 이 배포본의 주소는 이전 구조의 <code>/data/data.json</code>이지만, 내용은 지금 스타터의 <code>data/my_data/data.json</code>과 같은 모양입니다. 눈으로 보며 고쳐 보는 과정은 <a href="../start/docs/manual/04-data-conversion.html">교육용 화면</a>의 4절과 5절을 봅니다. JSON 구조를 그래프로 보고 싶으면 <a href="https://json.podosoft.io/">PDJsonEditor</a>에서 위 배포본 주소를 불러오거나 내 <code>data.json</code> 내용을 붙여 넣어 볼 수도 있습니다. 다만 공개하지 않은 자료나 개인정보가 담긴 JSON은 외부 도구에 붙여 넣지 않습니다.</p>
+<p>JSON을 알아 두면 좋은 이유는 이 프로젝트 밖에도 이어집니다. JSON은 많은 웹 서비스와 API가 자료를 주고받을 때 쓰는 기본 형식이어서, 공공데이터를 비롯한 외부 자료를 가져와 표로 만들고 우리 아카이브에 넣을 때 그대로 쓸 수 있습니다. 도서관 목록의 MARC21이나 아카이브의 Records in Contexts(RiC)처럼 도서관과 아카이브의 메타데이터 표준도 JSON이나 JSON-LD 형태로 표현할 수 있으므로, 웹 프로그램이 표준 자료를 읽어 화면에 보여 주는 일도 같은 방식으로 이어집니다. 직접 열어 볼 수 있는 예시는 <a href="https://jsonplaceholder.typicode.com/posts/1">JSONPlaceholder</a>(키 없이 확인하는 테스트 API), <a href="https://www.data.go.kr/data/15121074/openapi.do">공공데이터포털의 부산광역시 구간통행속도 API 상세</a>, <a href="https://github.com/marc4j/marc4j/wiki/MARC-in-JSON-Description">MARC-in-JSON 설명</a>, <a href="https://github.com/ICA-EGAD/RiC-O">ICA-EGAD의 RiC-O 저장소</a>입니다. 공공데이터 API는 인증키가 필요할 수 있습니다.</p>
+<p>이 프로젝트는 표를 만들 때 CSV를 쓰고, 화면에 내보낼 때 JSON을 씁니다. JSON은 <code>site</code>와 <code>items</code>처럼 다른 묶음을 한 파일에 넣을 수 있고, 주제어를 배열로 표현할 수 있으며, JavaScript가 바로 읽을 수 있기 때문입니다. 형식을 눈으로 보며 고쳐 보는 과정은 <a href="../start/docs/manual/04-data-conversion.html">교육용 화면</a>의 4절을 봅니다.</p>
+<h4 id="단계-원본을-my_data에-넣기">1단계: 원본을 my_data에 넣기</h4>
+<p>가져온 파일과 이미지 폴더를 <code>data/my_data/</code> 안에 넣습니다.</p>
+<ul>
+<li>엑셀 파일, 워드 문서, 사진 파일, 메모 파일 등을 그대로 넣습니다.</li>
+<li>사진 폴더째 가져온 경우 폴더를 통째로 넣고, 폴더 안 구조는 그대로 둡니다.</li>
+<li>원본 파일은 고치지 않습니다. 여기서 고치는 것은 다음 단계에서 만드는 표입니다.</li>
+<li><code>my_data/</code>는 원본 보관용이고, 웹에 실제로 올릴 이미지는 크기를 줄여서 <code>assets/images/</code>에 따로 둡니다.</li>
+<li>권리와 공개 범위가 확인되지 않은 원본은 배포할 때 함께 올라가지 않도록 주의합니다.</li>
+</ul>
+<h4 id="단계-파일-목록을-표의-행으로-만들기">2단계: 파일 목록을 표의 행으로 만들기</h4>
+<p>파일 하나당 표 한 행이 됩니다. 사진 파일 <code>IMG_001.jpg</code>는 기록 한 건의 후보이고, 파일명이 임시 제목이 될 수 있습니다.</p>
+<ul>
+<li>각 행에 임시 <code>id</code>를 붙입니다. 예: <code>photo-001</code></li>
+<li>사진 파일명은 나중에 <code>image</code> 열에 그대로 적을 수 있게 기억해 둡니다.</li>
+<li>문서 파일은 제목과 날짜를 파일에서 읽을 수 있는 범위에서만 적습니다. 없는 정보는 지어내지 않습니다.</li>
+</ul>
+<h4 id="단계-csv로-변환하기">3단계: CSV로 변환하기</h4>
+<p>표의 열은 <a href="#datarules">데이터 규칙</a>에서 정한 필드 키와 같습니다. 첫 행에는 열 이름으로 필드 키를 적습니다.</p>
+<pre class="csv"><code>id,title,creator,date,subject,description,type,rights,image,url
+photo-001,부산역 앞 거리,,,,1980년대 부산역 앞 거리와 시장 풍경 사진,사진,확인 필요,IMG_001.jpg,</code></pre>
+<ul>
+<li>엑셀에서 작업했다면 열 이름을 위 키와 같게 맞추고 CSV로 저장합니다. 문자 인코딩은 UTF-8로 둡니다.</li>
+<li>셀 안에 쉼표가 들어가면 큰따옴표로 감싸야 칸이 나뉘지 않습니다. 엑셀은 CSV로 저장할 때 자동으로 처리해 줍니다.</li>
+<li><code>subject</code>는 한 셀에 쉼표로 구분해 적고, 변환 단계에서 배열로 바뀝니다.</li>
+<li>빈칸은 비워 둡니다. 모르는 값을 채우려고 추측하지 않습니다.</li>
+</ul>
+<h4 id="단계-csv를-json으로-변환하기">4단계: CSV를 JSON으로 변환하기</h4>
+<p>CSV의 각 행이 JSON의 <code>items</code> 배열 원소 하나가 됩니다.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;site&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;title&quot;</span><span class="fu">:</span> <span class="st">&quot;내 아카이브&quot;</span><span class="fu">,</span> <span class="dt">&quot;headline&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">,</span> <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;items&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;photo-001&quot;</span><span class="fu">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;title&quot;</span><span class="fu">:</span> <span class="st">&quot;부산역 앞 거리&quot;</span><span class="fu">,</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;creator&quot;</span><span class="fu">:</span> <span class="st">&quot;&quot;</span><span class="fu">,</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;date&quot;</span><span class="fu">:</span> <span class="st">&quot;&quot;</span><span class="fu">,</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;subject&quot;</span><span class="fu">:</span> <span class="ot">[]</span><span class="fu">,</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;1980년대 부산역 앞 거리와 시장 풍경 사진&quot;</span><span class="fu">,</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;사진&quot;</span><span class="fu">,</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;rights&quot;</span><span class="fu">:</span> <span class="st">&quot;확인 필요&quot;</span><span class="fu">,</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;image&quot;</span><span class="fu">:</span> <span class="st">&quot;assets/images/IMG_001.jpg&quot;</span><span class="fu">,</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;&quot;</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<ul>
+<li><code>site</code>는 CSV에 들어 있지 않습니다. 03장에서 정한 기본 정보를 따로 넣습니다.</li>
+<li>CSV의 <code>subject</code> 셀은 변환할 때 쉼표 기준으로 나눠 배열로 만듭니다.</li>
+<li>빈칸은 빈 문자열이나 빈 배열로 둡니다. 상세 화면에서는 “없음”으로 보입니다.</li>
+<li>완성한 JSON은 <code>data/my_data/data.json</code>에 넣습니다. 기존의 <code>site</code>와 문구는 유지합니다.</li>
+</ul>
+<p>손으로 변환해도 되고, AI에게 맡겨도 됩니다. AI에게 맡길 때는 아래 프롬프트를 씁니다.</p>
+<pre class="text"><code>data/my_data/ 폴더의 파일 목록을 보고, 파일 하나당 한 행인 CSV 초안을 만들어줘. 열은 data-rules.md의 필드 키 순서로 하고, 파일명은 image 열 후보로 적어줘. 없는 정보는 추측하지 말고 빈칸으로 남겨줘. 그다음 CSV를 data/my_data/data.json 형식으로 바꿔줘. subject는 쉼표로 나눠 배열로 만들고, site 부분은 기존 값을 그대로 유지해줘.</code></pre>
+<h4 id="단계-화면에서-확인하기">5단계: 화면에서 확인하기</h4>
+<p>로컬 서버를 켜고 새로고침하면 JSON이 화면에 나타납니다.</p>
+<ul>
+<li>CSV의 행 수와 <code>items</code> 수, 화면의 총 건수가 같은지 확인합니다.</li>
+<li>항목을 눌러 상세 화면에서 설명과 권리와 이미지가 맞는지 봅니다.</li>
+<li>제목이나 주제어로 검색해 보고, 주제어를 바꾼 전후 결과가 달라지는지 확인합니다.</li>
+</ul>
+<h3 id="기록-넣기">2. 기록 넣기</h3>
+<ol type="1">
+<li><code>data/example_data/sample.json</code>을 열어 예제 데이터의 형식을 확인합니다.</li>
+<li><code>template/item-template.json</code>을 복사하여 자기 기록을 한 건씩 추가합니다.</li>
+<li>완성한 항목을 <code>data/my_data/data.json</code>의 <code>items</code> 배열에 넣습니다.</li>
+<li>이미지는 <code>assets/images/</code> 폴더에 넣고, 항목의 <code>image</code> 값에 파일명을 적습니다. 예: <code>assets/images/photo1.jpg</code> 웹에 올릴 크기로 줄입니다. 긴 변 약 1600px, 한 장당 수백 KB 정도를 기준으로 합니다. 문서 내용은 JSON으로 옮기는 것을 기본으로 합니다. 작은 PDF 같은 파일은 <code>assets/files/</code> 폴더에 올린 뒤 <code>url</code> 값에 그 경로를 적어 연결할 수 있습니다. 파일 하나는 25MiB 이하로 두고, 공개 범위와 권리를 확인한 파일만 올립니다.</li>
+<li>새로고침하면 목록에 반영되고, 항목을 누르면 상세 창이 열립니다. 이미지가 없으면 기본 썸네일이 표시됩니다.</li>
+</ol>
+<h3 id="필드-설명">3. 필드 설명</h3>
+<p>아래 필드는 Dublin Core를 따릅니다. Dublin Core는 전자 자료를 설명하는 메타데이터 요소 집합으로, 제목, 만든 사람, 날짜, 주제처럼 자료를 설명하는 데 필요한 기본 항목을 정해 둔 기준입니다. 다른 아카이브와 같은 필드명을 쓰면 나중에 자료를 교환하거나 합치기 쉽고, 문헌정보학과 기록학에서 이미 널리 쓰여 개념을 그대로 이어 배울 수 있어서 이 기준을 택했습니다. 자세한 대응표와 이유는 <a href="#datarules">데이터 규칙</a>을 봅니다. 공식 정의는 <a href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/">DCMI Metadata Terms</a>에 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>키</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>기록을 구분하는 값입니다. 중복되지 않게 정합니다.</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>기록의 제목입니다.</td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>기록을 만든 사람이나 단체입니다.</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>기록 날짜입니다. <code>YYYY-MM-DD</code> 형식으로 적습니다.</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>주제를 나타내는 말의 목록입니다.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>기록에 대한 설명입니다.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>사진, 문서, 메모 등 기록의 종류입니다.</td>
+</tr>
+<tr>
+<td><code>rights</code></td>
+<td>공개 범위와 이용 조건입니다.</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>화면에 표시할 이미지 파일 경로입니다. 없으면 비워 둡니다.</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>원본 자료로 연결되는 주소입니다. 없으면 비워 둡니다.</td>
+</tr>
+</tbody>
+</table>
+<p>빈칸으로 둔 필드는 상세 화면에서 “없음”으로 표시됩니다.</p>
+<p>설명에는 장소와 시대와 내용을 넣으면 검색에 걸립니다. “오래된 사진 모음”보다 “1980년대 부산역 앞 거리와 시장 풍경 사진”이 더 잘 찾아집니다.</p>
+<p>엑셀에서 옮길 때는 열 이름을 위 키와 같게 맞추면 됩니다. <code>subject</code>가 여러 개이면 쉼표로 구분하여 한 셀에 적습니다.</p>
+<h3 id="관련-파일">4. 관련 파일</h3>
+<ul>
+<li><code>data/my_data/</code>: 참여자가 가져온 원본 파일과 이미지 폴더를 넣는 곳입니다. 여기서 CSV 표를 만들고, 그 표가 JSON으로 바뀌어 화면에 나옵니다.</li>
+<li><code>data/my_data/data.json</code>: 실제로 화면에 표시되는 데이터입니다. 안은 둘로 나뉩니다. 맨 위 <code>site</code>는 사이트 전체의 기본 정보와 화면 문구를 변수로 모아 둔 부분이고, <code>items</code> 배열에는 기록 한 건씩이 들어 있습니다. 참여자가 주로 고치는 파일입니다.</li>
+<li><code>data/example_data/sample.json</code>: <code>data/my_data/data.json</code>과 같은 구조(<code>site</code>와 <code>items</code>)인 예제 데이터입니다. 두 파일은 구조가 같고 <code>items</code> 값만 다르므로, 나란히 놓고 비교하면서 형식을 확인합니다. 화면에는 쓰이지 않습니다.</li>
+<li><code>data/example_data/sample.csv</code>: 위 예제 원본을 표로 바꾼 것입니다. <code>sample.json</code>으로 변환되기 직전 단계입니다.</li>
+<li><code>data/example_data/</code>: 예제 원본 자료입니다. 메모 파일 세 개와 사진 파일이 들어 있습니다.</li>
+<li><code>template/item-template.json</code>: 빈 항목 틀입니다. 복제해서 자기 기록을 한 건씩 만들 때 씁니다.</li>
+<li><code>assets/images/</code>: 기록에 쓸 이미지 파일을 넣는 폴더입니다. <code>default-thumb.svg</code>는 이미지가 없을 때 대신 보이는 기본 썸네일이고, <code>sample-photo.svg</code>는 예제 사진입니다. <code>.gitkeep</code>은 폴더가 비었을 때 Git이 폴더를 유지하기 위한 빈 파일입니다.</li>
+</ul>
+<h3 id="데이터가-안-보일-때">5. 데이터가 안 보일 때</h3>
+<ul>
+<li>“데이터를 불러오지 못했습니다”가 나오면 파일을 직접 열지 않고 서버로 열었는지, JSON에 쉼표나 따옴표 오류가 없는지 봅니다.</li>
+<li>이미지가 안 보이면 파일이 <code>assets/images/</code>에 있는지, 경로와 파일명 대소문자가 맞는지 봅니다.</li>
+<li>목록이 비어 있으면 <code>data/my_data/data.json</code>의 items에 기록이 들어갔는지, 새로고침했는지 봅니다.</li>
+</ul>
+<h3 id="확인">6. 확인</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />아카이브 이름, 큰 제목, 한 줄 소개를 정했습니다</label></li>
+<li><label><input type="checkbox" />기록 3~5건이 목록과 상세에 보입니다</label></li>
+<li><label><input type="checkbox" />제목이나 주제어로 검색이 됩니다</label></li>
+<li><label><input type="checkbox" />주제어를 바꾼 전후 검색 결과가 달라진 이유를 설명할 수 있습니다</label></li>
+</ul>
+<p>다음 장에서 이 화면을 웹 주소에 올리고 챗봇을 연결합니다.</p>
+
+</section>
+<section class="chapter" id="ch05">
+<h2 id="cloudflare-배포하기">05. Cloudflare 배포하기</h2>
+<p>이 장에서는 앞에서 만든 로컬 화면을 Cloudflare Workers에 배포합니다. 배포하면 페이지와 데이터와 이미지가 함께 웹 주소에 올라갑니다. 이 장이 끝나면 배포 주소에서 목록과 상세와 검색이 동작합니다.</p>
+<h3 id="cloudflare와-worker-이해하기">1. Cloudflare와 Worker 이해하기</h3>
+<p>Cloudflare는 웹사이트를 인터넷에 올리고 빠르게 전달하는 데 쓰는 서비스입니다. 그중 Workers는 작은 서버 코드를 실행하는 서비스로, 이 프로젝트에서는 페이지를 내보내고 챗봇 질문을 처리하는 일을 맡습니다. 배포하면 <code>{name}.{내 계정의 workers.dev 서브도메인}.workers.dev</code> 주소가 생깁니다.</p>
+<p>서버를 직접 사서 켜는 것이 아니라, Cloudflare가 가진 컴퓨터에서 Worker가 실행됩니다. 그래서 이 실습에서는 서버를 관리하지 않고 코드와 설정만 올리면 됩니다.</p>
+<h4 id="계정-만들고-로그인하기">계정 만들고 로그인하기</h4>
+<p>배포하려면 Cloudflare 계정이 필요합니다. 계정이 없으면 먼저 만듭니다.</p>
+<ol type="1">
+<li><a href="https://www.cloudflare.com/">cloudflare.com</a>에서 회원가입합니다. 이메일이나 Google, GitHub 계정으로 가입할 수 있고, 무료 요금제 범위에서 시작할 수 있습니다. 인증 이메일이 오면 확인합니다.</li>
+<li>이 폴더의 터미널에서 아래 명령을 실행합니다.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> wrangler login</span></code></pre></div>
+<ol start="3" type="1">
+<li>브라우저가 열리면 Cloudflare에 로그인합니다. 계정이 없으면 위 가입을 먼저 하고 로그인합니다.</li>
+<li>Wrangler가 요청하는 권한을 허용하는 버튼을 누릅니다. 이 인증은 브라우저에서 직접 승인해야 하며, AI가 대신 로그인할 수는 없습니다.</li>
+<li>터미널에 로그인 성공 메시지가 나오면 인증이 끝납니다. 그다음 아래 명령으로 로그인된 계정을 확인합니다.</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> wrangler whoami</span></code></pre></div>
+<p>다른 사람의 계정이나 다른 계정으로 로그인돼 있으면 배포가 엉뚱한 곳으로 갈 수 있습니다. 공용 컴퓨터에서는 작업을 마친 뒤 <code>npx wrangler logout</code>으로 로그아웃합니다. 토큰과 비밀번호는 어떤 파일에도 적지 않습니다.</p>
+<h3 id="연결-구조-이해하기">2. 연결 구조 이해하기</h3>
+<ul>
+<li>브라우저가 페이지를 열면 정적 파일(index.html, css, js, data/my_data/data.json, 이미지)이 그대로 서빙됩니다.</li>
+<li>배포한 뒤에 데이터를 바꾸면, 주소에 반영하려면 다시 배포해야 합니다.</li>
+<li><code>wrangler.toml</code>에는 배포 이름과 정적 에셋 설정이 적혀 있습니다.</li>
+<li>배포 주소는 <code>{name}.{내 계정의 workers.dev 서브도메인}.workers.dev</code> 형태입니다. 예를 들어 배포본의 <code>name</code>이 <code>start-dam</code>이고 계정 서브도메인이 <code>daamable</code>이면 <code>https://start-dam.daamable.workers.dev/</code>가 됩니다. 이 스타터의 기본값 <code>name</code>은 <code>my-web-archive</code>이며, 배포 전에 정한 이름이 이 자리에 들어갑니다.</li>
+</ul>
+<p>로컬 서버(python)는 화면만 확인하는 용도입니다. 배포한 뒤에는 받은 웹 주소로 접속해 확인합니다.</p>
+<h3 id="관련-파일-확인하기">3. 관련 파일 확인하기</h3>
+<ul>
+<li><code>wrangler.toml</code>: 배포 설정입니다. 배포 주소의 앞부분인 <code>name</code>은 배포 전에 반드시 본인 이름이나 아카이브 이름으로 정해야 합니다. 그대로 두면 기본값 <code>my-web-archive</code>가 주소가 됩니다.</li>
+<li><code>worker/index.js</code>: 배포에 함께 올라가는 Worker 코드입니다.</li>
+<li><code>worker/README.md</code>: Worker에 대한 설명입니다.</li>
+</ul>
+<h3 id="배포와-확인">4. 배포와 확인</h3>
+<ol type="1">
+<li>로그인된 Cloudflare 계정이 본인 계정인지 확인합니다. 로그인돼 있지 않으면 위의 로그인 과정을 먼저 진행합니다.</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> wrangler whoami</span></code></pre></div>
+<ol start="2" type="1">
+<li><code>wrangler.toml</code>의 <code>name</code>을 본인 이름이나 아카이브 이름으로 정합니다. 이 값은 배포 주소의 앞부분이 되므로 처음부터 잘 정합니다. 나중에 수정해도 되지만 그때는 주소도 함께 바뀝니다. 기본값 <code>my-web-archive</code>를 그대로 배포하지 않습니다.</li>
+<li>배포 전에 검증합니다.</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> wrangler deploy <span class="at">--dry-run</span></span></code></pre></div>
+<ol start="4" type="1">
+<li>배포하고 받은 주소를 엽니다.</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> wrangler deploy</span></code></pre></div>
+<ol start="5" type="1">
+<li>주소에서 목록과 상세와 검색을 확인합니다.</li>
+</ol>
+<p>모델은 Cloudflare 무료 모델 중 실제로 연결 가능한 것을 우선 선택합니다. 유료 사용은 개인의 선택이며 결제와 API 사용량은 각자 관리합니다. 계정이나 네트워크 문제로 배포가 안 되면 로컬 결과를 그대로 둡니다.</p>
+<h4 id="ai에게-맡길-때-쓰는-프롬프트">AI에게 맡길 때 쓰는 프롬프트</h4>
+<p>배포를 AI에게 맡길 때는 아래 프롬프트를 그대로 입력합니다. AI가 계정을 확인하고, 배포 이름을 먼저 묻고, 검증한 뒤 배포합니다.</p>
+<pre class="text"><code>이 폴더를 Cloudflare Workers에 배포해줘. 먼저 로그인된 계정이 내 계정인지 확인해줘. 계정이 없거나 로그인이 안 돼 있으면, 가입과 브라우저 인증은 내가 직접 하도록 안내해줘. wrangler.toml의 name은 기본값 그대로 두지 말고, 본인 이름이나 아카이브 이름으로 어떻게 정할지 먼저 나한테 물어봐줘. 정해지면 dry-run으로 검증하고 배포한 뒤, 받은 주소에서 목록과 상세와 검색이 되는지 확인해줘. 오류가 나면 오류 내용을 그대로 보여 주고, 내가 직접 입력해 볼 명령을 알려줘. 배포 전에 데이터를 바꾸거나 UI를 고치지 말아줘.</code></pre>
+<h3 id="배포가-안-될-때">5. 배포가 안 될 때</h3>
+<ul>
+<li>배포가 실패하면 계정이 맞는지, 명령을 이 폴더에서 실행했는지, 파일이 25MiB 이하인지 봅니다.</li>
+<li>주소에서 목록이 비어 있으면 <code>data/my_data/data.json</code>의 items에 기록이 들어갔는지, 배포한 뒤에 데이터를 바꿔 다시 배포가 필요한지 봅니다.</li>
+</ul>
+<h3 id="확인">6. 확인</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />배포 주소에서 목록과 상세와 검색이 됩니다</label></li>
+<li><label><input type="checkbox" />배포 주소를 README의 배포 주소 칸에 적었습니다</label></li>
+</ul>
+
+</section>
+<section class="chapter" id="ch06">
+<h2 id="챗봇-연결하기">06. 챗봇 연결하기</h2>
+<p>이 장의 시작점은 <a href="#ch05">05장</a>에서 배포까지 끝난 상태입니다. UI는 수정하지 않고 데이터만 올려 배포한 화면에서 출발해, 데이터와 UI를 다듬은 뒤 챗봇을 연결하고 검증합니다.</p>
+<h3 id="시작-상태-확인하기">1. 시작 상태 확인하기</h3>
+<ul>
+<li>배포 주소에서 목록과 상세와 검색이 되는지 확인합니다.</li>
+<li><code>data/my_data/data.json</code>에 기록이 들어 있는지 확인합니다.</li>
+<li>화면을 바꾸기 전에 <a href="#concept">컨셉 문서</a>와 <a href="#ia">정보 구조 문서</a>에 적힌 방향을 확인합니다.</li>
+</ul>
+<h3 id="데이터와-ui-다듬기">2. 데이터와 UI 다듬기</h3>
+<p>챗봇을 연결하기 전에 자료와 화면을 먼저 다듬습니다.</p>
+<ul>
+<li>데이터는 <a href="#ch04">04장</a>의 순서대로 고칩니다. 원본은 <code>data/my_data/</code>에 두고, 표를 거쳐 <code>data/my_data/data.json</code>에 넣습니다.</li>
+<li>UI를 바꾸면 컨셉 문서에 방향을 먼저 적고, 그에 맞게 <code>css/style.css</code>와 필요하면 <code>index.html</code>을 AI와 함께 수정합니다. <code>index.html</code>은 의도적으로 심플하게 만든 뼈대입니다.</li>
+<li>로컬 서버(python)로 목록과 상세와 검색을 확인한 뒤, 배포 주소에 반영하려면 다시 배포합니다.</li>
+</ul>
+<h3 id="챗봇-연결-구조-이해하기">3. 챗봇 연결 구조 이해하기</h3>
+<ul>
+<li>챗봇에 질문하면 <code>worker/index.js</code>가 질문에서 관련 기록을 검색하고, 찾은 기록만 근거로 AI에게 답을 만듭니다.</li>
+<li>Worker는 배포할 때 <code>data/my_data/data.json</code>을 코드에 함께 넣습니다. 데이터를 바꾸면 다시 배포해야 챗봇 근거에도 반영됩니다.</li>
+<li><code>js/chat.js</code>는 챗봇 창을 열고 닫고, 질문을 보내고 답과 근거 기록을 화면에 그립니다.</li>
+<li><code>wrangler.toml</code>의 AI 바인딩이 챗봇 답변에 쓰입니다.</li>
+</ul>
+<h3 id="workers-ai와-모델-고르기">4. Workers AI와 모델 고르기</h3>
+<p>챗봇의 답변은 Cloudflare Workers AI가 만듭니다. Workers AI는 Cloudflare가 모델을 호스팅해서, Worker 코드에서 <code>env.AI.run(모델, { messages })</code>로 바로 부를 수 있는 서비스입니다. GPU 서버를 사거나 모델을 설치할 필요가 없고, API 키를 따로 넣지도 않습니다.</p>
+<h4 id="무료와-유료">무료와 유료</h4>
+<p>사용량은 뉴론(Neurons)이라는 단위로 셉니다. 모든 계정에 하루 10,000 뉴론의 무료 할당량이 있고, 사용하지 않은 양은 다음 날로 이월되지 않습니다. 무료 요금제에서 이 양을 다 쓰면 요청이 실패하고, 유료 요금제에서는 초과분만 과금됩니다. 일부 모델은 유료 요금제가 있어야 쓸 수 있습니다. 정확한 모델별 가격은 <a href="https://developers.cloudflare.com/workers-ai/platform/pricing">Workers AI 가격 문서</a>를 봅니다. 실습에서는 무료 할당량 안에서 끝나는 것이 목표입니다.</p>
+<h4 id="처음-쓸-모델">처음 쓸 모델</h4>
+<p>이 스타터의 기본값은 <code>@cf/meta/llama-3.1-8b-instruct-fp8-fast</code>입니다. 기록 5건 정도를 근거로 짧게 답하는 이 챗봇에는 작은 모델이면 충분하고, 처음에는 이 기본값 그대로 시작합니다. 모델을 바꾸는 것은 다음 절의 튜닝에서 합니다.</p>
+<h4 id="모델-고르는-기준">모델 고르는 기준</h4>
+<ul>
+<li>작업에 맞는가: 근거 기록만으로 답하는 일이라 문맥 길이보다 근거를 벗어나지 않는지가 먼저입니다.</li>
+<li>한국어 답변: 설명과 질문이 한국어이므로 한국어 응답 품질을 같은 질문으로 비교합니다.</li>
+<li>속도와 사용량: 같은 질문을 던져 응답 속도와 화면의 사용량 표시를 비교합니다.</li>
+<li>요금제 조건: 무료로 쓸 수 있는 모델인지, 유료 요금제가 필요한 모델인지 확인합니다.</li>
+<li>응답 형식: 모델마다 답이 돌아오는 형식이 다를 수 있어, 모델을 바꾸면 Worker 코드의 답변 읽기 부분이 함께 달라질 수 있습니다.</li>
+</ul>
+<p>기준을 통과하는 가장 작은 모델을 고르는 것이 원칙입니다. 고른 모델과 이유는 <a href="#concept">컨셉 문서</a>의 결정 기록에 남깁니다.</p>
+<h3 id="챗봇-확인하기">5. 챗봇 확인하기</h3>
+<p>챗봇 실제 대화로 검증하는 것은 배포한 주소에서 합니다. 로컬 정적 서버(Python)에서는 챗봇이 동작하지 않고, <code>npx wrangler dev</code>의 로컬 실행은 배포 전에 미리 보는 용도입니다.</p>
+<p>배포 주소에서 챗봇 버튼을 열고, 질문을 하나 던져 답과 근거 기록 제목이 오는지 봅니다. 데이터나 UI를 바꾼 뒤에는 다시 배포하고 배포 주소에서 다시 확인합니다.</p>
+<h4 id="챗봇-다듬기튜닝-방법">챗봇 다듬기(튜닝) 방법</h4>
+<p>답이 마음에 들지 않으면 모델부터 바꾸기 전에 아래 순서로 봅니다. 이 실습에서 튜닝은 모델을 새로 학습시키는 것이 아니라, 데이터와 검색, 프롬프트와 매개변수를 조정하는 것입니다.</p>
+<ol type="1">
+<li>데이터부터 고칩니다. 주제어와 설명이 질문 단어를 담고 있으면 검색이 맞아떨어집니다. 근거 없는 답은 대개 데이터 문제입니다.</li>
+<li>검색 방식을 봅니다. <code>worker/index.js</code>의 <code>retrieve</code>가 제목, 주제, 설명에 점수를 매겨 상위 5건을 고릅니다. 제목 가중치와 개수를 바꿔 봅니다.</li>
+<li>프롬프트를 봅니다. 시스템 프롬프트가 기록만 근거로 답하게 하고, 근거가 부족하면 찾을 수 없다고 말하게 되어 있는지 확인합니다.</li>
+<li>매개변수를 봅니다. <code>max_tokens</code>는 답변 길이, <code>temperature</code>는 답변의 자유로움 정도입니다. 근거에 충실한 답에는 낮은 온도가 유리합니다.</li>
+<li>마지막으로 모델을 바꿉니다. 한 번에 하나만 바꿔서 같은 질문으로 비교하고, 바꾼 이유를 컨셉 문서에 남깁니다.</li>
+</ol>
+<h4 id="ai에게-맡길-때-쓰는-프롬프트">AI에게 맡길 때 쓰는 프롬프트</h4>
+<pre class="text"><code>배포한 주소에서 챗봇을 연결하고 검증해줘. 먼저 배포 주소가 열리는지 확인하고, 챗봇에 기록에 관한 질문을 던져 답변과 근거 기록 제목이 오는지 봐줘. 답이 없거나 근거가 맞지 않으면 오류와 응답을 그대로 보여 주고, 데이터 문제인지 모델 문제인지 먼저 말해줘. 모델을 바꾸거나 Worker 코드를 고치기 전에는 무엇을 어떻게 바꿀지 먼저 나한테 물어봐줘. 바꾼 뒤에는 다시 배포하고 같은 질문으로 다시 확인해줘.</code></pre>
+<h3 id="챗봇이-안-될-때">6. 챗봇이 안 될 때</h3>
+<ul>
+<li>챗봇이 답하지 않으면 배포했는지 또는 <code>wrangler dev</code>로 실행했는지 봅니다.</li>
+<li>질문에 맞는 기록이 데이터에 있는지, 설명에 장소와 시대와 내용이 들어 있는지 봅니다.</li>
+<li>답변은 오는데 근거가 맞지 않으면 데이터의 주제어와 설명을 고치고 다시 배포합니다.</li>
+</ul>
+<h3 id="확인">7. 확인</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />배포 주소에서 목록과 검색이 됩니다</label></li>
+<li><label><input type="checkbox" />챗봇 답에 근거 기록 제목이 있습니다</label></li>
+<li><label><input type="checkbox" />데이터를 바꾼 뒤 다시 배포하면 챗봇 근거에도 반영되는 것을 확인했습니다</label></li>
+</ul>
+
+</section>
+<section class="chapter" id="ch07">
+<h2 id="운영과-유지-개선">07. 운영과 유지, 개선</h2>
+<p>배포하고 챗봇을 연결한 뒤가 끝이 아닙니다. 사이트는 자료가 늘고 링크가 바뀌고 질문이 쌓이면서 계속 손봐야 합니다. 이 장에서는 운영하면서 반복해서 할 일과, 개선을 결정하는 순서를 정리합니다.</p>
+<h3 id="운영-중-반복해서-할-일">1. 운영 중 반복해서 할 일</h3>
+<ul>
+<li>자료 추가와 수정: 새 기록은 <a href="#ch04">04장</a> 순서대로 <code>data/my_data/</code>에 원본을 넣고 표를 거쳐 <code>data/my_data/data.json</code>에 넣습니다. 바꾼 뒤에는 다시 배포해야 주소와 챗봇 근거에 반영됩니다.</li>
+<li>깨진 링크와 이미지 확인: 출처 링크(<code>url</code>)와 이미지 경로가 실제로 열리는지 봅니다. 이미지는 <code>assets/images/</code>에 있는지, 경로의 대소문자가 맞는지 확인합니다.</li>
+<li>권리와 공개 범위 재확인: 자료를 더 넣을 때는 공개 범위와 이용 조건을 다시 확인합니다. 확인되지 않은 자료는 공개하지 않습니다.</li>
+<li>챗봇 답변 점검: 자료에 관한 질문 다섯 가지를 던져 답과 근거 기록 제목이 맞는지 봅니다. 근거가 없는 답이 나오면 주제어와 설명을 먼저 고칩니다.</li>
+<li>사용량 확인: 챗봇 창의 사용량 표시와 Cloudflare 대시보드의 Workers AI 사용량을 봅니다. 무료 할당량을 다 쓰면 그날은 챗봇 요청이 실패합니다. 할당량은 UTC 자정에 초기화됩니다.</li>
+</ul>
+<h3 id="문제가-생겼을-때-보는-순서">2. 문제가 생겼을 때 보는 순서</h3>
+<ol type="1">
+<li>주소가 열리는지 봅니다. 열리지 않으면 배포 상태와 최근 배포가 성공했는지 봅니다.</li>
+<li>목록이 비어 있거나 깨져 있으면 <code>data/my_data/data.json</code>의 문법 오류와 항목 형식을 봅니다. 쉼표 하나가 빠지면 전체가 읽히지 않습니다.</li>
+<li>챗봇만 안 되면 데이터가 먼저인지, 모델 호출이 먼저인지 봅니다. 배포 주소에서 질문해 보고, 응답의 오류와 근거 기록을 확인합니다.</li>
+<li>고친 뒤에는 로컬에서 확인하고, 배포한 뒤 주소에서 같은 질문으로 다시 확인합니다.</li>
+</ol>
+<h3 id="개선하는-순서">3. 개선하는 순서</h3>
+<p>개선도 처음 만드는 것과 같은 순환입니다. 먼저 규칙을 바꾸고, 적용한 뒤, 결과를 규칙에 남깁니다.</p>
+<ol type="1">
+<li>불편이나 오류를 찾습니다. 무엇을 고칠지 한 가지로 정합니다.</li>
+<li>고칠 방향을 <a href="#concept">컨셉 문서</a>, <a href="#ia">정보 구조 문서</a>, <a href="#datarules">데이터 규칙</a> 중 해당하는 문서에 먼저 적습니다.</li>
+<li>데이터와 UI를 그 규칙대로 고치고 로컬에서 확인합니다.</li>
+<li>배포하고 주소에서 확인합니다. 챗봇에 영향을 주는 변경이면 질문으로 근거까지 확인합니다.</li>
+<li>새로 정한 내용과 결과를 규칙 문서의 결정 기록과 README에 남깁니다. 배포 주소나 공개 범위가 바뀌면 README도 함께 고칩니다.</li>
+</ol>
+<h3 id="기록을-남기는-것">4. 기록을 남기는 것</h3>
+<ul>
+<li>배포할 때마다 날짜와 바꾼 내용을 짧게 남깁니다. Git을 쓰면 커밋 메시지가 그 기록이 됩니다.</li>
+<li>모델을 바꾸면 이유와 비교한 질문을 컨셉 문서의 결정 기록에 남깁니다.</li>
+<li>자료를 지우거나 공개 범위를 바꿀 때는 이유를 함께 남깁니다. 나중에 왜 이렇게 됐는지 설명할 수 있어야 합니다.</li>
+</ul>
+<h3 id="ai에게-맡길-때-쓰는-프롬프트">5. AI에게 맡길 때 쓰는 프롬프트</h3>
+<pre class="text"><code>지금 배포된 아카이브를 점검해줘. 배포 주소에서 목록과 상세와 검색이 되는지 확인하고, 이미지와 출처 링크가 열리는지 봐줘. 챗봇에는 자료에 관한 질문 다섯 가지를 던져 답과 근거 기록 제목이 맞는지 확인해줘. 문제가 있으면 고치기 전에 무엇이 문제인지 먼저 말해줘. 고칠 때는 규칙 문서에 먼저 적고, 바꾼 뒤 다시 배포해 같은 항목으로 확인해줘.</code></pre>
+<h3 id="확인">6. 확인</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />새 자료를 넣는 순서와 다시 배포하는 순서를 설명할 수 있습니다</label></li>
+<li><label><input type="checkbox" />깨진 링크와 이미지, 챗봇 근거를 점검하는 방법을 압니다</label></li>
+<li><label><input type="checkbox" />개선할 때는 규칙 문서를 먼저 고치고 결과를 남기는 순서를 압니다</label></li>
+<li><label><input type="checkbox" />배포 주소와 사용량을 어디서 확인하는지 압니다</label></li>
+</ul>
+
+</section>
+<section class="chapter" id="concept">
+<h2 id="내-아카이브-컨셉">내 아카이브 컨셉</h2>
+<p>이 문서는 매뉴얼과 별도로 두는 실제 정의 문서입니다. 화면을 고치기 전에 이 문서에 적힌 방향을 확인하고, 적용하면서 새로 정한 내용은 아래 결정 기록에 다시 남깁니다. 채우는 방법은 <a href="#ch00">매뉴얼 00장</a>을 봅니다.</p>
+<p>이 문서의 정의는 <code>css/style.css</code>에 그대로 반영됩니다. 색과 글꼴의 방향, 목록과 상세 화면에서 우선할 요소가 여기에서 달라지면 CSS도 함께 바꿔야 하고, CSS를 고치면서 새로 정한 내용은 이 문서의 결정 기록에 다시 남깁니다.</p>
+<h3 id="기본-정보">기본 정보</h3>
+<ul>
+<li>이름:</li>
+<li>한 줄 소개:</li>
+<li>다루는 기록의 범위:</li>
+</ul>
+<h3 id="화면과-문구">화면과 문구</h3>
+<ul>
+<li>화면 문구의 어조:</li>
+<li>색과 글꼴의 방향:</li>
+<li>목록에서 먼저 보여 줄 것:</li>
+<li>상세 화면에서 먼저 보여 줄 것:</li>
+<li>챗봇 문구의 톤:</li>
+</ul>
+<h3 id="결정-기록">결정 기록</h3>
+<p>적용하면서 새로 정한 내용을 날짜와 함께 남깁니다. 예를 들어 목록을 카드형으로 바꾸기로 한 이유, 주제어를 앞에 내세우기로 한 이유 같은 결정이 여기에 들어갑니다.</p>
+<ul>
+<li></li>
+</ul>
+
+</section>
+<section class="chapter" id="datarules">
+<h2 id="데이터-규칙">데이터 규칙</h2>
+<p>이 문서는 매뉴얼과 별도로 두는 실제 정의 문서입니다. 기록을 넣기 전에 이 문서에 적은 규칙을 확인하고, 적용하면서 새로 정한 표기 방식은 아래 결정 기록에 다시 남깁니다.</p>
+<p>이 문서에서 정의하는 필드는 <code>data/my_data/data.json</code>의 <code>items</code>에 들어가는 기록 항목의 규칙입니다. 같은 파일의 <code>site</code> 부분(사이트 기본 정보와 화면 문구 변수)은 <a href="#ch03">매뉴얼 03장</a>에서 다룹니다. 채우는 방법은 <a href="#ch00">매뉴얼 00장</a>을 봅니다.</p>
+<h3 id="표준-기준-dublin-core">표준 기준: Dublin Core</h3>
+<p>이 아카이브의 기본 필드는 Dublin Core를 따릅니다. Dublin Core는 전자 자료를 설명하기 위해 만들어진 메타데이터 요소 집합으로, 원래 15개 요소(제목, 만든 사람, 날짜, 주제 등)로 시작했습니다. 공식 정의는 <a href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/">DCMI Metadata Terms</a>에 있고, 전체 소개는 <a href="https://www.dublincore.org/">Dublin Core 공식 사이트</a>를 봅니다.</p>
+<p>이렇게 두는 이유는 세 가지입니다.</p>
+<ul>
+<li>다른 아카이브와 목록이 같은 이름을 쓰면, 나중에 자료를 교환하거나 합칠 때 필드를 다시 해석하지 않아도 됩니다.</li>
+<li>문헌정보학과 기록학에서 이미 널리 쓰는 기준이라, 도서관과 아카이브의 메타데이터 개념을 그대로 이어 배울 수 있습니다.</li>
+<li>요소가 적어서 처음에 부담 없이 시작할 수 있고, 필요하면 나중에 요소를 넓혀 갈 수 있습니다.</li>
+</ul>
+<p>스타터 필드와 Dublin Core 요소의 대응은 아래와 같습니다. <code>image</code>와 <code>url</code>은 Dublin Core 핵심 요소가 아니라 화면 표시를 위해 더한 확장 필드입니다.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>스타터 필드</th>
+<th>Dublin Core 요소</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Identifier</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>Title</td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>Creator</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>Date</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>Subject</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Description</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Type</td>
+</tr>
+<tr>
+<td><code>rights</code></td>
+<td>Rights</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>(확장) 화면 표시용 이미지</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>(확장) 원본 자료 주소. 필요하면 Source나 Relation으로 읽습니다</td>
+</tr>
+</tbody>
+</table>
+<h3 id="필드-정의">필드 정의</h3>
+<p>아래 표는 스타터의 기본값입니다. 자기 아카이브에 맞게 고쳐서 이 문서에 남깁니다.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>키</th>
+<th>의미</th>
+<th>필수 여부</th>
+<th>적는 방식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>기록 제목</td>
+<td>필수</td>
+<td></td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>만든 사람이나 단체</td>
+<td>선택</td>
+<td>없으면 비워 둡니다</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>기록 날짜</td>
+<td>선택</td>
+<td><code>YYYY-MM-DD</code> 형식</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>주제어 목록</td>
+<td>선택</td>
+<td>쉼표로 구분</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>기록 설명</td>
+<td>선택</td>
+<td>장소와 시대와 내용을 넣습니다</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>기록의 종류</td>
+<td>선택</td>
+<td>사진, 문서, 메모 등</td>
+</tr>
+<tr>
+<td><code>rights</code></td>
+<td>공개 범위와 이용 조건</td>
+<td>확인 필수</td>
+<td>공개 전에 반드시 확인합니다</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>이미지 파일 경로</td>
+<td>선택</td>
+<td><code>assets/images/</code> 아래 파일명</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>원본 자료 주소</td>
+<td>선택</td>
+<td>없으면 비워 둡니다</td>
+</tr>
+</tbody>
+</table>
+<h3 id="기록-규칙">기록 규칙</h3>
+<ul>
+<li>주제어는 검색에 걸리는 말로 적습니다. 한 단어가 여러 뜻을 가질 때는 오늘 쓰는 뜻으로 통일합니다.</li>
+<li>설명에는 장소와 시대와 내용을 넣습니다. “오래된 사진 모음”보다 “1980년대 부산역 앞 거리와 시장 풍경 사진”이 더 잘 찾아집니다.</li>
+<li>권리와 공개 범위가 확인되지 않은 자료는 공개하지 않습니다.</li>
+<li>이미지는 웹에 올릴 크기로 줄입니다. 긴 변 약 1600px, 한 장당 수백 KB를 기준으로 합니다.</li>
+<li>없는 날짜와 만든 사람은 지어내지 않고 비워 둡니다.</li>
+</ul>
+<h3 id="결정-기록">결정 기록</h3>
+<p>적용하면서 새로 정한 표기 방식을 날짜와 함께 남깁니다.</p>
+<ul>
+<li></li>
+</ul>
+
+</section>
+<section class="chapter" id="ia">
+<h2 id="정보-구조-ia">정보 구조 (IA)</h2>
+<p>이 문서는 이 사이트의 정보 구조를 정의하는 실제 문서입니다. 어떤 내용을 어떤 화면에 어떤 순서로 보여 줄지를 여기에 적습니다. 화면을 바꾸기 전에 이 문서를 확인하고, 새로 정한 분류나 경로는 결정 기록에 다시 남깁니다. 디자인 방향은 <a href="#concept">컨셉</a>, 필드 정의는 <a href="#datarules">데이터 규칙</a>을 봅니다. 채우는 방법은 <a href="#ch00">매뉴얼 00장</a>을 봅니다.</p>
+<h3 id="사이트의-목적과-이용자">사이트의 목적과 이용자</h3>
+<ul>
+<li>목적:</li>
+<li>주요 이용자:</li>
+<li>이용자가 이 사이트에서 가장 먼저 할 일:</li>
+</ul>
+<h3 id="콘텐츠-분류">콘텐츠 분류</h3>
+<p>기록을 어떤 기준으로 나눠 보여 줄지를 적습니다.</p>
+<ul>
+<li>기록의 종류 (사진, 문서, 메모 등):</li>
+<li>주제어의 큰 묶음:</li>
+<li>시기나 장소처럼 묶을 수 있는 기준:</li>
+</ul>
+<h3 id="화면-구성">화면 구성</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>화면</th>
+<th>목적</th>
+<th>주요 요소</th>
+<th>들어오는 길</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>첫 화면과 목록</td>
+<td>기록을 보고 고른다</td>
+<td>아카이브 이름, 큰 제목, 소개, 검색창, 기록 목록</td>
+<td>사이트에 처음 들어올 때</td>
+</tr>
+<tr>
+<td>상세 화면</td>
+<td>기록 하나를 자세히 본다</td>
+<td>제목, 만든 사람, 날짜, 유형, 주제어, 설명, 권리, 출처 링크</td>
+<td>목록에서 기록을 누를 때</td>
+</tr>
+<tr>
+<td>검색 결과</td>
+<td>찾는 기록만 남긴다</td>
+<td>검색어, 걸러진 목록, 빈 결과 문구</td>
+<td>검색창에 입력할 때</td>
+</tr>
+<tr>
+<td>챗봇 창</td>
+<td>기록을 근거로 묻고 답을 받는다</td>
+<td>질문 입력란, 답, 근거 기록 제목</td>
+<td>오른쪽 아래 챗봇 버튼</td>
+</tr>
+<tr>
+<td>사용 안내</td>
+<td>사이트 사용법을 설명한다</td>
+<td>도움말 문구</td>
+<td>머리글의 사용 안내 버튼</td>
+</tr>
+</tbody>
+</table>
+<p>화면을 추가하거나 목록과 상세의 순서를 바꾸면 이 표를 먼저 고친 뒤에 적용합니다.</p>
+<h3 id="이용자-경로">이용자 경로</h3>
+<p>대표적인 흐름을 적습니다.</p>
+<ol type="1">
+<li>처음 들어와서 목록을 훑는다.</li>
+<li>주제어나 제목으로 검색한다.</li>
+<li>기록 하나를 눌러 상세 화면에서 설명과 권리를 확인한다.</li>
+<li>필요하면 챗봇에게 이 기록들에 대해 질문한다.</li>
+</ol>
+<h3 id="데이터와-화면의-대응">데이터와 화면의 대응</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>데이터 필드</th>
+<th>보여 줄 화면과 위치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site.title</code></td>
+<td>머리글 이름, 브라우저 탭 제목</td>
+</tr>
+<tr>
+<td><code>site.headline</code>, <code>site.description</code></td>
+<td>첫 화면의 큰 제목과 소개</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>image</code></td>
+<td>목록의 제목과 썸네일</td>
+</tr>
+<tr>
+<td><code>creator</code>, <code>date</code>, <code>type</code>, <code>subject</code>, <code>description</code>, <code>rights</code>, <code>url</code>, <code>id</code></td>
+<td>상세 화면</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>subject</code>, <code>description</code></td>
+<td>검색 대상</td>
+</tr>
+<tr>
+<td>전체 기록</td>
+<td>챗봇 답변의 근거</td>
+</tr>
+</tbody>
+</table>
+<p>필드를 더 넣거나 빼면 이 표와 <a href="#datarules">데이터 규칙</a>을 함께 고칩니다.</p>
+<h3 id="빈-상태와-없는-값">빈 상태와 없는 값</h3>
+<ul>
+<li>기록이 없을 때: 목록에 빈 결과 문구를 보여 줍니다.</li>
+<li>값이 비어 있을 때: 상세 화면에서 “없음”으로 표시합니다.</li>
+<li>이미지가 없을 때: 기본 썸네일을 보여 줍니다.</li>
+</ul>
+<h3 id="우선순위와-나중의-확장">우선순위와 나중의 확장</h3>
+<ul>
+<li>먼저 갖출 화면과 분류:</li>
+<li>나중에 넣을 화면이나 분류:</li>
+<li>넣지 않기로 한 것:</li>
+</ul>
+<h3 id="결정-기록">결정 기록</h3>
+<p>분류 기준이나 화면 순서를 바꾸면서 새로 정한 내용을 날짜와 함께 남깁니다.</p>
+<ul>
+<li></li>
+</ul>
+
+</section>
+</div>
+</body>
+</html>

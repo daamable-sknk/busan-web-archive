@@ -71,7 +71,7 @@
           <li class="timeline-row">
             <span class="timeline-time">10:00–12:00</span>
             <div>
-              <span class="timeline-kind">강의</span>
+              <span class="timeline-kind">오전 강의</span>
               <h3>아카이브로서의 웹 · 웹에 기반한 아카이브</h3>
               <p>자료를 모으고 연결한 역사부터 브라우저와 검색의 구조까지 살펴봅니다.</p>
               <ul class="material-list">
@@ -91,14 +91,18 @@
           <li class="timeline-row">
             <span class="timeline-time">13:00–15:00</span>
             <div>
-              <span class="timeline-kind timeline-kind--practice">강의 · 실습</span>
+              <span class="timeline-kind timeline-kind--practice">오후 실습 1</span>
               <h3>나의 웹 기반 아카이브 만들기</h3>
-              <p>스타터 키트로 기록 3~5건을 선택·기술해 목록·상세·검색을 확인합니다.</p>
+              <p>스타터 키트로 기록 3~5건을 선택·기술해 목록·상세·검색을 확인하고 배포까지 합니다. 매뉴얼 00장부터 05장까지 순서대로 따라갑니다.</p>
               <ul class="material-list">
-                <li><div>스타터 키트 내려받기<span class="desc">기본 화면 구조와 예제 데이터, 빈 템플릿을 담은 압축본입니다.</span></div><a href="../start.zip" download>내려받기 ↗</a></li>
-                <li><div>실습 순서 안내<span class="desc">데이터를 JSON으로 바꾸고 페이지를 만드는 순서를 설명합니다. 오후 실습 1 부분입니다.</span></div><a href="../slides/pm1/" target="_blank" rel="noopener">슬라이드 열기 ↗</a></li>
+                <li><div>스타터 키트 내려받기<span class="desc">기본 화면과 매뉴얼, 예제 데이터를 담은 압축본입니다.</span></div><a href="../start.zip" download>내려받기 ↗</a></li>
                 <li><div>예제 아카이브 보기<span class="desc">키트에 데이터를 넣어 만든 예시 화면입니다.</span></div><a href="https://start-dam.daamable.workers.dev/" target="_blank" rel="noopener">예제 열기 ↗</a></li>
-                <li><div>이미지와 파일 범위 안내<span class="desc">이미지는 웹 크기로 줄여 넣고, PDF와 HWPX 같은 문서 파일 자체는 올리지 않습니다.</span></div><span class="availability">교육 전에 공유합니다</span></li>
+                <li><div>00. AI에게 이 폴더 설명 맡기기<span class="desc">IDE 프롬프트와 규칙을 정의하고 적용하는 흐름을 안내합니다.</span></div><a href="../manual/#ch00" target="_blank" rel="noopener">매뉴얼 열기 ↗</a></li>
+                <li><div>01. 폴더 구조 이해하기<span class="desc">어떤 파일을 열고 어떤 파일을 고치는지 봅니다.</span></div><a href="../manual/#ch01" target="_blank" rel="noopener">매뉴얼 열기 ↗</a></li>
+                <li><div>02. 빈 화면 확인하기<span class="desc">로컬 서버를 열고 HTML, CSS, JS가 맡은 일을 확인합니다.</span></div><a href="../manual/#ch02" target="_blank" rel="noopener">매뉴얼 열기 ↗</a></li>
+                <li><div>03. 기본 정보 정하기<span class="desc">아카이브 이름과 화면 문구를 정합니다.</span></div><a href="../manual/#ch03" target="_blank" rel="noopener">매뉴얼 열기 ↗</a></li>
+                <li><div>04. 데이터 변환하기<span class="desc">가져온 자료를 표로 만들어 JSON에 넣습니다. 교육용 화면도 함께 엽니다.</span></div><a href="../manual/#ch04" target="_blank" rel="noopener">매뉴얼 열기 ↗</a></li>
+                <li><div>05. Cloudflare 배포하기<span class="desc">배포 주소에서 목록과 상세와 검색을 확인합니다.</span></div><a href="../manual/#ch05" target="_blank" rel="noopener">매뉴얼 열기 ↗</a></li>
               </ul>
             </div>
           </li>
@@ -106,14 +110,12 @@
           <li class="timeline-row">
             <span class="timeline-time">15:00–17:00</span>
             <div>
-              <span class="timeline-kind timeline-kind--practice">강의 · 실습</span>
+              <span class="timeline-kind timeline-kind--practice">오후 실습 2</span>
               <h3>웹에 게시하고 검색·챗봇 검증하기</h3>
-              <p>게시한 아카이브에서 자료를 찾고 챗봇 답변의 출처를 원문과 대조합니다.</p>
+              <p>배포된 아카이브에서 데이터와 UI를 다듬고 챗봇을 연결해 자료를 찾고 답변의 출처를 원문과 대조합니다. 매뉴얼 06장과 07장을 따라갑니다.</p>
               <ul class="material-list">
-                <li><div>게시하고 검색·챗봇 검증하기<span class="desc">게시부터 검색, 출처 대조까지 순서를 설명합니다.</span></div><a href="../slides/pm2/" target="_blank" rel="noopener">슬라이드 열기 ↗</a></li>
-                <li><div>Worker 배포 안내<span class="desc">각자 만든 페이지를 Cloudflare Workers에 게시하는 방법을 설명합니다.</span></div><a href="../deploy/" target="_blank" rel="noopener">배포 안내 열기 ↗</a></li>
-                <li><div>모델 선택 안내<span class="desc">무료 모델을 우선 연결하고, 유료 사용은 개인 선택으로 안내합니다.</span></div><a href="../deploy/#model" target="_blank" rel="noopener">모델 선택 안내 열기 ↗</a></li>
-                <li><div>챗봇 점검표<span class="desc">질문 다섯 가지로 출처를 확인하고, 검색과 데이터, 문장, 모델 순서로 고치는 과정을 적습니다.</span></div><a href="../chatbot-check/" target="_blank" rel="noopener">점검표 열기 ↗</a></li>
+                <li><div>06. 챗봇 연결하기<span class="desc">Workers AI와 모델 선택, 챗봇 검증과 다듬는 방법을 설명합니다.</span></div><a href="../manual/#ch06" target="_blank" rel="noopener">매뉴얼 열기 ↗</a></li>
+                <li><div>07. 운영과 유지, 개선<span class="desc">자료 갱신과 점검, 개선 순서를 설명합니다.</span></div><a href="../manual/#ch07" target="_blank" rel="noopener">매뉴얼 열기 ↗</a></li>
                 <li><div>결과 공유<span class="desc">디스코드에 만든 페이지 링크를 공유하고, 각자 어떻게 작업했는지 이야기를 나눕니다.</span></div><a href="../participants/" target="_blank" rel="noopener">참여자 아카이브 열기 ↗</a></li>
               </ul>
             </div>
