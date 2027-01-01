@@ -2,7 +2,11 @@ name = "my-web-archive"
 main = "worker/index.js"
 compatibility_date = "2024-11-01"
 
-# 배포 주소의 앞부분입니다. 본인 이름이나 아카이브 이름으로 바꿔도 됩니다.
+# 배포 주소는 {name}.{내 계정의 workers.dev 서브도메인}.workers.dev 형태입니다.
+# 예: name이 start-dam이고 계정 서브도메인이 daamable이면 https://start-dam.daamable.workers.dev/
+# 이 스타터는 name이 my-web-archive라서 그대로 배포하면 my-web-archive.<본인 서브도메인>.workers.dev 가 됩니다.
+# 배포하기 전에 본인 이름이나 아카이브 이름으로 바꿔야 합니다.
+# 이 값이 배포 주소의 앞부분이 되므로 처음부터 잘 정합니다. 나중에 수정하면 주소도 바뀝니다.
 
 [assets]
 directory = "."

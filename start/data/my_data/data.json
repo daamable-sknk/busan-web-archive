@@ -1,0 +1,36 @@
+{
+  "site": {
+    "title": "기록 아카이브",
+    "headline": "나만의 기록을 웹에 올리고 다시 찾기",
+    "description": "준비한 기록을 웹에 올리고 다시 찾는 작은 아카이브입니다.",
+    "texts": {
+      "recordsTitle": "기록 목록",
+      "searchPlaceholder": "제목, 주제, 설명으로 검색",
+      "searchLabel": "기록 검색",
+      "helpButton": "사용 안내",
+      "footerNote": "부산 웹 아카이브 워크숍 실습 결과물",
+      "footerLinkLabel": "워크숍 안내로 돌아가기",
+      "footerLinkUrl": "https://busan.web-archivists.xyz/",
+      "chatTitle": "챗봇에게 질문하기",
+      "chatIntro": "이 아카이브의 기록을 근거로 답하는 챗봇입니다.",
+      "chatGreeting": "안녕하세요. 이 아카이브의 기록을 근거로 답합니다. 무엇을 물어볼까요?",
+      "chatPlaceholder": "기록에 대해 질문해 보세요",
+      "chatSubmit": "질문하기",
+      "emptyResults": "검색 결과가 없습니다."
+    }
+  },
+  "items": [
+    {
+      "id": "",
+      "title": "",
+      "creator": "",
+      "date": "",
+      "subject": [],
+      "description": "",
+      "type": "",
+      "rights": "",
+      "image": "",
+      "url": ""
+    }
+  ]
+}

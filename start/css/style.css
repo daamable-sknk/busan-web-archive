@@ -1,12 +1,21 @@
+/*
+ * 이 파일은 docs/concept.md에 적은 디자인 컨셉 정의에 맞춘 구현입니다.
+ * 컨셉 문서의 색과 글꼴 방향, 목록과 상세 화면에서 우선할 요소가 달라지면 이 CSS도 함께 바꿉니다.
+ * 반대로 CSS를 고치면서 새로 정한 내용이 있으면 컨셉 문서의 결정 기록에 다시 남깁니다.
+ */
+
+/* 색상 변수. 색을 바꾸려면 여기서 한 번에 고칩니다. */
 :root {
   --ink: #111111;
   --muted: #666666;
   --line: #dddddd;
-  --accent: #3f6251;
+  --accent: #111111;
 }
 
+/* 모든 요소의 크기를 테두리 기준으로 계산합니다. */
 * { box-sizing: border-box; }
 
+/* 문서 전체의 기본 글자와 줄 간격, 여백을 정합니다. */
 body {
   margin: 0;
   color: var(--ink);
@@ -15,10 +24,13 @@ body {
   word-break: keep-all;
 }
 
+/* 상세 창이 열렸을 때 배경 화면이 스크롤되지 않게 합니다. */
 body.modal-open { overflow: hidden; }
 
+/* 링크의 기본 색입니다. */
 a { color: var(--ink); }
 
+/* 머리글. 이름과 버튼을 양쪽 끝으로 나누고 가운데 정렬합니다. */
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -30,11 +42,16 @@ a { color: var(--ink); }
   border-bottom: 2px solid var(--ink);
 }
 
+/* 머리글의 아카이브 이름입니다. */
 .site-title { font-size: 1.05rem; font-weight: 700; text-decoration: none; }
 
+/* 머리글 안내 링크 묶음입니다. */
 .site-nav { display: flex; gap: 1rem; font-size: .9rem; }
+/* 안내 링크를 평소에는 흐리게 보입니다. */
 .site-nav a { color: var(--muted); text-decoration: none; }
+/* 안내 링크에 마우스를 올리면 진하게 보입니다. */
 .site-nav a:hover { color: var(--ink); text-decoration: underline; }
+/* 사용 안내 버튼. 버튼처럼 보이지 않게 텍스트만 보여 줍니다. */
 .help-button {
   padding: 0;
   border: 0;
@@ -44,22 +61,31 @@ a { color: var(--ink); }
   font-size: .9rem;
   cursor: pointer;
 }
+/* 사용 안내 버튼에 마우스를 올렸을 때 모습입니다. */
 .help-button:hover { color: var(--ink); text-decoration: underline; }
+/* 모달 안의 작은 제목 간격입니다. */
 .modal h3 { margin: 1.4rem 0 .4rem; font-size: 1.05rem; }
+/* 모달 안의 본문 문장 색입니다. */
 .modal p { margin: 0; color: #333333; }
 
+/* 본문 영역. 머리글과 같은 최대 너비로 가운데 정렬합니다. */
 main {
   max-width: 1080px;
   margin: 0 auto;
   padding: 1.75rem 1.25rem 3rem;
 }
 
+/* 첫 화면의 큰 제목입니다. */
 h1 { font-size: 1.8rem; line-height: 1.3; margin: 0 0 .75rem; }
+/* 큰 제목 아래의 한 줄 소개입니다. */
 .lead { color: var(--muted); margin: 0 0 1.75rem; }
+/* 목록 영역의 제목입니다. */
 .section-title { font-size: 1.15rem; margin: 0 0 1rem; }
 
+/* 건수나 검색 상태처럼 작게 표시하는 문구입니다. */
 .status { color: var(--muted); font-size: .9rem; }
 
+/* 본문 배치 영역. 지금은 목록 하나만 세로로 둡니다. */
 .onepage-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -67,7 +93,9 @@ h1 { font-size: 1.8rem; line-height: 1.3; margin: 0 0 .75rem; }
   align-items: start;
 }
 
+/* 검색창 한 줄 배치입니다. */
 .search-row { display: flex; margin: 0 0 .75rem; }
+/* 검색 입력칸. 남은 너비를 모두 차지합니다. */
 .search-row input {
   flex: 1;
   min-height: 2.5rem;
@@ -76,6 +104,7 @@ h1 { font-size: 1.8rem; line-height: 1.3; margin: 0 0 .75rem; }
   font: inherit;
 }
 
+/* 기록 목록 박스. 내용이 많으면 안에서 스크롤됩니다. */
 .record-list {
   list-style: none;
   margin: 0;
@@ -85,8 +114,11 @@ h1 { font-size: 1.8rem; line-height: 1.3; margin: 0 0 .75rem; }
   border: 1px solid var(--line);
   border-top: 2px solid var(--ink);
 }
+/* 기록 한 건 사이의 구분선입니다. */
 .record-list li { border-bottom: 1px solid var(--line); }
+/* 마지막 기록 아래의 구분선은 없앱니다. */
 .record-list li:last-child { border-bottom: 0; }
+/* 기록 한 건. 썸네일과 텍스트를 나란히 둡니다. */
 .record-list a {
   display: flex;
   align-items: flex-start;
@@ -94,13 +126,20 @@ h1 { font-size: 1.8rem; line-height: 1.3; margin: 0 0 .75rem; }
   padding: .85rem 1rem;
   text-decoration: none;
 }
+/* 썸네일 옆 텍스트 묶음. 긴 줄이 박스 밖으로 나가지 않게 합니다. */
 .record-text { display: block; min-width: 0; padding-top: .1rem; }
+/* 기록에 마우스를 올리거나 키보드 포커스가 왔을 때 배경입니다. */
 .record-list a:hover, .record-list a:focus-visible { background: #f5f5f5; }
+/* 목록에서 보이는 기록 제목입니다. */
 .record-title { font-weight: 600; }
+/* 목록 썸네일. 96px 정사각형으로 자르고 테두리를 둡니다. */
 .record-thumb { display: block; width: 96px; height: 96px; flex: 0 0 96px; object-fit: cover; border: 1px solid var(--line); background: #fff; }
+/* 목록의 부가 정보. 작고 흐린 색으로 보여 줍니다. */
 .record-meta { color: var(--muted); font-size: .85rem; }
 
+/* 상세 정보 표의 시작입니다. */
 dl.detail { border-top: 2px solid var(--ink); margin: 1.25rem 0 0; }
+/* 상세 항목 한 줄. 항목 이름과 값을 두 열로 나눕니다. */
 dl.detail > div {
   display: grid;
   grid-template-columns: 7rem 1fr;
@@ -108,12 +147,17 @@ dl.detail > div {
   padding: .7rem .15rem;
   border-bottom: 1px solid var(--line);
 }
+/* 상세 항목 이름입니다. */
 dl.detail dt { color: var(--muted); font-size: .9rem; }
+/* 상세 항목 값입니다. 긴 단어도 줄을 바꿔 보여 줍니다. */
 dl.detail dd { margin: 0; overflow-wrap: anywhere; }
 
+/* 상세 화면의 큰 이미지입니다. */
 .detail-image { display: block; max-width: 100%; height: auto; margin: 1rem 0; border: 1px solid var(--line); }
+/* 값이 없을 때 “없음”으로 표시되는 부분입니다. */
 .detail dd.is-empty { color: var(--muted); }
 
+/* 오른쪽 아래 챗봇을 여는 고정 원형 버튼입니다. */
 .chat-fab {
   position: fixed;
   right: 1.25rem;
@@ -130,6 +174,7 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   color: #ffffff;
   cursor: pointer;
 }
+/* 챗봇 패널. 화면 오른쪽 아래에 고정하고 그림자를 줍니다. */
 .chat-panel {
   position: fixed;
   right: 1.25rem;
@@ -143,8 +188,11 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   border: 2px solid var(--ink);
   box-shadow: 6px 6px 0 var(--ink);
 }
+/* 챗봇 패널이 숨겨졌을 때 보이지 않게 합니다. */
 .chat-panel[hidden] { display: none; }
+/* 챗봇 패널의 제목 줄 배치입니다. */
 .chat-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+/* 챗봇 패널 닫기 버튼. 정사각형 테두리 버튼입니다. */
 .chat-close {
   display: inline-flex;
   align-items: center;
@@ -156,10 +204,15 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   border: 1px solid var(--line);
   cursor: pointer;
 }
+/* 챗봇 제목 크기입니다. */
 .chat-panel h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+/* 챗봇 패널의 설명 문장입니다. */
 .chat-panel p { color: var(--muted); font-size: .92rem; margin: 0 0 1rem; }
+/* 챗봇 질문 입력 줄 배치입니다. */
 .chat-form { display: flex; gap: .5rem; }
+/* 챗봇 질문 입력칸입니다. */
 .chat-form input { flex: 1; min-width: 0; min-height: 2.5rem; padding: .4rem .6rem; border: 1px solid var(--line); font: inherit; }
+/* 질문 보내기 버튼. 검은 배경 버튼입니다. */
 .chat-form button {
   min-height: 2.5rem;
   padding: .4rem .9rem;
@@ -170,6 +223,7 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   cursor: pointer;
   white-space: nowrap;
 }
+/* 화면에는 숨기지만 보조기기가 읽는 입력칸 이름표입니다. */
 .chat-input-label {
   position: absolute;
   width: 1px;
@@ -178,8 +232,11 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+/* 대화가 없을 때 보이는 인사 영역입니다. */
 .chat-empty { display: flex; gap: .6rem; align-items: flex-start; padding: .25rem 0 1rem; }
+/* 인사 영역이 숨겨졌을 때 보이지 않게 합니다. */
 .chat-empty[hidden] { display: none; }
+/* 챗봇 인사말 말풍선입니다. */
 .chat-empty p {
   margin: 0;
   padding: .65rem .8rem;
@@ -189,6 +246,7 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   color: var(--ink);
   font-size: .92rem;
 }
+/* 챗봇 말풍선 옆의 동그란 표시입니다. */
 .chat-avatar {
   flex: 0 0 auto;
   display: inline-flex;
@@ -200,10 +258,15 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   background: var(--accent);
   color: #ffffff;
 }
+/* 대화 기록 목록. 내용이 많으면 안에서 스크롤됩니다. */
 .chat-log { margin: 0 0 1rem; padding: 0; max-height: 320px; overflow-y: auto; }
+/* 대화가 하나도 없을 때는 빈 박스를 숨깁니다. */
 .chat-log:empty { display: none; }
+/* 대화 한 줄 묶음입니다. */
 .chat-row { display: flex; align-items: flex-start; gap: .5rem; margin: 0 0 .9rem; }
+/* 이용자 질문은 오른쪽에 붙입니다. */
 .chat-row-user { justify-content: flex-end; }
+/* 말풍선의 공통 크기입니다. */
 .chat-bubble {
   max-width: 85%;
   padding: .65rem .8rem;
@@ -211,23 +274,33 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
+/* 이용자 질문은 오른쪽에 붙입니다. */
 .chat-row-user .chat-bubble {
   background: var(--ink);
   color: #ffffff;
   border-radius: 14px 14px 4px 14px;
 }
+/* 챗봇 답변 말풍선. 흐린 배경에 테두리가 있습니다. */
 .chat-row-bot .chat-bubble {
   background: #f5f5f5;
   border: 1px solid var(--line);
   border-radius: 14px 14px 14px 4px;
 }
+/* 답변 아래 근거 목록 영역입니다. */
 .chat-sources { margin-top: .55rem; padding-top: .5rem; border-top: 1px solid var(--line); font-size: .85rem; }
+/* 근거 목록의 들여쓰기와 간격입니다. */
 .chat-sources ul { margin: .3rem 0 0; padding-left: 1.05rem; }
+/* 챗봇 안쪽 보조 영역의 위쪽 여백입니다. */
 .chat-pane { padding-top: .25rem; }
+/* 보조 영역이 숨겨졌을 때 보이지 않게 합니다. */
 .chat-pane[hidden] { display: none; }
+/* 보조 영역 목록의 기본 모양을 지웁니다. */
 .chat-pane ul { list-style: none; margin: 0; padding: 0; }
+/* 모델 이름이나 사용량을 작게 보여 줍니다. */
 .chat-meta { font-size: .8rem; color: var(--muted); margin: 0 0 1rem; }
+/* 답변 아래에 붙는 부가 정보입니다. */
 .chat-response-meta { display: block; margin-top: .35rem; color: var(--muted); font-size: .78rem; }
+/* 대화 다시 시작 버튼. 테두리만 있는 버튼입니다. */
 .chat-form .chat-reset {
   display: inline-flex;
   align-items: center;
@@ -237,6 +310,7 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   border: 1px solid var(--line);
   color: var(--ink);
 }
+/* 사이트 아래쪽 영역. 좁은 화면에서는 줄을 바꿉니다. */
 .site-footer {
   max-width: 1080px;
   margin: 0 auto;
@@ -249,8 +323,10 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   gap: 1rem;
   flex-wrap: wrap;
 }
+/* 사이트 아래쪽 영역. 좁은 화면에서는 줄을 바꿉니다. */
 .site-footer p { margin: 0; }
 
+/* 모달 배경막. 화면 전체를 덮고 창을 가운데에 둡니다. */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -260,7 +336,9 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   padding: 1rem;
   background: rgba(0, 0, 0, .45);
 }
+/* 모달 배경막. 화면 전체를 덮고 창을 가운데에 둡니다. */
 .modal-backdrop[hidden] { display: none; }
+/* 모달 창 본체. 최대 너비 안에서 스크롤됩니다. */
 .modal {
   position: relative;
   width: min(100%, 640px);
@@ -270,7 +348,9 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   background: #ffffff;
   border: 2px solid var(--ink);
 }
+/* 상세 제목입니다. 닫기 버튼 자리만큼 오른쪽 여백을 둡니다. */
 .modal h2 { margin: 0 2.5rem .5rem 0; font-size: 1.5rem; line-height: 1.35; }
+/* 모달 닫기 버튼. 창 오른쪽 위에 고정합니다. */
 .modal-close {
   position: absolute;
   top: .9rem;
@@ -285,15 +365,24 @@ dl.detail dd { margin: 0; overflow-wrap: anywhere; }
   cursor: pointer;
 }
 
+/* 화면이 좁아지면 목록 높이를 낮춥니다. */
 @media (max-width: 860px) {
+  /* 본문 배치 영역. 지금은 목록 하나만 세로로 둡니다. */
   .onepage-grid { grid-template-columns: 1fr; }
+  /* 기록 목록 박스. 내용이 많으면 안에서 스크롤됩니다. */
   .record-list { max-height: 55vh; }
 }
 
+/* 더 좁은 화면에서 머리글과 상세 표, 챗봇 위치를 맞춥니다. */
 @media (max-width: 640px) {
+  /* 머리글. 이름과 버튼을 양쪽 끝으로 나누고 가운데 정렬합니다. */
   .site-header { flex-wrap: wrap; }
+  /* 상세 항목 한 줄. 항목 이름과 값을 두 열로 나눕니다. */
   dl.detail > div { grid-template-columns: 5rem 1fr; gap: .7rem; }
+  /* 챗봇 패널. 화면 오른쪽 아래에 고정하고 그림자를 줍니다. */
   .chat-panel { right: 1rem; bottom: 5.25rem; width: calc(100vw - 2rem); }
+  /* 오른쪽 아래 챗봇을 여는 고정 원형 버튼입니다. */
   .chat-fab { right: 1rem; bottom: 1rem; }
+  /* 모달 창 본체. 최대 너비 안에서 스크롤됩니다. */
   .modal { padding: 1.5rem 1.25rem; }
 }

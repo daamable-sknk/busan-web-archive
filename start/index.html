@@ -8,17 +8,20 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- 수정 가능: 아카이브 이름은 data.json의 site.title, 사용 안내 버튼 문구는 site.texts.helpButton -->
   <header class="site-header">
     <a class="site-title" href="index.html" data-site-title>기록 아카이브</a>
     <button class="help-button" type="button" data-help-open>사용 안내</button>
   </header>
 
+  <!-- 수정 가능: 큰 제목과 소개 문장은 data.json의 site.headline, site.description -->
   <main>
     <h1 data-site-headline>나만의 기록을 웹에 올리고 다시 찾기</h1>
     <p class="lead" data-site-description>준비한 기록을 웹에 올리고 다시 찾는 작은 아카이브입니다.</p>
 
     <div class="onepage-grid">
       <section aria-labelledby="records-title">
+        <!-- 수정 가능: 목록 제목은 site.texts.recordsTitle, 검색 안내 문구는 site.texts.searchPlaceholder -->
         <h2 id="records-title" class="section-title">기록 목록</h2>
         <div class="search-row">
           <input type="search" data-search-input placeholder="제목, 주제, 설명으로 검색" aria-label="기록 검색" autocomplete="off">
@@ -31,31 +34,34 @@
     </div>
   </main>
 
+  <!-- 수정 가능: 아래쪽 문구와 링크는 data.json의 site.texts.footerNote, footerLinkLabel, footerLinkUrl -->
   <footer class="site-footer">
-    <p>부산 웹 아카이브 워크숍 실습 결과물</p>
-    <p><a href="https://busan.web-archivists.xyz/">워크숍 안내로 돌아가기</a></p>
+    <p data-footer-note>부산 웹 아카이브 워크숍 실습 결과물</p>
+    <p><a href="https://busan.web-archivists.xyz/" data-footer-link>워크숍 안내로 돌아가기</a></p>
   </footer>
 
   <button class="chat-fab" type="button" data-chat-toggle aria-expanded="false" aria-controls="chat" aria-label="챗봇 열기 또는 닫기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 4h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
 
 
+      <!-- 수정 가능: 챗봇 제목·인사·입력 안내 문구는 data.json의 site.texts.chatTitle, chatIntro, chatGreeting, chatPlaceholder, chatSubmit -->
       <section class="chat-panel" id="chat" aria-labelledby="chat-title" data-chat-panel hidden>
         <div class="chat-panel-head"><h2 id="chat-title">챗봇에게 질문하기</h2><button class="chat-close" type="button" data-chat-close aria-label="챗봇 닫기"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></button></div>
-        <p>이 아카이브의 기록을 근거로 답하는 챗봇입니다.</p>
+        <p data-chat-intro>이 아카이브의 기록을 근거로 답하는 챗봇입니다.</p>
         <p class="chat-meta" data-chat-meta></p>
           <div class="chat-empty" data-chat-empty>
             <span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><path d="M4 4h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></svg></span>
-            <p>안녕하세요. 이 아카이브의 기록을 근거로 답합니다. 무엇을 물어볼까요?</p>
+            <p data-chat-greeting>안녕하세요. 이 아카이브의 기록을 근거로 답합니다. 무엇을 물어볼까요?</p>
           </div>
           <div class="chat-log" data-chat-log></div>
         <form class="chat-form" data-chat-form>
           <label class="chat-input-label" for="chat-question">질문</label>
           <input id="chat-question" name="question" type="text" placeholder="기록에 대해 질문해 보세요" autocomplete="off">
-          <button type="submit">질문하기</button>
+          <button type="submit" data-chat-submit>질문하기</button>
           <button class="chat-reset" type="button" data-chat-reset aria-label="질문 초기화" title="질문 초기화"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M4 5v6h6M4.5 11a8 8 0 1 1-1 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
         </form>
       </section>
 
+  <!-- 수정 가능: 상세 항목 이름은 js/app.js의 fields 배열에서 바꿉니다 -->
   <div class="modal-backdrop" data-modal hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button class="modal-close" type="button" data-modal-close aria-label="닫기">
@@ -66,6 +72,7 @@
   </div>
 
 
+  <!-- 수정 가능: 사용 안내 문구는 이 영역의 텍스트를 직접 고칩니다 -->
   <div class="modal-backdrop" data-help-modal hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
       <button class="modal-close" type="button" data-help-close aria-label="닫기">

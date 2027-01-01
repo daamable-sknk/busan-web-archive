@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>04. 데이터 변환하기 · 눈으로 보는 표와 JSON | 나만의 웹 아카이브 시작하기</title>
+  <style>
+    :root{
+      --ink:#111; --muted:#666; --line:#ddd; --bg:#fafafa;
+      --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.65;word-break:keep-all;background:var(--bg)}
+    .wrap{max-width:1080px;margin:0 auto;padding:2rem 1.25rem 4rem}
+    .crumb{display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.04em}
+    .crumb .right{color:var(--muted);font-weight:400;text-align:right}
+    h1{font-size:2rem;line-height:1.25;margin:1rem 0 .4rem;letter-spacing:-.02em}
+    .lead{color:#333;max-width:46rem;margin:0 0 1.5rem}
+    h2{font-size:1.3rem;margin:2.8rem 0 .8rem;border-top:2px solid var(--ink);padding-top:1rem}
+    h3{font-size:1.02rem;margin:1.4rem 0 .4rem}
+    p{margin:.4rem 0}
+    code{font-family:var(--mono);font-size:.85em;background:#f0f0ee;border:1px solid var(--line);padding:.05em .3em}
+    .pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:.5rem;margin:1.2rem 0}
+    @media (max-width:860px){.pipe{grid-template-columns:1fr}.pipe .arrow{transform:rotate(90deg);justify-self:center}}
+    .stage{border:2px solid var(--ink);background:#fff;padding:.9rem 1rem}
+    .stage .k{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--muted)}
+    .stage .t{font-weight:700;font-size:1.05rem;margin:.15rem 0}
+    .stage .d{font-size:.88rem;color:#333}
+    .arrow{align-self:center;font-size:1.4rem;font-weight:700}
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    @media (max-width:760px){.cards{grid-template-columns:1fr}}
+    .card{border:1px solid var(--line);border-top:2px solid var(--ink);background:#fff;padding:1rem 1.1rem}
+    .card .wrong{font-weight:700}
+    .card .wrong::before{content:"흔한 오해 · ";color:var(--muted);font-size:.8rem}
+    .card .right{margin-top:.35rem}
+    .card .right::before{content:"실제로는 · ";font-weight:700}
+    .twocol{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    @media (max-width:760px){.twocol{grid-template-columns:1fr}}
+    .panel{border:1px solid var(--ink);background:#fff;padding:1rem 1.1rem}
+    .panel h3{margin-top:0}
+    .scroll{overflow-x:auto;border:1px solid var(--ink);background:#fff}
+    table.grid{border-collapse:collapse;min-width:920px;width:100%;font-size:.85rem}
+    table.grid th,table.grid td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:.35rem .45rem;vertical-align:top;text-align:left}
+    table.grid th{background:#111;color:#fff;font-family:var(--mono);font-size:.72rem;white-space:nowrap}
+    table.grid td input{width:100%;min-width:6.5rem;font:inherit;font-size:.85rem;border:0;background:transparent;padding:.15rem .1rem}
+    table.grid td input:focus{background:#fffbe6;outline:1px solid var(--ink)}
+    table.grid tr[data-id].hl td{background:#f5f5f5}
+    .hint{font-size:.85rem;color:var(--muted)}
+    pre.json{background:#111;color:#f5f5f5;padding:1rem;overflow:auto;font-size:.78rem;line-height:1.6;max-height:420px}
+    .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+    @media (max-width:860px){.cols{grid-template-columns:1fr}}
+    .mock{border:1px solid var(--ink);background:#fff;padding:1rem 1.1rem}
+    .mock .mhead{border-bottom:2px solid var(--ink);padding-bottom:.55rem;font-weight:700;display:flex;justify-content:space-between}
+    .mock h4{font-size:1.35rem;line-height:1.3;margin:1rem 0 .25rem}
+    .mock .mdesc{color:#333;font-size:.92rem;margin:0 0 1rem}
+    .rec{display:flex;gap:.8rem;border:1px solid var(--line);border-top:2px solid var(--ink);padding:.7rem .8rem;margin-bottom:.5rem;cursor:pointer;background:#fff;width:100%;text-align:left;font:inherit}
+    .rec:hover,.rec.sel{background:#f5f5f5}
+    .rec img{width:64px;height:64px;flex:0 0 64px;object-fit:cover;border:1px solid var(--line);background:#fff}
+    .rec .rt{font-weight:700;display:block}
+    .rec .rm{color:var(--muted);font-size:.8rem;display:block}
+    .detail{border-top:2px solid var(--ink);margin-top:1rem;padding-top:.8rem}
+    .detail h5{margin:.2rem 0 .6rem;font-size:1.1rem}
+    .detail dl{display:grid;grid-template-columns:5.5rem 1fr;gap:.35rem 1rem;margin:0;font-size:.88rem}
+    .detail dt{color:var(--muted)} .detail dd{margin:0;overflow-wrap:anywhere}
+    .detail img{max-width:100%;border:1px solid var(--line);margin:.4rem 0}
+    .btnrow{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+    button,.btnlink{font:inherit;font-size:.9rem;border:1px solid var(--ink);background:#111;color:#fff;padding:.55rem 1rem;cursor:pointer;text-decoration:none;display:inline-block}
+    button.secondary,.btnlink.secondary{background:#fff;color:var(--ink)}
+    .small{color:var(--muted);font-size:.88rem}
+    .steps{list-style:none;margin:0;padding:0}
+    .steps li{border-top:1px solid var(--line);padding:.8rem .15rem}
+    .steps li:first-child{border-top:2px solid var(--ink)}
+    .steps .num{font-family:var(--mono);font-weight:700;margin-right:.5rem}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><span>2027 · 부산대학교 문헌정보학과 · 부산 웹 아카이브 워크숍</span><span class="right">04. 데이터 변환하기 · 교육용 화면</span></div>
+  <h1>04. 데이터 변환하기: 눈으로 보는 표와 JSON</h1>
+  <p class="lead">이 페이지는 04장 본문의 짝입니다. 글로 읽는 대신 직접 만져 보면서 이해합니다. 아래 표의 칸을 고치면 JSON이 바뀌고, 그 JSON으로 만든 화면 미리보기가 함께 바뀝니다.</p>
+
+  <h2>1. 네 단계 파이프라인</h2>
+  <div class="pipe">
+    <div class="stage"><div class="k">1 · 원본</div><div class="t">my_data</div><div class="d">가져온 파일과 이미지 폴더</div></div>
+    <div class="arrow">→</div>
+    <div class="stage"><div class="k">2 · 표</div><div class="t">CSV</div><div class="d">한 줄이 기록 한 건, 한 칸이 항목 하나</div></div>
+    <div class="arrow">→</div>
+    <div class="stage"><div class="k">3 · 최종 데이터</div><div class="t">data.json</div><div class="d">웹이 읽는 JSON 파일</div></div>
+    <div class="arrow">→</div>
+    <div class="stage"><div class="k">4 · 화면</div><div class="t">index.html</div><div class="d">목록과 상세 화면으로 출력</div></div>
+  </div>
+
+  <h2>2. 예시 자료를 통해 데이터 변환 과정 살펴보기</h2>
+  <p>아래 표는 예제 원본(<code>example_data/</code>의 메모 파일과 사진)을 CSV로 바꾼 것입니다. 칸을 입력하면 오른쪽 JSON과 아래 화면 미리보기가 바로 바뀝니다.</p>
+  <div class="scroll">
+    <table class="grid" id="csvTable">
+      <thead><tr>
+        <th>id</th><th>title</th><th>creator</th><th>date</th><th>subject</th><th>description</th><th>type</th><th>rights</th><th>image</th><th>url</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="hint">주제어는 쉼표로 구분해서 적습니다. JSON에서는 배열로 나뉩니다. 이미지 경로는 웹에 올릴 위치(<code>assets/images/…</code>)로 적습니다.</p>
+
+  <div class="cols" style="margin-top:1.5rem">
+    <div>
+      <h3>변환된 JSON</h3>
+      <pre class="json" id="jsonPreview"></pre>
+    </div>
+    <div>
+      <h3>화면 미리보기</h3>
+      <div class="mock">
+        <div class="mhead"><span>기록 아카이브</span><span style="color:var(--muted);font-weight:400;font-size:.85rem">사용 안내</span></div>
+        <h4>나만의 기록을 웹에 올리고 다시 찾기</h4>
+        <p class="mdesc">준비한 기록을 웹에 올리고 다시 찾는 작은 아카이브입니다.</p>
+        <p style="font-weight:700;margin:.2rem 0 .5rem">기록 목록 <span id="mockCount" style="color:var(--muted);font-weight:400;font-size:.85rem"></span></p>
+        <div id="mockList"></div>
+        <div class="detail" id="mockDetail"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>3. 자주 하는 오해부터 정리하기</h2>
+  <div class="cards">
+    <div class="card"><p class="wrong">데이터베이스는 특별한 서버 프로그램인가?</p><p class="right">아닙니다. 데이터베이스의 핵심은 표(table)입니다. 한 줄이 기록 한 건, 한 칸이 항목 하나입니다. 이 페이지의 표와 같은 구조입니다.</p></div>
+    <div class="card"><p class="wrong">CSV는 엑셀 파일인가?</p><p class="right">아닙니다. CSV는 표를 텍스트로 적어 둔 파일입니다. 엑셀로 열 수도 있고, 메모장으로 볼 수도 있고, 사람이 직접 고칠 수도 있습니다.</p></div>
+    <div class="card"><p class="wrong">JSON은 프로그래밍 언어인가?</p><p class="right">아닙니다. JSON은 자료를 적는 형식입니다. 이름이 있는 칸에 값을 넣는 방식이라, 표의 한 줄을 이름표가 붙은 묶음으로 옮긴 것입니다.</p></div>
+    <div class="card"><p class="wrong">형식을 배우는 것과 내용을 정하는 것이 같은 일인가?</p><p class="right">다릅니다 (6절을 봅니다). 형식은 틀, 내용은 그 틀에 넣는 말입니다.</p></div>
+  </div>
+
+  <h2>4. 자료를 적는 형식들: CSV, JSON, XML</h2>
+  <p>컴퓨터에게 자료를 주고받는 방법은 여러 가지입니다. 이름은 비슷해 보여도 성격이 다릅니다. 실행하는 명령을 적는 프로그래밍 언어와 달리, JSON과 XML은 자료 자체를 적는 방식입니다. XML은 태그로 구조를 표시하는 마크업 언어이고, JSON은 자료 교환 형식입니다.</p>
+
+  <h3>JSON 기본 문법</h3>
+  <p>JSON은 객체(object), 배열(array), 키와 값의 쌍으로 이루어집니다.</p>
+  <pre class="json">{
+  "site": {                      // 1. 중괄호는 객체입니다. 이름표가 붙은 값들의 묶음입니다
+    "title": "기록 아카이브"     // 2. 키와 값은 콜론(:)으로 짝을 짓고, 쌍 사이는 쉼표로 나눕니다
+  },
+  "items": [                     // 3. 대괄호는 배열입니다. 순서가 있는 목록입니다
+    {
+      "id": "rec-001",           // 4. 문자열은 큰따옴표로 감쌉니다
+      "subject": ["부산", "행사"], // 5. 배열 안에도 객체를 넣을 수 있고, 객체 안에 배열을 넣을 수 있습니다 (중첩)
+      "image": "",               // 6. 빈 문자열은 빈칸을 뜻합니다
+      "count": 3,                // 7. 숫자는 따옴표 없이 적습니다. 이 파일에는 없지만 JSON의 값 종류입니다
+      "url": null                // 8. 값이 아예 없을 때는 null을 씁니다. 마지막 쌍 뒤에는 쉼표를 붙이지 않습니다
+    }
+  ]
+}</pre>
+  <p class="hint">주석(//)은 설명을 위해 이 페이지에서만 붙인 것입니다. 실제 JSON 파일에는 주석을 넣을 수 없습니다.</p>
+
+  <h3>같은 자료를 XML로 적으면</h3>
+  <pre class="json">&lt;archive&gt;
+  &lt;item&gt;
+    &lt;id&gt;rec-001&lt;/id&gt;
+    &lt;title&gt;부산 기록문화 행사 사진&lt;/title&gt;
+    &lt;subject&gt;부산&lt;/subject&gt;
+    &lt;subject&gt;행사&lt;/subject&gt;
+  &lt;/item&gt;
+&lt;/archive&gt;</pre>
+  <p>XML은 여는 태그와 닫는 태그로 감싸서 구조를 나타냅니다. 중첩 표현이 강해서 문서 구조나 설정, 웹 데이터 교환에 널리 쓰였습니다. 다만 제목 하나에도 태그가 반복되어 자료가 길어집니다.</p>
+
+  <h3>세 형식을 비교하면</h3>
+  <table class="grid" style="min-width:0">
+    <thead><tr><th>형식</th><th>구조 표현</th><th>사람이 읽기</th><th>한계와 특징</th></tr></thead>
+    <tbody>
+      <tr><td><code>CSV</code></td><td>표 한 개만 표현합니다</td><td>눈으로 보고 고치기 쉽습니다</td><td>중첩이 안 돼서 목록 값은 쉼표로 나눈 문자열로 우회합니다</td></tr>
+      <tr><td><code>JSON</code></td><td>객체와 배열을 중첩할 수 있습니다</td><td>키 이름이 있어서 읽을 만합니다</td><td>JavaScript가 바로 읽을 수 있어 웹 화면에 잘 맞습니다</td></tr>
+      <tr><td><code>XML</code></td><td>태그 중첩으로 복잡한 구조를 표현합니다</td><td>태그가 많아 길어집니다</td><td>문서와 설정, 데이터 교환에 강하지만 이 프로젝트에는 무겁습니다</td></tr>
+    </tbody>
+  </table>
+  <p>이 프로젝트가 JSON을 쓰는 이유는 단순합니다. `site`와 `items`처럼 서로 다른 묶음을 한 파일에 넣을 수 있고, 주제어처럼 목록이 필요한 값을 배열로 표현할 수 있으며, 브라우저의 JavaScript가 그대로 읽을 수 있기 때문입니다. 표를 만드는 단계에서는 CSV가 편하고, 화면에 내보내는 단계에서는 JSON이 맞는 것입니다.</p>
+
+  <h3>왜 지금 JSON을 알아 두면 좋은가</h3>
+  <p>JSON은 지금 많은 웹 서비스와 API가 자료를 주고받을 때 쓰는 기본 형식입니다. 공공데이터를 가져올 때도 JSON으로 받는 경우가 많습니다. 그래서 JSON의 구조를 읽을 수 있으면, 나중에 공공데이터나 다른 아카이브의 자료를 가져와서 표로 만들고 우리 아카이브에 넣는 일을 스스로 할 수 있습니다.</p>
+  <p>도서관과 아카이브의 메타데이터 표준도 JSON으로 표현할 수 있습니다. 도서관 목록의 기본 표준인 MARC21은 필드와 하위필드로 이루어진 자료를 MARCJSON처럼 JSON 형태로 표현할 수 있고, 국제아카이브평의회(ICA)의 Records in Contexts(RiC)도 기록과 행위자, 활동 사이의 관계를 JSON-LD 같은 linked data 형태로 나타낼 수 있습니다. 원래 표준이 JSON으로 만들어진 것은 아니지만, JSON으로 표현하면 웹 화면과 프로그램이 바로 읽어 쓸 수 있다는 장점이 있습니다.</p>
+
+  <h3>직접 열어 볼 수 있는 예시</h3>
+  <ul>
+    <li><a href="https://jsonplaceholder.typicode.com/posts/1" target="_blank" rel="noopener">JSONPlaceholder의 게시글 1건(JSON) ↗</a>: 키 없이 바로 열어서 객체 구조를 확인할 수 있는 테스트 API입니다.</li>
+    <li><a href="https://www.data.go.kr/data/15121074/openapi.do" target="_blank" rel="noopener">공공데이터포털 · 부산광역시 구간통행속도 정보 ↗</a>: JSON 응답을 지원하는 공공 API의 상세 페이지입니다. 호출 주소와 요청 변수를 확인합니다. 실제 호출에는 인증키가 필요할 수 있습니다.</li>
+    <li><a href="https://github.com/marc4j/marc4j/wiki/MARC-in-JSON-Description" target="_blank" rel="noopener">MARC-in-JSON 설명 ↗</a>: MARC 레코드를 JSON으로 표현한 예시를 볼 수 있습니다.</li>
+    <li><a href="https://github.com/ICA-EGAD/RiC-O" target="_blank" rel="noopener">ICA-EGAD의 RiC-O 저장소 ↗</a>: Records in Contexts 온톨로지와 예시를 볼 수 있습니다.</li>
+  </ul>
+
+  <h2>5. 실제로 주고받는 데이터 보기</h2>
+  <p>배포된 사이트에서는 브라우저가 JSON 파일을 주소에서 직접 가져다 읽습니다. 아래는 강사가 운영하는 예시 아카이브(meta-archives)가 실제로 내보내는 파일의 일부입니다. 원본 전체는 <a href="https://start-dam.daamable.workers.dev/data/data.json" target="_blank" rel="noopener">start-dam의 data.json ↗</a>에서 볼 수 있습니다. 기록 186건이 이 파일 하나에 들어 있습니다.</p>
+  <pre class="json">{
+  "site": {
+    "title": "meta-archives",
+    "headline": "아카이브를 비평하는 아카이브",
+    "description": "아카이브를 모으는 아카이브로, 웹 아카이브 사례를 모아 둔 목록입니다."
+  },
+  "items": [
+    {
+      "id": "site-kmdb",
+      "title": "한국영화데이터베이스 (KMDb)",
+      "creator": "",
+      "date": "",
+      "subject": ["기관 아카이브", "기관", "검색형", "대규모"],
+      "description": "한국영화와 영화인, 영상자료, 영화글을 한곳에서 검색해 볼 수 있는 데이터베이스입니다.",
+      "type": "Link",
+      "rights": "",
+      "image": "",
+      "url": "https://kmdb.or.kr/"
+    }
+    // ... 이하 생략. 실제로는 이 항목이 186개 이어집니다
+  ]
+}</pre>
+  <p>브라우저는 이 텍스트를 가져와서 분석(파싱)하고, JavaScript가 <code>site</code>로 제목을 바꾸고 <code>items</code>를 목록으로 그립니다. 챗봇 Worker도 같은 파일을 읽어 답의 근거로 삼습니다. 이 배포본은 이전 구조의 주소(<code>/data/data.json</code>)에 있지만, 내용은 지금 스타터의 <code>data/my_data/data.json</code>과 같은 모양(<code>site</code>와 <code>items</code>)입니다.</p>
+
+  <h3>JSON 시각화 도구로 구조 보기</h3>
+  <p>JSON 파일이 길면 텍스트만으로는 구조가 잘 안 보입니다. <a href="https://json.podosoft.io/" target="_blank" rel="noopener">PDJsonEditor(json.podosoft.io) ↗</a>에서는 JSON을 트리와 그래프로 시각화해서 보여 줍니다. 위의 배포본 주소를 URL로 불러오거나, 내 `data.json` 내용을 붙여 넣어 <code>site</code>와 <code>items</code>가 어떻게 중첩되는지 볼 수 있습니다. 노드를 누르면 코드 쪽 위치로 이동합니다.</p>
+  <p class="hint">공개하지 않은 자료나 개인정보가 담긴 JSON은 외부 도구에 붙여 넣지 않습니다. 이 도구는 브라우저에서 동작하지만, 원칙적으로 그런 자료는 로컬에서만 확인합니다.</p>
+
+  <h2>6. 형식과 내용, 둘을 나눠서 봅니다</h2>
+  <div class="twocol">
+    <div class="panel">
+      <h3>형식 (틀을 정하는 일)</h3>
+      <p>열 이름의 규칙입니다. Dublin Core 필드명을 쓰고, 주제는 배열로, 날짜는 <code>YYYY-MM-DD</code>로 적습니다. 이 규칙은 [데이터 규칙](../data-rules.md)이 맡습니다.</p>
+      <p class="hint">표의 첫 행(열 이름)이 여기에 해당합니다.</p>
+    </div>
+    <div class="panel">
+      <h3>내용 (값을 정하는 일)</h3>
+      <p>각 칸에 실제로 들어갈 말입니다. 제목을 무엇으로 할지, 주제어를 어떤 말로 고를지, 설명에 장소와 시대를 어떻게 넣을지를 정합니다. 이 판단이 검색 결과와 챗봇의 답을 가릅니다.</p>
+      <p class="hint">표의 데이터 행이 여기에 해당합니다. 앞에서 고쳐 본 표의 칸이 내용입니다.</p>
+    </div>
+  </div>
+
+  <h2>7. 각 단계에서 하는 일</h2>
+  <ol class="steps">
+    <li><span class="num">1</span><strong>원본 넣기.</strong> 가져온 파일과 이미지 폴더를 <code>data/my_data/</code>에 넣습니다. 원본은 고치지 않습니다.</li>
+    <li><span class="num">2</span><strong>표를 만들기.</strong> 파일 하나를 한 행으로 하는 CSV를 만듭니다. 열 이름은 데이터 규칙의 필드 키입니다.</li>
+    <li><span class="num">3</span><strong>JSON으로 바꾸기.</strong> 행 하나를 항목 하나로 바꿉니다. 주제는 배열로 나누고, 빈칸은 비워 둡니다. 완성본은 <code>data/my_data/data.json</code>입니다.</li>
+    <li><span class="num">4</span><strong>화면에서 확인하기.</strong> 로컬 서버로 열어 목록과 상세, 검색을 확인합니다. 챗봇 근거는 같은 JSON이므로, 바꾼 뒤에는 다시 배포해야 반영됩니다.</li>
+  </ol>
+
+  <div class="btnrow">
+    <a class="btnlink" href="04-data-conversion.md">본문으로 돌아가기</a>
+    <a class="btnlink secondary" href="../../index.html">실제 스타터 화면 열기 ↗</a>
+    <a class="btnlink secondary" href="../data-rules.md">데이터 규칙 보기</a>
+  </div>
+  <p class="small">예제 원본과 CSV, JSON의 대응 관계는 본문 1절의 “예제 파일로 따라 보기” 표를 봅니다.</p>
+</div>
+
+<script>
+  const FIELDS = ["id","title","creator","date","subject","description","type","rights","image","url"];
+  const SITE = {
+    title: "기록 아카이브",
+    headline: "나만의 기록을 웹에 올리고 다시 찾기",
+    description: "준비한 기록을 웹에 올리고 다시 찾는 작은 아카이브입니다."
+  };
+  let rows = [
+    {id:"rec-001", title:"부산 기록문화 행사 사진", creator:"홍길동", date:"2025-10-15", subject:"기록문화, 부산, 행사", description:"지역 기록문화 행사에 관한 사진과 현장 메모입니다.", type:"사진", rights:"교육용 예시", image:"assets/images/sample-photo.svg", url:""},
+    {id:"rec-002", title:"동네 골목 답사 메모", creator:"김기록", date:"2025-11-02", subject:"지역사, 답사, 골목", description:"이사한 골목을 걸으며 찍은 사진과 그날의 메모를 정리한 기록입니다.", type:"메모", rights:"교육용 예시", image:"", url:""},
+    {id:"rec-003", title:"읽은 책 목록", creator:"이아카이브", date:"2025-12-01", subject:"독서, 아카이브", description:"올해 읽은 책과 각 책에 대한 짧은 소감을 정리한 목록입니다.", type:"문서", rights:"교육용 예시", image:"", url:""}
+  ];
+  let selectedId = "rec-001";
+
+  function toItem(row) {
+    const item = {};
+    FIELDS.forEach((f) => {
+      if (f === "subject") item[f] = row[f].trim() ? row[f].split(",").map((s) => s.trim()).filter(Boolean) : [];
+      else item[f] = row[f];
+    });
+    return item;
+  }
+  function currentData() { return { site: SITE, items: rows.map(toItem) }; }
+
+  function renderTable() {
+    const tbody = document.querySelector("#csvTable tbody");
+    tbody.textContent = "";
+    rows.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.dataset.id = row.id;
+      if (row.id === selectedId) tr.className = "hl";
+      FIELDS.forEach((f) => {
+        const td = document.createElement("td");
+        const input = document.createElement("input");
+        input.value = row[f];
+        input.dataset.field = f;
+        input.setAttribute("aria-label", f);
+        input.addEventListener("input", () => {
+          row[f] = input.value;
+          selectedId = row.id;
+          sync(false);
+        });
+        td.append(input); tr.append(td);
+      });
+      tbody.append(tr);
+    });
+  }
+
+  function renderMock(data) {
+    document.getElementById("mockCount").textContent = "총 " + data.items.length + "건";
+    const list = document.getElementById("mockList");
+    list.textContent = "";
+    data.items.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "rec" + (item.id === selectedId ? " sel" : "");
+      const img = document.createElement("img");
+      img.src = item.image ? "../../" + item.image : "../../assets/images/default-thumb.svg";
+      img.alt = "";
+      const wrap = document.createElement("span");
+      const t = document.createElement("span"); t.className = "rt"; t.textContent = item.title || "(제목 없음)";
+      const m = document.createElement("span"); m.className = "rm";
+      m.textContent = [item.date, item.type, (item.subject||[])[0] || ""].filter(Boolean).join(" · ");
+      wrap.append(t, m); btn.append(img, wrap);
+      btn.addEventListener("click", () => { selectedId = item.id; sync(true); });
+      list.append(btn);
+    });
+    const item = data.items.find((i) => i.id === selectedId) || data.items[0];
+    const detail = document.getElementById("mockDetail");
+    detail.textContent = "";
+    if (!item) return;
+    const h = document.createElement("h5"); h.textContent = item.title || "(제목 없음)"; detail.append(h);
+    if (item.image) { const im = document.createElement("img"); im.src = "../../" + item.image; im.alt = item.title || ""; detail.append(im); }
+    const dl = document.createElement("dl");
+    [["만든 사람", item.creator],["날짜", item.date],["유형", item.type],["주제어", (item.subject||[]).join(", ")],["설명", item.description],["권리 정보", item.rights],["식별자", item.id]].forEach(([label, value]) => {
+      const dt = document.createElement("dt"); dt.textContent = label;
+      const dd = document.createElement("dd"); dd.textContent = value ? value : "없음"; if (!value) dd.style.color = "var(--muted)";
+      dl.append(dt, dd);
+    });
+    detail.append(dl);
+  }
+
+  function sync(rebuildTable) {
+    const data = currentData();
+    document.getElementById("jsonPreview").textContent = JSON.stringify(data, null, 2);
+    renderMock(data);
+    if (rebuildTable) renderTable();
+    else {
+      document.querySelectorAll("#csvTable tbody tr").forEach((tr) => {
+        tr.classList.toggle("hl", tr.dataset.id === selectedId);
+      });
+    }
+  }
+  renderTable();
+  sync(false);
+</script>
+</body>
+</html>
