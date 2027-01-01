@@ -111,7 +111,10 @@ def render(md_path: pathlib.Path) -> str:
     )
     if proc.returncode != 0:
         sys.exit(f"pandoc failed for {md_path}: {proc.stderr}")
-    return demote_headings(proc.stdout)
+    html = demote_headings(proc.stdout)
+    # 매뉴얼 본문의 링크는 모두 새 탭으로 엽니다.
+    html = re.sub(r'<a href=', '<a target="_blank" rel="noopener" href=', html)
+    return html
 
 
 def main() -> None:
@@ -145,18 +148,19 @@ def main() -> None:
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="brochure-shell">
-    <aside class="sidebar" aria-labelledby="site-title">
+    <aside class="sidebar" id="site-sidebar" aria-labelledby="site-title">
       <div class="sidebar-inner">
         <header class="sidebar-header">
           <p class="brand-label">2027 · 부산대학교 문헌정보학과</p>
-          <h1 id="site-title"><a href="../">부산 웹 아카이브 워크숍</a></h1>
+          <h1 id="site-title"><a href="../curriculum/">부산 웹 아카이브 워크숍</a></h1>
           <p class="sidebar-intro">BUSAN WEB ARCHIVE WORKSHOP</p>
         </header>
+        <div class="sidebar-actions"><a class="sidebar-link" href="../">메인 화면으로 돌아가기 <span aria-hidden="true">↗</span></a></div>
         <nav class="sidebar-nav" aria-label="워크숍 안내">
-          <a class="nav-item" href="../"><span>←</span> 워크숍 안내로 돌아가기</a>
           <a class="nav-item" href="../curriculum/"><span>자료</span> 교육 자료</a>
-          <a class="nav-item is-active" href="../manual/" aria-current="page"><span>책</span> 매뉴얼</a>
           <a class="nav-item" href="../participants/"><span>목록</span> 참여자 아카이브</a>
+          <a class="nav-item" href="../cases/"><span>사례</span> 사례 비교자료</a>
+          <a class="nav-item is-active" href="../manual/" aria-current="page"><span>책</span> 매뉴얼</a>
         </nav>
         <div class="sidebar-actions">
           <div class="sidebar-action-group">

@@ -216,3 +216,4 @@ button { color: inherit; font: inherit; }
 @media (max-width: 640px) { .dot-stage { height: 180px; } }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ddot, .dot-stage svg.pathline, .dot-year-label { transition: none; } }
+
